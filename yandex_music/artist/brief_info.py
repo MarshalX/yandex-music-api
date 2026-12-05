@@ -9,6 +9,7 @@ if TYPE_CHECKING:
         Album,
         AlbumActionButton,
         Artist,
+        ArtistExtraAction,
         ArtistLink,
         Chart,
         ClientType,
@@ -58,6 +59,8 @@ class BriefInfo(YandexMusicModel):
         has_trailer (:obj:`bool`, optional): Есть ли у артиста трейлер.
         links (:obj:`list` из :obj:`yandex_music.ArtistLink`): Ссылки на страницы артиста.
         upcoming_album (:obj:`yandex_music.UpcomingAlbum`, optional): Предстоящий релиз.
+        extra_actions (:obj:`list` из :obj:`yandex_music.ArtistExtraAction`): Дополнительные кнопки-действия (донат,
+            билеты на концерт и т.п.).
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -87,6 +90,7 @@ class BriefInfo(YandexMusicModel):
     has_trailer: Optional[bool] = None
     links: List['ArtistLink'] = field(default_factory=list)
     upcoming_album: Optional['UpcomingAlbum'] = None
+    extra_actions: List['ArtistExtraAction'] = field(default_factory=list)
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

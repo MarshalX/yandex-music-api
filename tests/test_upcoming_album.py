@@ -11,6 +11,7 @@ class TestUpcomingAlbum:
     milliseconds_until_release = 864000000
     cover_uri = 'avatars.yandex.net/get-music-content/12345/upcoming/%%'
     presaved = False
+    content_warning = 'explicit'
 
     def test_expected_values(
         self, upcoming_album: UpcomingAlbum, artist_without_tracks: Artist, content_restrictions: ContentRestrictions
@@ -24,6 +25,7 @@ class TestUpcomingAlbum:
         assert upcoming_album.presaved == self.presaved
         assert upcoming_album.artists == [artist_without_tracks]
         assert upcoming_album.content_restrictions == content_restrictions
+        assert upcoming_album.content_warning == self.content_warning
 
     def test_de_json_none(self, client: Client) -> None:
         assert UpcomingAlbum.de_json({}, client) is None
@@ -39,6 +41,7 @@ class TestUpcomingAlbum:
             'presaved': self.presaved,
             'artists': [artist.to_dict()],
             'contentRestrictions': content_restrictions.to_dict(),
+            'contentWarning': self.content_warning,
         }
         obj = UpcomingAlbum.de_json(json_dict, client)
         assert obj is not None
@@ -52,6 +55,7 @@ class TestUpcomingAlbum:
         assert obj.presaved == self.presaved
         assert obj.artists == [artist]
         assert obj.content_restrictions == content_restrictions
+        assert obj.content_warning == self.content_warning
 
     def test_equality(self) -> None:
         a = UpcomingAlbum(id=self.id, title=self.title)

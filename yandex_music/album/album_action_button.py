@@ -16,6 +16,7 @@ class AlbumActionButton(YandexMusicModel):
         url (:obj:`str`, optional): URL-ссылка.
         color (:obj:`str`, optional): HEX-цвет кнопки.
         view_browser (:obj:`bool`, optional): Открывать ли ссылку во встроенном браузере.
+        web_url (:obj:`str`, optional): URL-ссылка для веб-версии.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -23,6 +24,7 @@ class AlbumActionButton(YandexMusicModel):
     url: Optional[str] = None
     color: Optional[str] = None
     view_browser: Optional[bool] = None
+    web_url: Optional[str] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

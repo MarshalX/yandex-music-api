@@ -6,6 +6,7 @@ from yandex_music import (
     Album,
     AlbumActionButton,
     Artist,
+    ArtistExtraAction,
     ArtistLink,
     BriefInfo,
     Chart,
@@ -41,6 +42,7 @@ def brief_info(
     clip: Clip,
     custom_wave: CustomWave,
     upcoming_album: UpcomingAlbum,
+    artist_extra_action: ArtistExtraAction,
 ) -> BriefInfo:
     return BriefInfo(
         artist,
@@ -69,6 +71,7 @@ def brief_info(
         has_trailer=TestBriefInfo.has_trailer,
         links=[artist_link],
         upcoming_album=upcoming_album,
+        extra_actions=[artist_extra_action],
     )
 
 
@@ -99,6 +102,7 @@ class TestBriefInfo:
         clip: Clip,
         custom_wave: CustomWave,
         upcoming_album: UpcomingAlbum,
+        artist_extra_action: ArtistExtraAction,
     ) -> None:
         assert brief_info.artist == artist
         assert brief_info.albums == [album]
@@ -126,6 +130,7 @@ class TestBriefInfo:
         assert brief_info.has_trailer == self.has_trailer
         assert brief_info.links == [artist_link]
         assert brief_info.upcoming_album == upcoming_album
+        assert brief_info.extra_actions == [artist_extra_action]
 
     def test_de_json_none(self, client: Client) -> None:
         assert BriefInfo.de_json({}, client) is None
@@ -194,6 +199,7 @@ class TestBriefInfo:
         clip: Clip,
         custom_wave: CustomWave,
         upcoming_album: UpcomingAlbum,
+        artist_extra_action: ArtistExtraAction,
     ) -> None:
         json_dict: Dict[str, JSONType] = {
             'artist': artist.to_dict(),
@@ -222,6 +228,7 @@ class TestBriefInfo:
             'hasTrailer': self.has_trailer,
             'links': [artist_link.to_dict()],
             'upcomingAlbum': upcoming_album.to_dict(),
+            'extraActions': [artist_extra_action.to_dict()],
         }
         brief_info = BriefInfo.de_json(json_dict, client)
         assert brief_info is not None
@@ -252,6 +259,7 @@ class TestBriefInfo:
         assert brief_info.has_trailer == self.has_trailer
         assert brief_info.links == [artist_link]
         assert brief_info.upcoming_album == upcoming_album
+        assert brief_info.extra_actions == [artist_extra_action]
 
     def test_equality(
         self,

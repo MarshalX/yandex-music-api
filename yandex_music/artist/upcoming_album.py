@@ -22,6 +22,7 @@ class UpcomingAlbum(YandexMusicModel):
         presaved (:obj:`bool`, optional): Сохранён ли релиз заранее (пресейв).
         artists (:obj:`list` из :obj:`yandex_music.Artist`): Исполнители.
         content_restrictions (:obj:`yandex_music.ContentRestrictions`, optional): Ограничения контента.
+        content_warning (:obj:`str`, optional): Тип откровенного контента.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -34,6 +35,7 @@ class UpcomingAlbum(YandexMusicModel):
     presaved: Optional[bool] = None
     artists: List['Artist'] = field(default_factory=list)
     content_restrictions: Optional['ContentRestrictions'] = None
+    content_warning: Optional[str] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

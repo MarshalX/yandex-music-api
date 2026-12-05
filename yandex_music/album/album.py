@@ -99,6 +99,8 @@ class Album(YandexMusicModel):
         trailer (:obj:`yandex_music.AlbumTrailerStatus`, optional): Доступность трейлера альбома.
         pager (:obj:`yandex_music.Pager`, optional): Пагинатор треков.
         sort_order (:obj:`str`, optional): Порядок сортировки треков (`asc`, `desc`).
+        background_video_id (:obj:`str`, optional): Идентификатор фонового видео.
+        background_video_url (:obj:`str`, optional): Ссылка на фоновое видео.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -162,6 +164,8 @@ class Album(YandexMusicModel):
     trailer: Optional['AlbumTrailerStatus'] = None
     pager: Optional['Pager'] = None
     sort_order: Optional[str] = None
+    background_video_id: Optional[str] = None
+    background_video_url: Optional[str] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

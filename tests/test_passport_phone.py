@@ -4,7 +4,7 @@ from yandex_music import Client, JSONType, PassportPhone
 
 
 class TestPassportPhone:
-    phone = '+375295773423'
+    phone = '+70000000000'
 
     def test_expected_values(self, passport_phone: PassportPhone) -> None:
         assert passport_phone.phone == self.phone

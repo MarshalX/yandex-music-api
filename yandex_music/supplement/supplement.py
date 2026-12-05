@@ -17,16 +17,16 @@ class Supplement(YandexMusicModel):
 
     Attributes:
         id (:obj:`int`): Уникальный идентификатор дополнительной информации.
-        lyrics (:obj:`yandex_music.Lyrics`): Текст песни.
-        videos (:obj:`yandex_music.VideoSupplement`): Видео.
+        videos (:obj:`list` из :obj:`yandex_music.VideoSupplement`): Видео.
+        lyrics (:obj:`yandex_music.Lyrics`, optional): Текст песни.
         radio_is_available (:obj:`bool`, optional): Доступно ли радио.
         description (:obj:`str`, optional): Полное описание эпизода подкаста.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
     id: int
-    lyrics: Optional['Lyrics']
     videos: List['VideoSupplement']
+    lyrics: Optional['Lyrics'] = None
     radio_is_available: Optional[bool] = None
     description: Optional[str] = None
     client: Optional['ClientType'] = None

@@ -7,8 +7,8 @@ class TestUser:
     uid = 503646255
     login = 'yamusic-daily'
     name = 'yamusic-daily'
-    display_name = 'Ilya (Marshal)'
-    full_name = 'Илья'
+    display_name = 'Test User'
+    full_name = 'Иван'
     sex = 'unknown'
     verified = False
     regions = ['RUSSIA_PREMIUM', 'RUSSIA']

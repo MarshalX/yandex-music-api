@@ -6,6 +6,7 @@ from yandex_music import (
     Artist,
     Chart,
     Client,
+    Cover,
     Fade,
     JSONType,
     LyricsInfo,
@@ -76,6 +77,7 @@ class TestTrack:
         r_128: R128,
         lyrics_info: LyricsInfo,
         chart: Chart,
+        cover: Cover,
     ) -> None:
         assert track.id == self.id
         assert track.title == self.title
@@ -126,6 +128,7 @@ class TestTrack:
         assert track.ugc_artist_name == self.ugc_artist_name
         assert track.podcast_episode_type == self.podcast_episode_type
         assert track.pub_date == self.pub_date
+        assert track.cutout_cover == cover
 
     def test_de_json_none(self, client: Client) -> None:
         assert Track.de_json({}, client) is None
@@ -154,6 +157,7 @@ class TestTrack:
         r_128: R128,
         lyrics_info: LyricsInfo,
         chart: Chart,
+        cover: Cover,
     ) -> None:
         json_dict: Dict[str, JSONType] = {
             'id': self.id,
@@ -205,6 +209,7 @@ class TestTrack:
             'ugcArtistName': self.ugc_artist_name,
             'podcastEpisodeType': self.podcast_episode_type,
             'pubDate': self.pub_date,
+            'cutoutCover': cover.to_dict(),
         }
         track = Track.de_json(json_dict, client)
         assert track is not None
@@ -258,6 +263,7 @@ class TestTrack:
         assert track.ugc_artist_name == self.ugc_artist_name
         assert track.podcast_episode_type == self.podcast_episode_type
         assert track.pub_date == self.pub_date
+        assert track.cutout_cover == cover
 
     def test_de_json_mix_fade(self, client: Client, fade: Fade) -> None:
         track = Track.de_json({'id': self.id, 'fade': fade.to_dict(), 'mixFade': fade.to_dict()}, client)

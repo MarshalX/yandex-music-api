@@ -4,7 +4,7 @@ from yandex_music import Client, JSONType, StationData
 
 
 class TestStationData:
-    name = "Marshal's station"
+    name = 'Тестовая станция'
 
     def test_expected_values(self, station_data: StationData) -> None:
         assert station_data.name == self.name
