@@ -1,5 +1,26 @@
 # Список изменений
 
+## Версия 3.2.3
+
+**05.12.2026**
+
+**Исправлены расхождения моделей с API**
+
+**Незначительные изменения и/или исправления**
+
+- Поля `Playlist.cover`, `Stats.last_month_listeners_delta` и `Supplement.lyrics` стали необязательными ([#757](https://github.com/MarshalX/yandex-music-api/pull/757)).
+- Добавлены новые поля от API ([#757](https://github.com/MarshalX/yandex-music-api/pull/757)):
+    - `Album`: `background_video_id`, `background_video_url`.
+    - `AlbumActionButton`: `web_url`.
+    - `Artist`: `deprecation`, `extra_actions`.
+    - `BriefInfo`: `extra_actions`.
+    - `Playlist`: `personal_color`.
+    - `Track`: `cutout_cover`.
+    - `TracksList`: `playlist_uuid`.
+    - `UpcomingAlbum`: `content_warning`.
+- Новые модели `ArtistDeprecation` и `ArtistExtraAction` ([#757](https://github.com/MarshalX/yandex-music-api/pull/757)).
+- Опечатка API `playlistAbsense` больше не попадает в отчёт о расхождениях как неизвестное поле `Playlist` ([#757](https://github.com/MarshalX/yandex-music-api/pull/757)).
+
 ## Версия 3.2.2
 
 **11.10.2026**
