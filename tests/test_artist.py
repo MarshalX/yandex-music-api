@@ -5,7 +5,9 @@ import pytest
 from yandex_music import (
     AlbumActionButton,
     Artist,
+    ArtistDeprecation,
     ArtistDonationInfo,
+    ArtistExtraAction,
     ArtistTrailerStatus,
     Client,
     ContentRestrictions,
@@ -66,6 +68,8 @@ class TestArtist:
         album_action_button: AlbumActionButton,
         artist_donation_info: ArtistDonationInfo,
         artist_trailer_status: ArtistTrailerStatus,
+        artist_deprecation: ArtistDeprecation,
+        artist_extra_action: ArtistExtraAction,
     ) -> None:
         assert artist.id == self.id
         assert artist.error == self.error
@@ -104,6 +108,8 @@ class TestArtist:
         assert artist.donation_info == artist_donation_info
         assert artist.has_trailer == self.has_trailer
         assert artist.trailer == artist_trailer_status
+        assert artist.deprecation == artist_deprecation
+        assert artist.extra_actions == [artist_extra_action]
 
     def test_de_json_none(self, client: Client) -> None:
         assert Artist.de_json({}, client) is None
@@ -137,6 +143,8 @@ class TestArtist:
         album_action_button: AlbumActionButton,
         artist_donation_info: ArtistDonationInfo,
         artist_trailer_status: ArtistTrailerStatus,
+        artist_deprecation: ArtistDeprecation,
+        artist_extra_action: ArtistExtraAction,
     ) -> None:
         artist_decomposed_dict = [item if isinstance(item, str) else item.to_dict() for item in artist_decomposed]
         json_dict: Dict[str, JSONType] = {
@@ -177,6 +185,8 @@ class TestArtist:
             'donationInfo': artist_donation_info.to_dict(),
             'hasTrailer': self.has_trailer,
             'trailer': artist_trailer_status.to_dict(),
+            'deprecation': artist_deprecation.to_dict(),
+            'extraActions': [artist_extra_action.to_dict()],
         }
         artist = Artist.de_json(json_dict, client)
         assert artist is not None
@@ -218,6 +228,8 @@ class TestArtist:
         assert artist.donation_info == artist_donation_info
         assert artist.has_trailer == self.has_trailer
         assert artist.trailer == artist_trailer_status
+        assert artist.deprecation == artist_deprecation
+        assert artist.extra_actions == [artist_extra_action]
 
     def test_equality(self) -> None:
         a = Artist(self.id)

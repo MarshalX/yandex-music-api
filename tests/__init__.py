@@ -14,12 +14,14 @@ from .test_artist_clip_data import TestArtistClipData
 from .test_artist_clip_item import TestArtistClipItem
 from .test_artist_clips import TestArtistClips
 from .test_artist_concerts import TestArtistConcerts
+from .test_artist_deprecation import TestArtistDeprecation
 from .test_artist_donation_data import TestArtistDonationData
 from .test_artist_donation_goal import TestArtistDonationGoal
 from .test_artist_donation_info import TestArtistDonationInfo
 from .test_artist_donation_item import TestArtistDonationItem
 from .test_artist_donations import TestArtistDonations
 from .test_artist_event import TestArtistEvent
+from .test_artist_extra_action import TestArtistExtraAction
 from .test_artist_info import TestArtistInfo
 from .test_artist_link import TestArtistLink
 from .test_artist_links import TestArtistLinks
@@ -231,12 +233,14 @@ __all__ = [
     'TestArtistClipItem',
     'TestArtistClips',
     'TestArtistConcerts',
+    'TestArtistDeprecation',
     'TestArtistDonationData',
     'TestArtistDonationGoal',
     'TestArtistDonationInfo',
     'TestArtistDonationItem',
     'TestArtistDonations',
     'TestArtistEvent',
+    'TestArtistExtraAction',
     'TestArtistInfo',
     'TestArtistLink',
     'TestArtistLinks',

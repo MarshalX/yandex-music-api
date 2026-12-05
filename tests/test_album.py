@@ -71,6 +71,8 @@ class TestAlbum:
     duration_sec = 200
     has_trailer = True
     sort_order = 'asc'
+    background_video_id = 'fakevideoid100500'
+    background_video_url = 'https://example.com/videos/fakevideoid100500.mp4'
 
     def test_expected_values(
         self,
@@ -146,6 +148,8 @@ class TestAlbum:
         assert album.trailer == album_trailer_status
         assert album.pager == pager
         assert album.sort_order == self.sort_order
+        assert album.background_video_id == self.background_video_id
+        assert album.background_video_url == self.background_video_url
 
     def test_de_json_none(self, client: Client) -> None:
         assert Album.de_json({}, client) is None
@@ -234,6 +238,8 @@ class TestAlbum:
             'trailer': album_trailer_status.to_dict(),
             'pager': pager.to_dict(),
             'sortOrder': self.sort_order,
+            'backgroundVideoId': self.background_video_id,
+            'backgroundVideoUrl': self.background_video_url,
         }
         album = Album.de_json(json_dict, client)
         assert album is not None
@@ -296,6 +302,8 @@ class TestAlbum:
         assert album.trailer == album_trailer_status
         assert album.pager == pager
         assert album.sort_order == self.sort_order
+        assert album.background_video_id == self.background_video_id
+        assert album.background_video_url == self.background_video_url
 
     def test_equality(self) -> None:
         a = Album(self.id)

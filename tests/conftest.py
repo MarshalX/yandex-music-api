@@ -20,12 +20,14 @@ from yandex_music import (
     ArtistClipItem,
     ArtistClips,
     ArtistConcerts,
+    ArtistDeprecation,
     ArtistDonationData,
     ArtistDonationGoal,
     ArtistDonationInfo,
     ArtistDonationItem,
     ArtistDonations,
     ArtistEvent,
+    ArtistExtraAction,
     ArtistInfo,
     ArtistLink,
     ArtistLinks,
@@ -228,11 +230,13 @@ from . import (
     TestArtistAbout,
     TestArtistClipItem,
     TestArtistConcerts,
+    TestArtistDeprecation,
     TestArtistDonationData,
     TestArtistDonationGoal,
     TestArtistDonationInfo,
     TestArtistDonationItem,
     TestArtistEvent,
+    TestArtistExtraAction,
     TestArtistInfo,
     TestArtistLink,
     TestArtistSkeleton,
@@ -441,6 +445,8 @@ class ArtistFactory:
         album_action_button: AlbumActionButton,
         artist_donation_info: ArtistDonationInfo,
         artist_trailer_status: ArtistTrailerStatus,
+        artist_deprecation: ArtistDeprecation,
+        artist_extra_action: ArtistExtraAction,
     ) -> None:
         self.cover = cover
         self.counts = counts
@@ -452,6 +458,8 @@ class ArtistFactory:
         self.album_action_button = album_action_button
         self.artist_donation_info = artist_donation_info
         self.artist_trailer_status = artist_trailer_status
+        self.artist_deprecation = artist_deprecation
+        self.artist_extra_action = artist_extra_action
 
     def get(self, popular_tracks: List[Track], decomposed: Optional[List[Union[str, Artist]]] = None) -> Artist:
         return Artist(
@@ -492,6 +500,8 @@ class ArtistFactory:
             donation_info=self.artist_donation_info,
             has_trailer=TestArtist.has_trailer,
             trailer=self.artist_trailer_status,
+            deprecation=self.artist_deprecation,
+            extra_actions=[self.artist_extra_action],
         )
 
 
@@ -507,6 +517,8 @@ def artist_factory(
     album_action_button: AlbumActionButton,
     artist_donation_info: ArtistDonationInfo,
     artist_trailer_status: ArtistTrailerStatus,
+    artist_deprecation: ArtistDeprecation,
+    artist_extra_action: ArtistExtraAction,
 ) -> ArtistFactory:
     return ArtistFactory(
         cover,
@@ -519,6 +531,8 @@ def artist_factory(
         album_action_button,
         artist_donation_info,
         artist_trailer_status,
+        artist_deprecation,
+        artist_extra_action,
     )
 
 
@@ -555,6 +569,7 @@ class TrackFactory:
         r_128: R128,
         lyrics_info: LyricsInfo,
         chart: Chart,
+        cover: Cover,
     ) -> None:
         self.major = major
         self.normalization = normalization
@@ -564,6 +579,7 @@ class TrackFactory:
         self.r_128 = r_128
         self.lyrics_info = lyrics_info
         self.chart = chart
+        self.cover = cover
 
     def get(
         self, artists: List[Artist], albums: List[Album], track_without_nested_tracks: Optional[Track] = None
@@ -618,6 +634,7 @@ class TrackFactory:
             ugc_artist_name=TestTrack.ugc_artist_name,
             podcast_episode_type=TestTrack.podcast_episode_type,
             pub_date=TestTrack.pub_date,
+            cutout_cover=self.cover,
         )
 
 
@@ -631,8 +648,9 @@ def track_factory(
     r_128: R128,
     lyrics_info: LyricsInfo,
     chart: Chart,
+    cover: Cover,
 ) -> TrackFactory:
-    return TrackFactory(major, normalization, user, meta_data, poetry_lover_match, r_128, lyrics_info, chart)
+    return TrackFactory(major, normalization, user, meta_data, poetry_lover_match, r_128, lyrics_info, chart, cover)
 
 
 @pytest.fixture(scope='session')
@@ -687,6 +705,7 @@ def album_action_button() -> AlbumActionButton:
         TestAlbumActionButton.url,
         TestAlbumActionButton.color,
         TestAlbumActionButton.view_browser,
+        TestAlbumActionButton.web_url,
     )
 
 
@@ -782,6 +801,8 @@ class AlbumFactory:
             trailer=self.album_trailer_status,
             pager=self.pager,
             sort_order=TestAlbum.sort_order,
+            background_video_id=TestAlbum.background_video_id,
+            background_video_url=TestAlbum.background_video_url,
         )
 
 
@@ -934,6 +955,7 @@ class PlaylistFactory:
             child_content=TestPlaylist.child_content,
             derived_colors=self.cover_derived_colors,
             made_for_user=self.made_for_user,
+            personal_color=TestPlaylist.personal_color,
         )
 
 
@@ -2902,6 +2924,22 @@ def artist_donation_info() -> ArtistDonationInfo:
 
 
 @pytest.fixture(scope='session')
+def artist_deprecation() -> ArtistDeprecation:
+    return ArtistDeprecation(target_artist_id=TestArtistDeprecation.target_artist_id)
+
+
+@pytest.fixture(scope='session')
+def artist_extra_action() -> ArtistExtraAction:
+    return ArtistExtraAction(
+        type=TestArtistExtraAction.type,
+        title=TestArtistExtraAction.title,
+        color=TestArtistExtraAction.color,
+        url=TestArtistExtraAction.url,
+        view_browser=TestArtistExtraAction.view_browser,
+    )
+
+
+@pytest.fixture(scope='session')
 def made_for_user(case_forms: CaseForms) -> MadeForUser:
     return MadeForUser(is_made_for_user=TestMadeForUser.is_made_for_user, case_forms=case_forms)
 
@@ -2931,4 +2969,5 @@ def upcoming_album(artist_without_tracks: Artist, content_restrictions: ContentR
         presaved=TestUpcomingAlbum.presaved,
         artists=[artist_without_tracks],
         content_restrictions=content_restrictions,
+        content_warning=TestUpcomingAlbum.content_warning,
     )

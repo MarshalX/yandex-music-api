@@ -8,7 +8,11 @@ from yandex_music import Client, JSONType, Lyrics, Supplement, VideoSupplement
 @pytest.fixture(scope='class')
 def supplement(lyrics: Lyrics, video_supplement: VideoSupplement) -> Supplement:
     return Supplement(
-        TestSupplement.id, lyrics, [video_supplement], TestSupplement.radio_is_available, TestSupplement.description
+        TestSupplement.id,
+        [video_supplement],
+        lyrics,
+        TestSupplement.radio_is_available,
+        TestSupplement.description,
     )
 
 
@@ -31,18 +35,14 @@ class TestSupplement:
     def test_de_json_none(self, client: Client) -> None:
         assert Supplement.de_json({}, client) is None
 
-    def test_de_json_required(self, client: Client, lyrics: Lyrics, video_supplement: VideoSupplement) -> None:
-        json_dict: Dict[str, JSONType] = {
-            'id': self.id,
-            'lyrics': lyrics.to_dict(),
-            'videos': [video_supplement.to_dict()],
-        }
-        supplement = Supplement.de_json(json_dict, client)
+    def test_de_json_required(self, video_supplement: VideoSupplement) -> None:
+        json_dict: Dict[str, JSONType] = {'id': self.id, 'videos': [video_supplement.to_dict()]}
+        supplement = Supplement.de_json(json_dict, Client(strict=True))
         assert supplement is not None
 
         assert supplement.id == self.id
-        assert supplement.lyrics == lyrics
         assert supplement.videos == [video_supplement]
+        assert supplement.lyrics is None
 
     def test_de_json_all(self, client: Client, lyrics: Lyrics, video_supplement: VideoSupplement) -> None:
         json_dict: Dict[str, JSONType] = {
@@ -62,9 +62,9 @@ class TestSupplement:
         assert supplement.description == self.description
 
     def test_equality(self, lyrics: Lyrics, video_supplement: VideoSupplement) -> None:
-        a = Supplement(self.id, lyrics, [video_supplement])
-        b = Supplement(self.id, None, [video_supplement])
-        c = Supplement(self.id, lyrics, [video_supplement])
+        a = Supplement(self.id, [video_supplement], lyrics)
+        b = Supplement(self.id, [video_supplement])
+        c = Supplement(self.id, [video_supplement], lyrics)
 
         assert a != b
         assert hash(a) != hash(b)

@@ -1,3 +1,4 @@
+from dataclasses import field
 from typing import TYPE_CHECKING, Any, List, Optional, Union
 
 from typing_extensions import override
@@ -10,7 +11,9 @@ if TYPE_CHECKING:
     from yandex_music import (
         AlbumActionButton,
         ArtistAlbums,
+        ArtistDeprecation,
         ArtistDonationInfo,
+        ArtistExtraAction,
         ArtistTracks,
         ArtistTrailerStatus,
         ClientType,
@@ -70,6 +73,9 @@ class Artist(YandexMusicModel):
         donation_info (:obj:`yandex_music.ArtistDonationInfo`, optional): Ссылка на донат артисту.
         has_trailer (:obj:`bool`, optional): Есть ли у артиста трейлер.
         trailer (:obj:`yandex_music.ArtistTrailerStatus`, optional): Доступность трейлера артиста.
+        deprecation (:obj:`yandex_music.ArtistDeprecation`, optional): Сведения об устаревшей карточке артиста.
+        extra_actions (:obj:`list` из :obj:`yandex_music.ArtistExtraAction`): Дополнительные кнопки-действия (донат,
+            билеты на концерт и т.п.).
         client (:obj:`yandex_music.Client`): Клиент Yandex Music.
     """
 
@@ -111,6 +117,8 @@ class Artist(YandexMusicModel):
     donation_info: Optional['ArtistDonationInfo'] = None
     has_trailer: Optional[bool] = None
     trailer: Optional['ArtistTrailerStatus'] = None
+    deprecation: Optional['ArtistDeprecation'] = None
+    extra_actions: List['ArtistExtraAction'] = field(default_factory=list)
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

@@ -42,6 +42,12 @@
 
       Класс, представляющий блок клипов артиста
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistDeprecation
+      :link: yandex_music.artist.artist_deprecation
+      :link-type: doc
+
+      Класс, представляющий устаревшую карточку артиста
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistDonationData
       :link: yandex_music.artist.artist_donation_data
       :link-type: doc
@@ -71,6 +77,12 @@
       :link-type: doc
 
       Класс, представляющий блок донатов артиста
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistExtraAction
+      :link: yandex_music.artist.artist_extra_action
+      :link-type: doc
+
+      Класс, представляющий дополнительную кнопку-действие на странице артиста
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistInfo
       :link: yandex_music.artist.artist_info
@@ -179,11 +191,13 @@
    yandex_music.artist.artist_clip_data
    yandex_music.artist.artist_clip_item
    yandex_music.artist.artist_clips
+   yandex_music.artist.artist_deprecation
    yandex_music.artist.artist_donation_data
    yandex_music.artist.artist_donation_goal
    yandex_music.artist.artist_donation_info
    yandex_music.artist.artist_donation_item
    yandex_music.artist.artist_donations
+   yandex_music.artist.artist_extra_action
    yandex_music.artist.artist_info
    yandex_music.artist.artist_link
    yandex_music.artist.artist_links

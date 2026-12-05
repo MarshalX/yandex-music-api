@@ -21,6 +21,7 @@ from yandex_music import (
     TrackShort,
     User,
 )
+from yandex_music.utils.schema_mismatch import SchemaMismatch, reset_reported
 
 
 class TestPlaylist:
@@ -67,6 +68,7 @@ class TestPlaylist:
     regions: Optional[List[str]] = None
     artist_playlist_type = 'TOP'
     child_content = False
+    personal_color = 100
 
     def test_expected_values(
         self,
@@ -151,6 +153,7 @@ class TestPlaylist:
         assert playlist.child_content == self.child_content
         assert playlist.derived_colors == cover_derived_colors
         assert playlist.made_for_user == made_for_user
+        assert playlist.personal_color == self.personal_color
 
     def test_de_json_none(self, client: Client) -> None:
         assert Playlist.de_json({}, client) is None
@@ -158,12 +161,13 @@ class TestPlaylist:
     def test_de_list_none(self, client: Client) -> None:
         assert Playlist.de_list([], client) == []
 
-    def test_de_json_required(self, cover: Cover) -> None:
-        json_dict: Dict[str, JSONType] = {'cover': cover.to_dict()}
+    def test_de_json_required(self) -> None:
+        json_dict: Dict[str, JSONType] = {'kind': self.kind}
         playlist = Playlist.de_json(json_dict, Client(strict=True))
         assert playlist is not None
 
-        assert playlist.cover == cover
+        assert playlist.kind == self.kind
+        assert playlist.cover is None
         assert playlist.owner is None
         assert playlist.made_for is None
         assert playlist.play_counter is None
@@ -253,6 +257,7 @@ class TestPlaylist:
             'childContent': self.child_content,
             'derivedColors': cover_derived_colors.to_dict(),
             'madeForUser': made_for_user.to_dict(),
+            'personalColor': self.personal_color,
         }
         playlist = Playlist.de_json(json_dict, client)
         assert playlist is not None
@@ -319,6 +324,18 @@ class TestPlaylist:
         assert playlist.child_content == self.child_content
         assert playlist.derived_colors == cover_derived_colors
         assert playlist.made_for_user == made_for_user
+        assert playlist.personal_color == self.personal_color
+
+    def test_de_json_playlist_absense_typo_not_reported(self, playlist_absence: PlaylistAbsence) -> None:
+        reports: List[SchemaMismatch] = []
+        client = Client(report_unknown_fields=True, on_schema_mismatch=reports.append)
+        reset_reported()
+
+        playlist = Playlist.de_json({'kind': self.kind, 'playlistAbsense': playlist_absence.to_dict()}, client)
+        assert playlist is not None
+
+        assert playlist.playlist_absence == playlist_absence
+        assert reports == []
 
     def test_equality(
         self,

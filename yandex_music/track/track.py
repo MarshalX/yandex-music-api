@@ -13,6 +13,7 @@ if TYPE_CHECKING:
         Artist,
         Chart,
         ClientType,
+        Cover,
         CoverDerivedColors,
         DownloadInfo,
         FileInfo,
@@ -112,6 +113,7 @@ class Track(YandexMusicModel):
         ugc_artist_name (:obj:`str`, optional): Имя исполнителя пользовательского трека.
         podcast_episode_type (:obj:`str`, optional): Тип выпуска подкаста (например, `full`).
         pub_date (:obj:`str`, optional): Дата публикации выпуска подкаста.
+        cutout_cover (:obj:`yandex_music.Cover`, optional): Вырезанная обложка.
         client (:obj:`yandex_music.Client`): Клиент Yandex Music.
     """
 
@@ -172,6 +174,7 @@ class Track(YandexMusicModel):
     ugc_artist_name: Optional[str] = None
     podcast_episode_type: Optional[str] = None
     pub_date: Optional[str] = None
+    cutout_cover: Optional['Cover'] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

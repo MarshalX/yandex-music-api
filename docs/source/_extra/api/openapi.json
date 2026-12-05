@@ -10825,6 +10825,14 @@
           "sortOrder": {
             "type": "string",
             "description": "Порядок сортировки треков (`asc`, `desc`)."
+          },
+          "backgroundVideoId": {
+            "type": "string",
+            "description": "Идентификатор фонового видео."
+          },
+          "backgroundVideoUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое видео."
           }
         }
       },
@@ -10847,6 +10855,10 @@
           "viewBrowser": {
             "type": "boolean",
             "description": "Открывать ли ссылку во встроенном браузере."
+          },
+          "webUrl": {
+            "type": "string",
+            "description": "URL-ссылка для веб-версии."
           }
         }
       },
@@ -11163,6 +11175,17 @@
           "trailer": {
             "$ref": "#/components/schemas/ArtistTrailerStatus",
             "description": "Доступность трейлера артиста."
+          },
+          "deprecation": {
+            "$ref": "#/components/schemas/ArtistDeprecation",
+            "description": "Сведения об устаревшей карточке артиста."
+          },
+          "extraActions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtistExtraAction"
+            },
+            "description": "Дополнительные кнопки-действия (донат, билеты на концерт и т.п.)."
           }
         }
       },
@@ -11288,6 +11311,16 @@
           }
         }
       },
+      "ArtistDeprecation": {
+        "type": "object",
+        "description": "Класс, представляющий устаревшую карточку артиста.",
+        "properties": {
+          "targetArtistId": {
+            "type": "integer",
+            "description": "Идентификатор артиста, который заменяет текущего."
+          }
+        }
+      },
       "ArtistDonationData": {
         "type": "object",
         "description": "Класс, представляющий данные доната артисту.",
@@ -11389,6 +11422,32 @@
           "tracks",
           "similarToArtistsFromHistory"
         ]
+      },
+      "ArtistExtraAction": {
+        "type": "object",
+        "description": "Класс, представляющий дополнительную кнопку-действие на странице артиста.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип действия."
+          },
+          "title": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "color": {
+            "type": "string",
+            "description": "HEX-цвет кнопки."
+          },
+          "url": {
+            "type": "string",
+            "description": "URL-ссылка."
+          },
+          "viewBrowser": {
+            "type": "boolean",
+            "description": "Открывать ли ссылку во встроенном браузере."
+          }
+        }
       },
       "ArtistInfo": {
         "type": "object",
@@ -11945,6 +12004,13 @@
           "upcomingAlbum": {
             "$ref": "#/components/schemas/UpcomingAlbum",
             "description": "Предстоящий релиз."
+          },
+          "extraActions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtistExtraAction"
+            },
+            "description": "Дополнительные кнопки-действия (донат, билеты на концерт и т.п.)."
           }
         },
         "required": [
@@ -14939,7 +15005,7 @@
         "properties": {
           "cover": {
             "$ref": "#/components/schemas/Cover",
-            "description": "Обложка альбома."
+            "description": "Обложка альбома. Не приходит у только что созданного плейлиста (`yandex_music.Client.users_playlists_create`)."
           },
           "owner": {
             "$ref": "#/components/schemas/User",
@@ -15246,11 +15312,12 @@
           "madeForUser": {
             "$ref": "#/components/schemas/MadeForUser",
             "description": "Признак персонального плейлиста."
+          },
+          "personalColor": {
+            "type": "integer",
+            "description": "Цвет персонального плейлиста. Присутствует у плейлиста итогов года."
           }
-        },
-        "required": [
-          "cover"
-        ]
+        }
       },
       "PlaylistAbsence": {
         "type": "object",
@@ -16590,8 +16657,7 @@
           }
         },
         "required": [
-          "lastMonthListeners",
-          "lastMonthListenersDelta"
+          "lastMonthListeners"
         ]
       },
       "Status": {
@@ -16763,16 +16829,16 @@
             "type": "integer",
             "description": "Уникальный идентификатор дополнительной информации."
           },
-          "lyrics": {
-            "$ref": "#/components/schemas/Lyrics",
-            "description": "Текст песни."
-          },
           "videos": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/VideoSupplement"
             },
             "description": "Видео."
+          },
+          "lyrics": {
+            "$ref": "#/components/schemas/Lyrics",
+            "description": "Текст песни."
           },
           "radioIsAvailable": {
             "type": "boolean",
@@ -16785,7 +16851,6 @@
         },
         "required": [
           "id",
-          "lyrics",
           "videos"
         ]
       },
@@ -17119,6 +17184,10 @@
           "pubDate": {
             "type": "string",
             "description": "Дата публикации выпуска подкаста."
+          },
+          "cutoutCover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Вырезанная обложка."
           }
         },
         "required": [
@@ -17382,6 +17451,10 @@
               "$ref": "#/components/schemas/TrackShort"
             },
             "description": "Список треков в укороченной версии."
+          },
+          "playlistUuid": {
+            "type": "string",
+            "description": "UUID плейлиста."
           }
         },
         "required": [
@@ -17449,6 +17522,10 @@
           "contentRestrictions": {
             "$ref": "#/components/schemas/ContentRestrictions",
             "description": "Ограничения контента."
+          },
+          "contentWarning": {
+            "type": "string",
+            "description": "Тип откровенного контента."
           }
         }
       },

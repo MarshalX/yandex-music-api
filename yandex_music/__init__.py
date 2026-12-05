@@ -47,7 +47,9 @@ from .artist.artist_donation_data import ArtistDonationData
 from .artist.artist_donation_goal import ArtistDonationGoal
 from .artist.artist_donation_item import ArtistDonationItem
 from .artist.artist_donations import ArtistDonations
+from .artist.artist_deprecation import ArtistDeprecation
 from .artist.artist_donation_info import ArtistDonationInfo
+from .artist.artist_extra_action import ArtistExtraAction
 from .artist.artist_info import ArtistInfo
 from .artist.artist_link import ArtistLink
 from .artist.artist_links import ArtistLinks
@@ -286,12 +288,14 @@ __all__ = [
     'ArtistClipItem',
     'ArtistClips',
     'ArtistConcerts',
+    'ArtistDeprecation',
     'ArtistDonationData',
     'ArtistDonationGoal',
     'ArtistDonationInfo',
     'ArtistDonationItem',
     'ArtistDonations',
     'ArtistEvent',
+    'ArtistExtraAction',
     'ArtistInfo',
     'ArtistLink',
     'ArtistLinks',

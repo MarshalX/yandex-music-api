@@ -4,6 +4,7 @@ from typing import TYPE_CHECKING, Any, Dict, List, Optional
 from typing_extensions import override
 
 from yandex_music import YandexMusicModel
+from yandex_music.base import CleanedData
 from yandex_music.utils import model
 
 if TYPE_CHECKING:
@@ -47,7 +48,8 @@ class Playlist(YandexMusicModel):
         Известные значения `type`: `missedLikes`, `recentTracks`.
 
     Attributes:
-        cover (:obj:`yandex_music.Cover`, optional): Обложка альбома.
+        cover (:obj:`yandex_music.Cover`, optional): Обложка альбома. Не приходит у только что созданного плейлиста
+            (:func:`yandex_music.Client.users_playlists_create`).
         owner (:obj:`yandex_music.User`, optional): Владелец плейлиста. Не приходит у плейлистов артиста
             (:func:`yandex_music.Client.artists_brief_info`).
         made_for (:obj:`yandex_music.MadeFor`, optional): Пользователь для которого был создан плейлист. Присутствует
@@ -118,10 +120,11 @@ class Playlist(YandexMusicModel):
         child_content (:obj:`bool`, optional): Является ли плейлист детским контентом.
         derived_colors (:obj:`yandex_music.CoverDerivedColors`, optional): Производные цвета обложки плейлиста.
         made_for_user (:obj:`yandex_music.MadeForUser`, optional): Признак персонального плейлиста.
+        personal_color (:obj:`int`, optional): Цвет персонального плейлиста. Присутствует у плейлиста итогов года.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
-    cover: Optional['Cover']
+    cover: Optional['Cover'] = None
     owner: Optional['User'] = None
     made_for: Optional['MadeFor'] = None
     play_counter: Optional['PlayCounter'] = None
@@ -188,6 +191,7 @@ class Playlist(YandexMusicModel):
     child_content: Optional[bool] = None
     derived_colors: Optional['CoverDerivedColors'] = None
     made_for_user: Optional['MadeForUser'] = None
+    personal_color: Optional[int] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:
@@ -572,6 +576,9 @@ class Playlist(YandexMusicModel):
             if bool(_typo_val):
                 cls_data['playlist_absence'] = PlaylistAbsence.de_json(_typo_val, client)
                 break
+
+        if isinstance(cls_data, CleanedData) and 'playlist_absense' in cls_data.unknown_fields:
+            cls_data.unknown_fields = cls_data.unknown_fields - {'playlist_absense'}
 
         return cls.construct(cls_data, client)
 

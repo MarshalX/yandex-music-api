@@ -17,12 +17,14 @@ class TracksList(YandexMusicModel):
         uid (:obj:`int`): Уникальный идентификатор пользователя.
         revision (:obj:`int`): Актуальность данных TODO.
         tracks (:obj:`list` из :obj:`yandex_music.TrackShort`): Список треков в укороченной версии.
+        playlist_uuid (:obj:`str`, optional): UUID плейлиста.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
     uid: int
     revision: int
     tracks: List['TrackShort']
+    playlist_uuid: Optional[str] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:
