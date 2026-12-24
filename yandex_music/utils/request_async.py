@@ -1,23 +1,28 @@
 """Асинхронный HTTP-клиент."""
 
 import asyncio
+from contextlib import asynccontextmanager
 from http import HTTPStatus
-from typing import TYPE_CHECKING, Any, Dict, Optional, Union, cast
+from io import BytesIO
+from typing import TYPE_CHECKING, Any, AsyncGenerator, AsyncIterator, Dict, Optional, Union, cast
 
 from typing_extensions import override
 
 from yandex_music.exceptions import NetworkError, TimedOutError
+from yandex_music.utils.range_response import BLOCK_SIZE, RangeResponse, parse_file_size
 from yandex_music.utils.request_base import (
     DEFAULT_TIMEOUT,
     HEADERS,
     USER_AGENT,
     DefaultTimeout,
+    NoContent,
     RequestBase,
     TimeoutType,
     _KwargsT,
     default_timeout,
 )
 from yandex_music.utils.schema_mismatch import set_current_endpoint
+from yandex_music.utils.upload_file import UPLOAD_TIMEOUT, UploadFileType, encode_upload_form, get_upload_headers
 
 if TYPE_CHECKING:
     from yandex_music import JSONType
@@ -103,7 +108,7 @@ class Request(RequestBase):
         if not HTTPStatus.OK <= resp.status < HTTPStatus.MULTIPLE_CHOICES:
             self._handle_error_response(resp.status, content)
 
-        return content
+        return NoContent() if resp.status == HTTPStatus.NO_CONTENT else content
 
     async def get(
         self, url: str, params: Optional[Dict[str, Any]] = None, timeout: 'TimeoutType' = default_timeout, **kwargs: Any
@@ -136,7 +141,7 @@ class Request(RequestBase):
     async def post(
         self,
         url: str,
-        data: Optional[Union[Dict[str, Any], str]] = None,
+        data: Optional[Union[Dict[str, Any], str, bytes]] = None,
         timeout: 'TimeoutType' = default_timeout,
         **kwargs: Any,
     ) -> Optional['JSONType']:
@@ -144,7 +149,7 @@ class Request(RequestBase):
 
         Args:
             url (:obj:`str`): Адрес для запроса.
-            data (:obj:`str`): POST тело запроса.
+            data (:obj:`dict` | :obj:`str` | :obj:`bytes`): POST тело запроса.
             timeout (:obj:`int` | :obj:`float`): Используется как время ожидания ответа от сервера вместо указанного
                 при создании пула.
             **kwargs: Произвольные ключевые аргументы для `aiohttp.request`.
@@ -155,8 +160,57 @@ class Request(RequestBase):
         Raises:
             :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
         """
+        headers = {**self.headers, **kwargs.pop('headers', {})}
         result = await self._request_wrapper(
-            'POST', url, headers=self.headers, proxy=self.proxy_url, data=data, timeout=timeout, **kwargs
+            'POST', url, headers=headers, proxy=self.proxy_url, data=data, timeout=timeout, **kwargs
+        )
+        response = self._parse(result)
+        if response is not None:
+            return response.get_result()
+
+        return None
+
+    async def upload(
+        self,
+        url: str,
+        field: str,
+        file: UploadFileType,
+        filename: Optional[str] = None,
+        timeout: 'TimeoutType' = UPLOAD_TIMEOUT,
+        with_authorization: bool = True,
+        **kwargs: Any,
+    ) -> Optional['JSONType']:
+        """Отправка файла POST запросом в формате `multipart/form-data`.
+
+        Note:
+            Файл целиком читается в память.
+
+        Args:
+            url (:obj:`str`): Адрес для запроса.
+            field (:obj:`str`): Название поля формы.
+            file (:obj:`yandex_music.utils.upload_file.UploadFileType`): Содержимое, путь или открытый в
+                двоичном режиме файл.
+            filename (:obj:`str`, optional): Название файла с расширением. По умолчанию берётся из пути.
+            timeout (:obj:`int` | :obj:`float`): Используется как время ожидания ответа от сервера вместо указанного
+                при создании пула.
+            with_authorization (:obj:`bool`, optional): Отправлять ли заголовки клиента вместе с токеном. Отключается
+                для адресов вне API.
+            **kwargs: Произвольные ключевые аргументы для `aiohttp.request`. Заголовки из `headers` дополняют
+                остальные.
+
+        Returns:
+            :obj:`JSONType`: Обработанное тело ответа.
+
+        Raises:
+            :obj:`TypeError`: Если тип файла не поддерживается или он открыт в текстовом режиме.
+            :obj:`ValueError`: Если название файла не передано и его нельзя определить.
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        form = await asyncio.get_running_loop().run_in_executor(None, encode_upload_form, field, file, filename)
+        client_headers: Dict[str, str] = self.headers if with_authorization else {}
+        headers = get_upload_headers(form, client_headers, kwargs.pop('headers', {}))
+        result = await self._request_wrapper(
+            'POST', url, headers=headers, proxy=self.proxy_url, data=BytesIO(form.body), timeout=timeout, **kwargs
         )
         response = self._parse(result)
         if response is not None:
@@ -242,6 +296,59 @@ class Request(RequestBase):
             :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
         """
         return await self._request_wrapper('GET', url, proxy=self.proxy_url, timeout=timeout, **kwargs)
+
+    @asynccontextmanager
+    async def stream_range(
+        self, url: str, start: int = 0, timeout: 'TimeoutType' = default_timeout
+    ) -> AsyncGenerator[Optional[RangeResponse[AsyncIterator[bytes]]], None]:
+        """Отправка GET запроса и получение файла с указанного байта до конца по блокам.
+
+        Note:
+            Соединение закрывается при выходе из контекста. В отличие от остальных методов `timeout` не ограничивает всё
+            время запроса.
+
+        Args:
+            url (:obj:`str`): Адрес для запроса.
+            start (:obj:`int`, optional): Номер первого байта.
+            timeout (:obj:`int` | :obj:`float`): Время ожидания соединения, включая DNS и прокси, и каждой порции
+                данных в секундах.
+
+        Yields:
+            :obj:`yandex_music.utils.range_response.RangeResponse` | :obj:`None`: Часть файла или :obj:`None`, если
+                `start` за концом файла.
+
+        Raises:
+            :class:`yandex_music.exceptions.TimedOutError`: При превышении времени ожидания.
+            :class:`yandex_music.exceptions.UnauthorizedError`: При истёкшей ссылке.
+            :class:`yandex_music.exceptions.NetworkError`: При проблемах с сетью.
+            :class:`yandex_music.exceptions.YandexMusicError`: Если сервер вернул не ту часть файла.
+        """
+        import aiohttp
+
+        set_current_endpoint('GET', url)
+        seconds = self._get_timeout(timeout)
+
+        try:
+            async with aiohttp.request(
+                'GET',
+                url,
+                headers=self._get_range_headers(start),
+                proxy=self.proxy_url,
+                timeout=aiohttp.ClientTimeout(total=None, connect=seconds, sock_connect=seconds, sock_read=seconds),
+            ) as resp:
+                if resp.status == HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE:
+                    yield None
+                    return
+
+                if not HTTPStatus.OK <= resp.status < HTTPStatus.MULTIPLE_CHOICES:
+                    self._handle_error_response(resp.status, await resp.read())
+
+                size = parse_file_size(resp.status, resp.headers, start)
+                yield RangeResponse(size, resp.content.iter_chunked(BLOCK_SIZE))
+        except asyncio.TimeoutError as e:
+            raise TimedOutError from e
+        except aiohttp.ClientError as e:
+            raise NetworkError(e) from e
 
     async def download(self, url: str, filename: str, timeout: 'TimeoutType' = default_timeout, **kwargs: Any) -> None:
         """Отправка запроса на получение содержимого и его запись в файл.

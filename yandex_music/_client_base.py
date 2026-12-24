@@ -1,6 +1,6 @@
 import logging
 from datetime import datetime, timezone
-from typing import Dict, Optional, Union
+from typing import Dict, List, Optional, Sequence, Union
 
 from typing_extensions import TypeGuard
 
@@ -23,6 +23,14 @@ TimestampType = Optional[Union[str, float, int]]
 def is_dict(data: Optional[JSONType]) -> TypeGuard[Dict[str, JSONType]]:
     """TypeGuard для сужения JSONType до словаря."""
     return isinstance(data, dict)
+
+
+def to_str_list(values: Union[Sequence[Union[str, int]], str, int]) -> List[str]:
+    """Приводит одно значение или список значений к списку строк."""
+    if isinstance(values, (str, int)):
+        return [str(values)]
+
+    return [str(value) for value in values]
 
 
 def utc_now_iso() -> str:

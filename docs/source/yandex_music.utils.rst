@@ -42,6 +42,12 @@
 
       Нормализация ключей API-ответов
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RangeResponse
+      :link: yandex_music.utils.range_response
+      :link-type: doc
+
+      Часть файла от запрошенного байта до конца
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Request
       :link: yandex_music.utils.request
       :link-type: doc
@@ -78,6 +84,12 @@
 
       Подпись запроса
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` UploadFile
+      :link: yandex_music.utils.upload_file
+      :link-type: doc
+
+      Подготовка файлов к загрузке на сервер
+
 
 .. toctree::
    :hidden:
@@ -89,9 +101,11 @@
    yandex_music.utils.json_backend
    yandex_music.utils.json_compat
    yandex_music.utils.normalize
+   yandex_music.utils.range_response
    yandex_music.utils.request
    yandex_music.utils.request_async
    yandex_music.utils.request_base
    yandex_music.utils.response
    yandex_music.utils.schema_mismatch
    yandex_music.utils.sign_request
+   yandex_music.utils.upload_file

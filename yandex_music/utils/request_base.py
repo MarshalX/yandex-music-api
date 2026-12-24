@@ -28,6 +28,10 @@ DEFAULT_TIMEOUT = 5
 logging.getLogger('urllib3').setLevel(logging.WARNING)
 
 
+class NoContent(bytes):
+    """Класс, представляющий пустое тело ответа 204, в котором сервер намеренно не прислал данные."""
+
+
 class DefaultTimeout:
     """Заглушка для установки времени ожидания по умолчанию."""
 
@@ -151,6 +155,7 @@ class RequestBase:
 
         Note:
             Если данные отсутствуют в ``result``, то переформировывает ответ используя данные из корня.
+            Массив в корне ответа считается содержимым ``result``.
 
             Нормализация ключей выполняется лениво: здесь нормализуются только ключи верхнего уровня
             ответа и ключи ``result`` (если это словарь). Более глубокие уровни нормализуются
@@ -160,11 +165,14 @@ class RequestBase:
             json_data (:obj:`bytes`): Ответ от API.
 
         Returns:
-            :obj:`yandex_music.utils.response.Response`: Ответ API.
+            :obj:`yandex_music.utils.response.Response` | :obj:`None`: Ответ API или :obj:`None` для ответа 204.
 
         Raises:
             :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
         """
+        if isinstance(json_data, NoContent):
+            return None
+
         try:
             data = self.json_backend.loads(json_data)
         except UnicodeDecodeError as e:
@@ -173,10 +181,41 @@ class RequestBase:
         except (AttributeError, ValueError) as e:
             raise YandexMusicError('Invalid server response') from e
 
-        if isinstance(data, dict) and data.get('result') is None:
+        if isinstance(data, list):
+            data = {'result': data}
+        elif isinstance(data, dict) and data.get('result') is None:
             data = {'result': data, 'error': data.get('error'), 'errorDescription': data.get('errorDescription')}
 
         return Response.de_json(data, self.client)
+
+    def _get_timeout(self, timeout: 'TimeoutType') -> Union[int, float]:
+        """Определение времени ожидания для запроса.
+
+        Args:
+            timeout (:obj:`int` | :obj:`float`): Переданное время ожидания.
+
+        Returns:
+            :obj:`int` | :obj:`float`: Переданное время ожидания или значение клиента.
+        """
+        if isinstance(timeout, DefaultTimeout):
+            return self._timeout
+
+        return timeout
+
+    @staticmethod
+    def _get_range_headers(start: int) -> Dict[str, str]:
+        """Заголовки запроса файла с указанного байта.
+
+        Note:
+            Сжатие отключено, чтобы номера байтов относились к самому файлу.
+
+        Args:
+            start (:obj:`int`): Номер первого байта.
+
+        Returns:
+            :obj:`dict`: Заголовки запроса.
+        """
+        return {'User-Agent': USER_AGENT, 'Range': f'bytes={start}-', 'Accept-Encoding': 'identity'}
 
     def _prepare_kwargs(self, kwargs: _KwargsT) -> _KwargsT:
         """Подготовка аргументов для запроса.
@@ -219,10 +258,10 @@ class RequestBase:
             :class:`yandex_music.exceptions.NotFoundError`: При отсутствии ресурса.
             :class:`yandex_music.exceptions.NetworkError`: При проблемах с сетью.
         """
-        message = 'Unknown error'
+        message = 'Unknown error' if len(content) > 0 else 'Unknown HTTPError'
         try:
             parse = self._parse(content)
-            if parse is not None:
+            if parse is not None and (parse.error is not None or not isinstance(parse.result, list)):
                 message = parse.get_error()
         except YandexMusicError:
             message = 'Unknown HTTPError'
