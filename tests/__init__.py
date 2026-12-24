@@ -139,6 +139,11 @@ from .test_invocation_info import TestInvocationInfo
 from .test_label import TestLabel
 from .test_label_albums import TestLabelAlbums
 from .test_label_artists import TestLabelArtists
+from .test_landing_item import TestLandingItem
+from .test_landing_item_data import TestLandingItemData
+from .test_landing_items import TestLandingItems
+from .test_landing_items_web import TestLandingItemsWeb
+from .test_landing_items_web_meta import TestLandingItemsWebMeta
 from .test_library_ids import TestLibraryIds
 from .test_licence_text_part import TestLicenceTextPart
 from .test_liked_albums_page import TestLikedAlbumsPage
@@ -433,6 +438,11 @@ __all__ = [
     'TestLabel',
     'TestLabelAlbums',
     'TestLabelArtists',
+    'TestLandingItem',
+    'TestLandingItemData',
+    'TestLandingItems',
+    'TestLandingItemsWeb',
+    'TestLandingItemsWebMeta',
     'TestLibraryIds',
     'TestLicenceTextPart',
     'TestLikedAlbumsPage',

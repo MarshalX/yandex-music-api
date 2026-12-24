@@ -64,6 +64,11 @@
       "description": "Миксин для методов, связанных с волной (последняя волна пользователя и её настройки)."
     },
     {
+      "name": "Детский раздел",
+      "x-displayName": "🧸 Детский раздел",
+      "description": "Миксин для методов, связанных с детским разделом и детской коллекцией."
+    },
+    {
       "name": "Дисклеймеры",
       "x-displayName": "🚫 Дисклеймеры",
       "description": "Миксин для методов, связанных с получением дисклеймеров контента."
@@ -2465,6 +2470,351 @@
         ]
       }
     },
+    "/children-landing/catalogue": {
+      "get": {
+        "operationId": "children_landing_catalogue",
+        "summary": "Получение каталога детского раздела.",
+        "description": "Метод библиотеки: [`Client.children_landing_catalogue`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.children_landing_catalogue)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Catalogue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.children_landing_catalogue()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.children_landing_catalogue()"
+          }
+        ]
+      }
+    },
+    "/children-landing/category/{category_id}": {
+      "get": {
+        "operationId": "children_landing_category",
+        "summary": "Получение категории каталога детского раздела.",
+        "description": "Метод библиотеки: [`Client.children_landing_category`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.children_landing_category)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор категории.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Catalogue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.children_landing_category(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.children_landing_category(category_id=...)"
+          }
+        ]
+      }
+    },
+    "/children-landing/category/{category_id}/albums": {
+      "get": {
+        "operationId": "children_landing_category_albums",
+        "summary": "Получение списка альбомов категории.",
+        "description": "Метод библиотеки: [`Client.children_landing_category_albums`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.children_landing_category_albums)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор категории.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/CategoryAlbums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.children_landing_category_albums(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.children_landing_category_albums(category_id=...)"
+          }
+        ]
+      }
+    },
+    "/children-landing/compilations/{compilation_id}": {
+      "get": {
+        "operationId": "children_landing_compilation",
+        "summary": "Получение подборки альбомов.",
+        "description": "Метод библиотеки: [`Client.children_landing_compilation`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.children_landing_compilation)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "compilation_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор подборки.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EditorialAlbums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.children_landing_compilation(compilation_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.children_landing_compilation(compilation_id=...)"
+          }
+        ]
+      }
+    },
+    "/children-landing/editorial/album/{category_id}": {
+      "get": {
+        "operationId": "children_landing_editorial_albums",
+        "summary": "Получение редакционной подборки альбомов.",
+        "description": "Метод библиотеки: [`Client.children_landing_editorial_albums`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.children_landing_editorial_albums)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор подборки.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EditorialAlbums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.children_landing_editorial_albums(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.children_landing_editorial_albums(category_id=...)"
+          }
+        ]
+      }
+    },
+    "/children-landing/editorial/playlist/{category_id}": {
+      "get": {
+        "operationId": "children_landing_editorial_playlists",
+        "summary": "Получение редакционной подборки плейлистов.",
+        "description": "Метод библиотеки: [`Client.children_landing_editorial_playlists`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.children_landing_editorial_playlists)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор подборки.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EditorialPlaylists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.children_landing_editorial_playlists(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.children_landing_editorial_playlists(category_id=...)"
+          }
+        ]
+      }
+    },
     "/clips": {
       "get": {
         "operationId": "clips",
@@ -3760,6 +4110,210 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.label_artists(label_id=...)"
+          }
+        ]
+      }
+    },
+    "/landing-blocks/collection/kids/albums-liked": {
+      "get": {
+        "operationId": "kids_liked_albums",
+        "summary": "Получение понравившихся альбомов из детской коллекции.",
+        "description": "Метод библиотеки: [`Client.kids_liked_albums`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.kids_liked_albums)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LandingItems"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.kids_liked_albums()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.kids_liked_albums()"
+          }
+        ]
+      }
+    },
+    "/landing-blocks/collection/kids/playlists-liked": {
+      "get": {
+        "operationId": "kids_liked_playlists",
+        "summary": "Получение понравившихся плейлистов из детской коллекции.",
+        "description": "Метод библиотеки: [`Client.kids_liked_playlists`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.kids_liked_playlists)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LandingItems"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.kids_liked_playlists()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.kids_liked_playlists()"
+          }
+        ]
+      }
+    },
+    "/landing-blocks/collection/kids/tracks-liked": {
+      "get": {
+        "operationId": "kids_liked_tracks",
+        "summary": "Получение понравившихся треков из детской коллекции.",
+        "description": "Метод библиотеки: [`Client.kids_liked_tracks`](https://ym.marshal.dev/yandex_music._client.children_landing/#yandex_music._client.children_landing.ChildrenLandingMixin.kids_liked_tracks)",
+        "tags": [
+          "Детский раздел"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LandingItems"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.kids_liked_tracks()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.kids_liked_tracks()"
           }
         ]
       }
@@ -18519,6 +19073,145 @@
           "contentId",
           "blocks"
         ]
+      },
+      "LandingItem": {
+        "type": "object",
+        "description": "Класс, представляющий элемент блока лендинга.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип элемента."
+          },
+          "data": {
+            "$ref": "#/components/schemas/LandingItemData",
+            "description": "Данные элемента."
+          }
+        }
+      },
+      "LandingItemData": {
+        "type": "object",
+        "description": "Класс, представляющий данные элемента блока лендинга.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор подборки."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок подборки."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание персонального плейлиста."
+          },
+          "playlistType": {
+            "type": "string",
+            "description": "Тип персонального плейлиста."
+          },
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители альбома."
+          },
+          "artist": {
+            "$ref": "#/components/schemas/Artist",
+            "description": "Исполнитель."
+          },
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Трек."
+          },
+          "chart": {
+            "$ref": "#/components/schemas/ChartPosition",
+            "description": "Позиция в чарте."
+          },
+          "likesCount": {
+            "type": "integer",
+            "description": "Количество лайков."
+          },
+          "trackCount": {
+            "type": "integer",
+            "description": "Количество треков."
+          },
+          "bookmateOptionRequired": {
+            "type": "boolean",
+            "description": "Нужна ли опция Букмейта."
+          },
+          "trailer": {
+            "$ref": "#/components/schemas/AlbumTrailerStatus",
+            "description": "Доступность трейлера."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cover"
+            },
+            "description": "Обложки подборки."
+          }
+        }
+      },
+      "LandingItems": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое блока лендинга.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LandingItem"
+            },
+            "description": "Элементы."
+          },
+          "pager": {
+            "$ref": "#/components/schemas/Pager",
+            "description": "Пагинатор."
+          },
+          "web": {
+            "$ref": "#/components/schemas/LandingItemsWeb",
+            "description": "Данные для веб-версии."
+          }
+        }
+      },
+      "LandingItemsWeb": {
+        "type": "object",
+        "description": "Класс, представляющий данные блока для веб-версии.",
+        "properties": {
+          "meta": {
+            "$ref": "#/components/schemas/LandingItemsWebMeta",
+            "description": "Метаданные страницы."
+          }
+        }
+      },
+      "LandingItemsWebMeta": {
+        "type": "object",
+        "description": "Класс, представляющий метаданные страницы блока.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок страницы."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание страницы."
+          }
+        }
       },
       "LandingList": {
         "type": "object",
