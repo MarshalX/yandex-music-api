@@ -12,6 +12,7 @@ from yandex_music._client_async.device_auth import DeviceAuthMixin
 from yandex_music._client_async.disclaimers import DisclaimersMixin
 from yandex_music._client_async.labels import LabelsMixin
 from yandex_music._client_async.landing import LandingMixin
+from yandex_music._client_async.library import LibraryMixin
 from yandex_music._client_async.likes import LikesMixin
 from yandex_music._client_async.metatags import MetatagsMixin
 from yandex_music._client_async.music_history import MusicHistoryMixin
@@ -42,6 +43,7 @@ class ClientAsync(
     DisclaimersMixin,
     LabelsMixin,
     LandingMixin,
+    LibraryMixin,
     TracksMixin,
     SearchMixin,
     StreamsProgressMixin,

@@ -41,6 +41,21 @@ from .test_chart_info_menu import TestChartInfoMenu
 from .test_chart_info_menu_item import TestChartInfoMenuItem
 from .test_clip import TestClip
 from .test_clips_will_like import TestClipsWillLike
+from .test_collection_sync import TestCollectionSync
+from .test_collection_sync_checksum import TestCollectionSyncChecksum
+from .test_collection_sync_error import TestCollectionSyncError
+from .test_collection_sync_info import TestCollectionSyncInfo
+from .test_collection_sync_item import TestCollectionSyncItem
+from .test_collection_sync_playlist import TestCollectionSyncPlaylist
+from .test_collection_sync_playlist_id import TestCollectionSyncPlaylistId
+from .test_collection_sync_playlist_revision import TestCollectionSyncPlaylistRevision
+from .test_collection_sync_playlists import TestCollectionSyncPlaylists
+from .test_collection_sync_playlists_values import TestCollectionSyncPlaylistsValues
+from .test_collection_sync_presaves import TestCollectionSyncPresaves
+from .test_collection_sync_presaves_values import TestCollectionSyncPresavesValues
+from .test_collection_sync_section import TestCollectionSyncSection
+from .test_collection_sync_sections import TestCollectionSyncSections
+from .test_collection_sync_values import TestCollectionSyncValues
 from .test_combined_session import TestCombinedSession
 from .test_combined_session_item import TestCombinedSessionItem
 from .test_combined_session_landing import TestCombinedSessionLanding
@@ -100,7 +115,10 @@ from .test_invocation_info import TestInvocationInfo
 from .test_label import TestLabel
 from .test_label_albums import TestLabelAlbums
 from .test_label_artists import TestLabelArtists
+from .test_library_ids import TestLibraryIds
 from .test_licence_text_part import TestLicenceTextPart
+from .test_liked_albums_page import TestLikedAlbumsPage
+from .test_liked_artists_page import TestLikedArtistsPage
 from .test_link import TestLink
 from .test_lyric_view import TestLyricView
 from .test_lyric_views_status import TestLyricViewsStatus
@@ -159,6 +177,7 @@ from .test_presaves import TestPresaves
 from .test_price import TestPrice
 from .test_product import TestProduct
 from .test_promotion import TestPromotion
+from .test_q2v_suggestion_feedback import TestQ2vSuggestionFeedback
 from .test_queue_item import TestQueueItem
 from .test_r128 import TestR128
 from .test_ratings import TestRatings
@@ -169,7 +188,18 @@ from .test_rotor_session import TestRotorSession
 from .test_rotor_session_tracks import TestRotorSessionTracks
 from .test_rotor_settings import TestRotorSettings
 from .test_search_banner import TestSearchBanner
+from .test_search_best_album import TestSearchBestAlbum
+from .test_search_best_artists import TestSearchBestArtists
+from .test_search_best_overview import TestSearchBestOverview
+from .test_search_best_playlist import TestSearchBestPlaylist
+from .test_search_best_releases import TestSearchBestReleases
+from .test_search_best_wave import TestSearchBestWave
+from .test_search_feedback import TestSearchFeedback
+from .test_search_filter import TestSearchFilter
+from .test_search_mixed import TestSearchMixed
+from .test_search_mixed_item import TestSearchMixedItem
 from .test_search_result import TestSearchResult
+from .test_search_wave import TestSearchWave
 from .test_sequence import TestSequence
 from .test_session_event import TestSessionEvent
 from .test_session_feedback import TestSessionFeedback
@@ -224,6 +254,7 @@ from .test_vinyl import TestVinyl
 from .test_wave import TestWave
 from .test_wave_agent import TestWaveAgent
 from .test_wave_agent_entity import TestWaveAgentEntity
+from .test_wave_colors import TestWaveColors
 from .test_wave_default_station import TestWaveDefaultStation
 from .test_wave_settings import TestWaveSettings
 from .test_wave_settings_block import TestWaveSettingsBlock
@@ -272,6 +303,21 @@ __all__ = [
     'TestChartInfoMenuItem',
     'TestClip',
     'TestClipsWillLike',
+    'TestCollectionSync',
+    'TestCollectionSyncChecksum',
+    'TestCollectionSyncError',
+    'TestCollectionSyncInfo',
+    'TestCollectionSyncItem',
+    'TestCollectionSyncPlaylist',
+    'TestCollectionSyncPlaylistId',
+    'TestCollectionSyncPlaylistRevision',
+    'TestCollectionSyncPlaylists',
+    'TestCollectionSyncPlaylistsValues',
+    'TestCollectionSyncPresaves',
+    'TestCollectionSyncPresavesValues',
+    'TestCollectionSyncSection',
+    'TestCollectionSyncSections',
+    'TestCollectionSyncValues',
     'TestCombinedSession',
     'TestCombinedSessionItem',
     'TestCombinedSessionLanding',
@@ -331,7 +377,10 @@ __all__ = [
     'TestLabel',
     'TestLabelAlbums',
     'TestLabelArtists',
+    'TestLibraryIds',
     'TestLicenceTextPart',
+    'TestLikedAlbumsPage',
+    'TestLikedArtistsPage',
     'TestLink',
     'TestLyricView',
     'TestLyricViewsStatus',
@@ -390,6 +439,7 @@ __all__ = [
     'TestPrice',
     'TestProduct',
     'TestPromotion',
+    'TestQ2vSuggestionFeedback',
     'TestQueueItem',
     'TestR128',
     'TestRatings',
@@ -400,7 +450,18 @@ __all__ = [
     'TestRotorSessionTracks',
     'TestRotorSettings',
     'TestSearchBanner',
+    'TestSearchBestAlbum',
+    'TestSearchBestArtists',
+    'TestSearchBestOverview',
+    'TestSearchBestPlaylist',
+    'TestSearchBestReleases',
+    'TestSearchBestWave',
+    'TestSearchFeedback',
+    'TestSearchFilter',
+    'TestSearchMixed',
+    'TestSearchMixedItem',
     'TestSearchResult',
+    'TestSearchWave',
     'TestSequence',
     'TestSessionEvent',
     'TestSessionFeedback',
@@ -455,6 +516,7 @@ __all__ = [
     'TestWave',
     'TestWaveAgent',
     'TestWaveAgentEntity',
+    'TestWaveColors',
     'TestWaveDefaultStation',
     'TestWaveSettings',
     'TestWaveSettingsBlock',

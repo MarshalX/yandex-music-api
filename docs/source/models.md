@@ -332,6 +332,7 @@
    yandex_music.genre
    yandex_music.label
    yandex_music.landing
+   yandex_music.library
    yandex_music.metatag
    yandex_music.music_history
    yandex_music.pin

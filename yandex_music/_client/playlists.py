@@ -17,9 +17,11 @@ from yandex_music._client import log
 from yandex_music._client._batch import _BatchMixin
 from yandex_music._client_base import UserIdType, is_dict
 from yandex_music.utils.difference import Difference
+from yandex_music.utils.upload_file import UPLOAD_TIMEOUT, UploadFileType
 
 if TYPE_CHECKING:
     from yandex_music.utils.request import Request
+    from yandex_music.utils.request_base import TimeoutType
 
 
 class PlaylistsMixin(_BatchMixin):
@@ -659,6 +661,114 @@ class PlaylistsMixin(_BatchMixin):
             return [kind for kind in result if isinstance(kind, int)]
         return []
 
+    @log
+    def users_playlists_cover_upload(
+        self,
+        kind: Union[str, int],
+        image: UploadFileType,
+        filename: Optional[str] = None,
+        user_id: UserIdType = None,
+        timeout: 'TimeoutType' = UPLOAD_TIMEOUT,
+        **kwargs: Any,
+    ) -> Optional[Playlist]:
+        """Загрузка обложки плейлиста.
+
+        Note:
+            Поддерживаются изображения PNG и JPEG размером до 20 МБ.
+
+            Файл целиком читается в память.
+
+        Args:
+            kind (:obj:`str` | :obj:`int`): Уникальный идентификатор плейлиста.
+            image (:obj:`yandex_music.utils.upload_file.UploadFileType`): Содержимое, путь или открытый в
+                двоичном режиме файл.
+            filename (:obj:`str`, optional): Название файла с расширением. По умолчанию берётся из пути.
+            user_id (:obj:`str` | :obj:`int`, optional): Уникальный идентификатор пользователя. Если не указан
+                используется ID текущего пользователя.
+            timeout (:obj:`int` | :obj:`float`, optional): Время ожидания загрузки в секундах.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.Playlist` | :obj:`None`: Изменённый плейлист или :obj:`None`.
+
+        Raises:
+            :obj:`TypeError`: Тип файла не поддерживается или он открыт в текстовом режиме.
+            :obj:`ValueError`: Название файла не передано и его нельзя определить.
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        if user_id is None and self.account_uid is not None:
+            user_id = self.account_uid
+
+        url = f'{self.base_url}/users/{user_id}/playlists/{kind}/cover/upload'
+
+        result = self._request.upload(url, 'image', image, filename, timeout, **kwargs)
+
+        return Playlist.de_json(result, self)
+
+    @log
+    def users_playlists_change_position(
+        self,
+        kind: Union[str, int],
+        from_: int,
+        to: int,
+        user_id: UserIdType = None,
+        **kwargs: Any,
+    ) -> bool:
+        """Перемещение плейлиста в списке плейлистов пользователя.
+
+        Note:
+            Позиции считаются в списке, в который входит и плейлист «Мне нравится».
+
+        Args:
+            kind (:obj:`str` | :obj:`int`): Уникальный идентификатор плейлиста.
+            from_ (:obj:`int`): Текущая позиция плейлиста, начиная с нуля.
+            to (:obj:`int`): Новая позиция плейлиста, начиная с нуля.
+            user_id (:obj:`str` | :obj:`int`, optional): Уникальный идентификатор пользователя. Если не указан
+                используется ID текущего пользователя.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`bool`: :obj:`True`, если сервер ответил `ok`, иначе :obj:`False`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        if user_id is None and self.account_uid is not None:
+            user_id = self.account_uid
+
+        url = f'{self.base_url}/users/{user_id}/playlists/{kind}/change-position'
+
+        result = self._request.post(url, params={'from': from_, 'to': to}, **kwargs)
+
+        return result == 'ok'
+
+    @log
+    def users_playlists_cover_clear(
+        self, kind: Union[str, int], user_id: UserIdType = None, **kwargs: Any
+    ) -> Optional[Playlist]:
+        """Удаление загруженной обложки плейлиста.
+
+        Args:
+            kind (:obj:`str` | :obj:`int`): Уникальный идентификатор плейлиста.
+            user_id (:obj:`str` | :obj:`int`, optional): Уникальный идентификатор пользователя. Если не указан
+                используется ID текущего пользователя.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.Playlist` | :obj:`None`: Изменённый плейлист или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        if user_id is None and self.account_uid is not None:
+            user_id = self.account_uid
+
+        url = f'{self.base_url}/users/{user_id}/playlists/{kind}/cover/clear'
+
+        result = self._request.post(url, **kwargs)
+
+        return Playlist.de_json(result, self)
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`users_settings`
@@ -697,3 +807,9 @@ class PlaylistsMixin(_BatchMixin):
     usersPlaylistsTrailer = users_playlists_trailer
     #: Псевдоним для :attr:`users_playlists_kinds`
     usersPlaylistsKinds = users_playlists_kinds
+    #: Псевдоним для :attr:`users_playlists_cover_upload`
+    usersPlaylistsCoverUpload = users_playlists_cover_upload
+    #: Псевдоним для :attr:`users_playlists_change_position`
+    usersPlaylistsChangePosition = users_playlists_change_position
+    #: Псевдоним для :attr:`users_playlists_cover_clear`
+    usersPlaylistsCoverClear = users_playlists_cover_clear

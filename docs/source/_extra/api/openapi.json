@@ -79,6 +79,11 @@
       "description": "Миксин для методов, связанных с историей прослушивания."
     },
     {
+      "name": "Коллекция",
+      "x-displayName": "📚 Коллекция",
+      "description": "Миксин для методов, связанных с коллекцией пользователя целиком."
+    },
+    {
       "name": "Концерты",
       "x-displayName": "🎫 Концерты",
       "description": "Миксин для методов, связанных с концертами и афишей."
@@ -2545,6 +2550,99 @@
         ]
       }
     },
+    "/collection/sync": {
+      "post": {
+        "operationId": "collection_sync",
+        "summary": "Получение изменившихся разделов коллекции.",
+        "description": "Метод библиотеки: [`Client.collection_sync`](https://ym.marshal.dev/yandex_music._client.library/#yandex_music._client.library.LibraryMixin.collection_sync)",
+        "tags": [
+          "Коллекция"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "likedTracks": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "likedAlbums": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "likedArtists": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "likedClips": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "likedWaves": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "likedPlaylists": {
+                    "type": "string",
+                    "description": "Известные понравившиеся плейлисты. Заменяет значение раздела из `revisions`."
+                  },
+                  "ownPlaylists": {
+                    "type": "string",
+                    "description": "Известные собственные плейлисты. Заменяет значение раздела из `revisions`."
+                  },
+                  "presavedAlbums": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/CollectionSync"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.collection_sync(revisions=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.collection_sync(revisions=...)"
+          }
+        ]
+      }
+    },
     "/concerts/feed": {
       "get": {
         "operationId": "concerts_feed",
@@ -3811,6 +3909,56 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.podcasts()"
+          }
+        ]
+      }
+    },
+    "/library/all-ids": {
+      "get": {
+        "operationId": "library_all_ids",
+        "summary": "Получение идентификаторов всего, что есть в коллекции.",
+        "description": "Метод библиотеки: [`Client.library_all_ids`](https://ym.marshal.dev/yandex_music._client.library/#yandex_music._client.library.LibraryMixin.library_all_ids)",
+        "tags": [
+          "Коллекция"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LibraryIds"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.library_all_ids()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.library_all_ids()"
           }
         ]
       }
@@ -7622,6 +7770,197 @@
         ]
       }
     },
+    "/search/feedback": {
+      "post": {
+        "operationId": "search_feedback",
+        "summary": "Отправка действия пользователя с результатом поиска.",
+        "description": "Метод библиотеки: [`Client.search_feedback`](https://ym.marshal.dev/yandex_music._client.search/#yandex_music._client.search.SearchMixin.search_feedback)",
+        "tags": [
+          "Поиск"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "timestamp": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "clientNow": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.search_feedback(feedback=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.search_feedback(feedback=...)"
+          }
+        ]
+      }
+    },
+    "/search/instant/mixed": {
+      "get": {
+        "operationId": "search_instant_mixed",
+        "summary": "Поиск со смешанными результатами.",
+        "description": "Метод библиотеки: [`Client.search_instant_mixed`](https://ym.marshal.dev/yandex_music._client.search/#yandex_music._client.search.SearchMixin.search_instant_mixed)",
+        "tags": [
+          "Поиск"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "description": "Текст запроса.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество результатов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nocorrect",
+            "in": "query",
+            "required": false,
+            "description": "Отключить ли исправление ошибок в запросе.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withBestResults",
+            "in": "query",
+            "required": false,
+            "description": "Вернуть ли лучшие результаты.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "withLikesCount",
+            "in": "query",
+            "required": false,
+            "description": "Вернуть ли количество отметок \"Мне нравится\".",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "description": "Фильтр результатов.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/SearchMixed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.search_instant_mixed(text=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.search_instant_mixed(text=...)"
+          }
+        ]
+      }
+    },
     "/search/suggest": {
       "get": {
         "operationId": "search_suggest",
@@ -7677,6 +8016,71 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.search_suggest(part=...)"
+          }
+        ]
+      }
+    },
+    "/search/suggestions/q2v/feedback": {
+      "post": {
+        "operationId": "search_q2v_suggestions_feedback",
+        "summary": "Отправка показов и нажатий подсказок запроса для волны.",
+        "description": "Метод библиотеки: [`Client.search_q2v_suggestions_feedback`](https://ym.marshal.dev/yandex_music._client.search/#yandex_music._client.search.SearchMixin.search_q2v_suggestions_feedback)",
+        "tags": [
+          "Поиск"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "events": {
+                    "type": "string",
+                    "description": "Действия. Можно передать и одно."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.search_q2v_suggestions_feedback(events=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.search_q2v_suggestions_feedback(events=...)"
           }
         ]
       }
@@ -9286,6 +9690,83 @@
         ]
       }
     },
+    "/users/{user_id}/dislikes/clips/actions/add": {
+      "post": {
+        "operationId": "users_dislikes_clips_add",
+        "summary": "Поставить отметку \"Не рекомендовать\" клипу или клипам.",
+        "description": "Метод библиотеки: [`Client.users_dislikes_clips_add`](https://ym.marshal.dev/yandex_music._client.likes/#yandex_music._client.likes.LikesMixin.users_dislikes_clips_add)",
+        "tags": [
+          "Лайки и дизлайки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "clips": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_dislikes_clips_add(clip_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_dislikes_clips_add(clip_ids=...)"
+          }
+        ]
+      }
+    },
     "/users/{user_id}/dislikes/tracks": {
       "get": {
         "operationId": "users_dislikes_tracks",
@@ -9662,6 +10143,122 @@
         ]
       }
     },
+    "/users/{user_id}/likes/albums/page": {
+      "get": {
+        "operationId": "users_likes_albums_page",
+        "summary": "Постраничное получение альбомов с отметкой \"Мне нравится\".",
+        "description": "Метод библиотеки: [`Client.users_likes_albums_page`](https://ym.marshal.dev/yandex_music._client.likes/#yandex_music._client.likes.LikesMixin.users_likes_albums_page)",
+        "tags": [
+          "Лайки и дизлайки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "rich",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort-by",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort-order",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "metaType",
+            "in": "query",
+            "required": false,
+            "description": "Тип альбомов, например `podcast`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LikedAlbumsPage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_likes_albums_page()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_likes_albums_page()"
+          }
+        ]
+      }
+    },
     "/users/{user_id}/likes/albums/remove": {
       "post": {
         "operationId": "users_likes_albums_remove",
@@ -9886,6 +10483,113 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_likes_artists_add(artist_ids=...)"
+          }
+        ]
+      }
+    },
+    "/users/{user_id}/likes/artists/page": {
+      "get": {
+        "operationId": "users_likes_artists_page",
+        "summary": "Постраничное получение исполнителей с отметкой \"Мне нравится\".",
+        "description": "Метод библиотеки: [`Client.users_likes_artists_page`](https://ym.marshal.dev/yandex_music._client.likes/#yandex_music._client.likes.LikesMixin.users_likes_artists_page)",
+        "tags": [
+          "Лайки и дизлайки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "withTimestamps",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "sort-by",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort-order",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LikedArtistsPage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_likes_artists_page()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_likes_artists_page()"
           }
         ]
       }
@@ -11035,6 +11739,246 @@
         ]
       }
     },
+    "/users/{user_id}/playlists/{kind}/change-position": {
+      "post": {
+        "operationId": "users_playlists_change_position",
+        "summary": "Перемещение плейлиста в списке плейлистов пользователя.",
+        "description": "Метод библиотеки: [`Client.users_playlists_change_position`](https://ym.marshal.dev/yandex_music._client.playlists/#yandex_music._client.playlists.PlaylistsMixin.users_playlists_change_position)",
+        "tags": [
+          "Плейлисты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор плейлиста.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "Текущая позиция плейлиста, начиная с нуля.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "description": "Новая позиция плейлиста, начиная с нуля.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_playlists_change_position(kind=..., from_=..., to=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_playlists_change_position(kind=..., from_=..., to=...)"
+          }
+        ]
+      }
+    },
+    "/users/{user_id}/playlists/{kind}/cover/clear": {
+      "post": {
+        "operationId": "users_playlists_cover_clear",
+        "summary": "Удаление загруженной обложки плейлиста.",
+        "description": "Метод библиотеки: [`Client.users_playlists_cover_clear`](https://ym.marshal.dev/yandex_music._client.playlists/#yandex_music._client.playlists.PlaylistsMixin.users_playlists_cover_clear)",
+        "tags": [
+          "Плейлисты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор плейлиста.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Playlist"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_playlists_cover_clear(kind=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_playlists_cover_clear(kind=...)"
+          }
+        ]
+      }
+    },
+    "/users/{user_id}/playlists/{kind}/cover/upload": {
+      "post": {
+        "operationId": "users_playlists_cover_upload",
+        "summary": "Загрузка обложки плейлиста.",
+        "description": "Метод библиотеки: [`Client.users_playlists_cover_upload`](https://ym.marshal.dev/yandex_music._client.playlists/#yandex_music._client.playlists.PlaylistsMixin.users_playlists_cover_upload)",
+        "tags": [
+          "Плейлисты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор плейлиста.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Playlist"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_playlists_cover_upload(kind=..., image=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_playlists_cover_upload(kind=..., image=...)"
+          }
+        ]
+      }
+    },
     "/users/{user_id}/playlists/{kind}/delete": {
       "post": {
         "operationId": "users_playlists_delete",
@@ -11758,6 +12702,142 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_presaves_remove(album_id=...)"
+          }
+        ]
+      }
+    },
+    "/users/{user_id}/search-history": {
+      "get": {
+        "operationId": "users_search_history",
+        "summary": "Получение истории поиска.",
+        "description": "Метод библиотеки: [`Client.users_search_history`](https://ym.marshal.dev/yandex_music._client.search/#yandex_music._client.search.SearchMixin.users_search_history)",
+        "tags": [
+          "Поиск"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "supportedTypes",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SearchMixedItem"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_search_history()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_search_history()"
+          }
+        ]
+      }
+    },
+    "/users/{user_id}/search-history/clear": {
+      "get": {
+        "operationId": "users_search_history_clear",
+        "summary": "Очистка истории поиска.",
+        "description": "Метод библиотеки: [`Client.users_search_history_clear`](https://ym.marshal.dev/yandex_music._client.search/#yandex_music._client.search.SearchMixin.users_search_history_clear)",
+        "tags": [
+          "Поиск"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор пользователя. Если не указан используется ID текущего пользователя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.users_search_history_clear()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.users_search_history_clear()"
           }
         ]
       }
@@ -13787,6 +14867,304 @@
           }
         }
       },
+      "CollectionSync": {
+        "type": "object",
+        "description": "Класс, представляющий результат синхронизации коллекции.",
+        "properties": {
+          "values": {
+            "$ref": "#/components/schemas/CollectionSyncSections",
+            "description": "Запрошенные разделы."
+          }
+        }
+      },
+      "CollectionSyncChecksum": {
+        "type": "object",
+        "description": "Класс, представляющий контрольные суммы раздела коллекции.",
+        "properties": {
+          "albumIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма понравившихся альбомов."
+          },
+          "likedArtistIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма понравившихся исполнителей."
+          },
+          "dislikedArtistIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма нерекомендуемых исполнителей."
+          },
+          "likedClipIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма понравившихся клипов."
+          },
+          "dislikedClipIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма нерекомендуемых клипов."
+          },
+          "likedTrackIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма понравившихся треков."
+          },
+          "dislikedTrackIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма нерекомендуемых треков."
+          },
+          "likedWavesMurMur2": {
+            "type": "string",
+            "description": "Сумма понравившихся волн."
+          },
+          "trackIdsMurMur2": {
+            "type": "string",
+            "description": "Сумма треков плейлиста."
+          }
+        }
+      },
+      "CollectionSyncError": {
+        "type": "object",
+        "description": "Класс, представляющий ошибку синхронизации раздела коллекции.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Код ошибки."
+          }
+        }
+      },
+      "CollectionSyncInfo": {
+        "type": "object",
+        "description": "Класс, представляющий состояние раздела коллекции на сервере.",
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "description": "Ревизия раздела."
+          },
+          "snapshot": {
+            "type": "integer",
+            "description": "Снимок содержимого. Только у плейлистов."
+          },
+          "checksum": {
+            "$ref": "#/components/schemas/CollectionSyncChecksum",
+            "description": "Контрольные суммы."
+          }
+        }
+      },
+      "CollectionSyncItem": {
+        "type": "object",
+        "description": "Класс, представляющий элемент раздела коллекции.",
+        "properties": {
+          "trackId": {
+            "type": "string",
+            "description": "Уникальный идентификатор трека."
+          },
+          "albumId": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Уникальный идентификатор альбома."
+          },
+          "artistId": {
+            "type": "integer",
+            "description": "Уникальный идентификатор исполнителя."
+          },
+          "clipId": {
+            "type": "string",
+            "description": "Уникальный идентификатор клипа."
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Сиды волны."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Дата и время добавления в формате ISO 8601."
+          }
+        }
+      },
+      "CollectionSyncPlaylist": {
+        "type": "object",
+        "description": "Класс, представляющий плейлист из коллекции.",
+        "properties": {
+          "compositeData": {
+            "$ref": "#/components/schemas/CollectionSyncPlaylistId",
+            "description": "Составной идентификатор плейлиста."
+          },
+          "info": {
+            "$ref": "#/components/schemas/CollectionSyncInfo",
+            "description": "Состояние плейлиста на сервере."
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectionSyncItem"
+            },
+            "description": "Треки плейлиста. Только у собственных плейлистов."
+          }
+        }
+      },
+      "CollectionSyncPlaylistId": {
+        "type": "object",
+        "description": "Класс, представляющий составной идентификатор плейлиста.",
+        "properties": {
+          "uid": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Уникальный идентификатор владельца плейлиста."
+          },
+          "kind": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Уникальный идентификатор плейлиста у владельца."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Дата и время добавления в формате ISO 8601."
+          }
+        }
+      },
+      "CollectionSyncPlaylists": {
+        "type": "object",
+        "description": "Класс, представляющий раздел коллекции с плейлистами.",
+        "properties": {
+          "values": {
+            "$ref": "#/components/schemas/CollectionSyncPlaylistsValues",
+            "description": "Плейлисты раздела."
+          },
+          "error": {
+            "$ref": "#/components/schemas/CollectionSyncError",
+            "description": "Ошибка синхронизации раздела."
+          }
+        }
+      },
+      "CollectionSyncPlaylistsValues": {
+        "type": "object",
+        "description": "Класс, представляющий плейлисты из раздела коллекции.",
+        "properties": {
+          "liked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectionSyncPlaylist"
+            },
+            "description": "Понравившиеся плейлисты."
+          },
+          "playlists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectionSyncPlaylist"
+            },
+            "description": "Собственные плейлисты."
+          }
+        }
+      },
+      "CollectionSyncPresaves": {
+        "type": "object",
+        "description": "Класс, представляющий раздел коллекции с предсохранёнными альбомами.",
+        "properties": {
+          "values": {
+            "$ref": "#/components/schemas/CollectionSyncPresavesValues",
+            "description": "Альбомы раздела."
+          },
+          "error": {
+            "$ref": "#/components/schemas/CollectionSyncError",
+            "description": "Ошибка синхронизации раздела."
+          }
+        }
+      },
+      "CollectionSyncPresavesValues": {
+        "type": "object",
+        "description": "Класс, представляющий предсохранённые альбомы из раздела коллекции.",
+        "properties": {
+          "presavedAlbums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpcomingAlbum"
+            },
+            "description": "Предсохранённые альбомы."
+          }
+        }
+      },
+      "CollectionSyncSection": {
+        "type": "object",
+        "description": "Класс, представляющий раздел коллекции.",
+        "properties": {
+          "info": {
+            "$ref": "#/components/schemas/CollectionSyncInfo",
+            "description": "Состояние раздела на сервере."
+          },
+          "values": {
+            "$ref": "#/components/schemas/CollectionSyncValues",
+            "description": "Все элементы раздела. Отсутствуют, если переданная ревизия актуальна."
+          },
+          "error": {
+            "$ref": "#/components/schemas/CollectionSyncError",
+            "description": "Ошибка синхронизации раздела."
+          }
+        }
+      },
+      "CollectionSyncSections": {
+        "type": "object",
+        "description": "Класс, представляющий запрошенные разделы коллекции.",
+        "properties": {
+          "likedTracks": {
+            "$ref": "#/components/schemas/CollectionSyncSection",
+            "description": "Треки с отметками."
+          },
+          "likedAlbums": {
+            "$ref": "#/components/schemas/CollectionSyncSection",
+            "description": "Альбомы с отметками."
+          },
+          "likedArtists": {
+            "$ref": "#/components/schemas/CollectionSyncSection",
+            "description": "Исполнители с отметками."
+          },
+          "likedClips": {
+            "$ref": "#/components/schemas/CollectionSyncSection",
+            "description": "Клипы с отметками."
+          },
+          "likedWaves": {
+            "$ref": "#/components/schemas/CollectionSyncSection",
+            "description": "Волны с отметками."
+          },
+          "likedPlaylists": {
+            "$ref": "#/components/schemas/CollectionSyncPlaylists",
+            "description": "Понравившиеся плейлисты."
+          },
+          "ownPlaylists": {
+            "$ref": "#/components/schemas/CollectionSyncPlaylists",
+            "description": "Собственные плейлисты."
+          },
+          "presavedAlbums": {
+            "$ref": "#/components/schemas/CollectionSyncPresaves",
+            "description": "Предсохранённые альбомы."
+          }
+        }
+      },
+      "CollectionSyncValues": {
+        "type": "object",
+        "description": "Класс, представляющий элементы раздела коллекции.",
+        "properties": {
+          "liked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectionSyncItem"
+            },
+            "description": "Понравившиеся элементы."
+          },
+          "disliked": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectionSyncItem"
+            },
+            "description": "Нерекомендуемые элементы."
+          }
+        }
+      },
       "CombinedSession": {
         "type": "object",
         "description": "Класс, представляющий комбинированную сессию радио (треки и клипы).",
@@ -15364,6 +16742,68 @@
           "title"
         ]
       },
+      "LibraryIds": {
+        "type": "object",
+        "description": "Класс, представляющий идентификаторы всего, что есть в коллекции пользователя.",
+        "properties": {
+          "defaultLibrary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Треки с отметками. Значение `1` у понравившихся, `-1` у нерекомендуемых."
+          },
+          "library": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Треки из плейлистов пользователя."
+          },
+          "artists": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Исполнители."
+          },
+          "albums": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Альбомы."
+          },
+          "playlists": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Плейлисты. Идентификаторы вида `uid:kind`."
+          },
+          "users": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Пользователи."
+          },
+          "genres": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Жанры."
+          },
+          "labels": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "description": "Лейблы."
+          }
+        }
+      },
       "LicenceTextPart": {
         "type": "object",
         "description": "Класс, представляющий часть текста с ссылкой на лицензионное соглашение.",
@@ -15429,6 +16869,40 @@
         "required": [
           "type"
         ]
+      },
+      "LikedAlbumsPage": {
+        "type": "object",
+        "description": "Класс, представляющий страницу понравившихся альбомов.",
+        "properties": {
+          "albums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Like"
+            },
+            "description": "Альбомы с отметкой \"Мне нравится\"."
+          },
+          "pager": {
+            "$ref": "#/components/schemas/Pager",
+            "description": "Пагинатор."
+          }
+        }
+      },
+      "LikedArtistsPage": {
+        "type": "object",
+        "description": "Класс, представляющий страницу понравившихся исполнителей.",
+        "properties": {
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Like"
+            },
+            "description": "Исполнители с отметкой \"Мне нравится\"."
+          },
+          "pager": {
+            "$ref": "#/components/schemas/Pager",
+            "description": "Пагинатор."
+          }
+        }
       },
       "Link": {
         "type": "object",
@@ -17661,6 +19135,415 @@
           }
         }
       },
+      "SearchBestAlbum": {
+        "type": "object",
+        "description": "Класс, представляющий альбом среди лучших результатов поиска.",
+        "properties": {
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          },
+          "trailer": {
+            "$ref": "#/components/schemas/AlbumTrailerStatus",
+            "description": "Статус доступности трейлера."
+          },
+          "likesCount": {
+            "type": "integer",
+            "description": "Количество отметок \"Мне нравится\"."
+          },
+          "releaseDate": {
+            "type": "string",
+            "description": "Дата релиза в формате ISO 8601."
+          },
+          "releaseYear": {
+            "type": [
+              "string",
+              "integer"
+            ],
+            "description": "Год релиза."
+          }
+        }
+      },
+      "SearchBestArtists": {
+        "type": "object",
+        "description": "Класс, представляющий похожих исполнителей среди лучших результатов поиска.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          }
+        }
+      },
+      "SearchBestOverview": {
+        "type": "object",
+        "description": "Класс, представляющий текстовую справку по поисковому запросу.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "message": {
+            "type": "string",
+            "description": "Текст справки."
+          },
+          "expandable": {
+            "type": "boolean",
+            "description": "Можно ли развернуть текст."
+          },
+          "visibleLines": {
+            "type": "integer",
+            "description": "Количество видимых строк в свёрнутом виде."
+          }
+        }
+      },
+      "SearchBestPlaylist": {
+        "type": "object",
+        "description": "Класс, представляющий плейлист среди лучших результатов поиска.",
+        "properties": {
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          },
+          "generatedPlaylistType": {
+            "type": "string",
+            "description": "Тип умного плейлиста."
+          },
+          "likesCount": {
+            "type": "integer",
+            "description": "Количество отметок \"Мне нравится\"."
+          },
+          "trackCount": {
+            "type": "integer",
+            "description": "Количество треков."
+          },
+          "trailer": {
+            "$ref": "#/components/schemas/PlaylistAvailability",
+            "description": "Статус доступности трейлера."
+          },
+          "childContent": {
+            "type": "boolean",
+            "description": "Детский ли контент."
+          }
+        }
+      },
+      "SearchBestReleases": {
+        "type": "object",
+        "description": "Класс, представляющий релизы и популярные треки среди лучших результатов поиска.",
+        "properties": {
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchBestAlbum"
+            },
+            "description": "Релизы."
+          },
+          "hasRecentReleases": {
+            "type": "boolean",
+            "description": "Есть ли недавние релизы."
+          },
+          "topTracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "description": "Популярные треки."
+          }
+        }
+      },
+      "SearchBestWave": {
+        "type": "object",
+        "description": "Класс, представляющий волну среди лучших результатов поиска.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "header": {
+            "type": "string",
+            "description": "Надзаголовок."
+          },
+          "stationId": {
+            "type": "string",
+            "description": "Уникальный идентификатор станции."
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Сиды волны."
+          },
+          "animationUrl": {
+            "type": "string",
+            "description": "Ссылка на анимацию."
+          },
+          "backgroundImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "compactImageUrl": {
+            "type": "string",
+            "description": "Ссылка на уменьшенное изображение."
+          },
+          "colors": {
+            "$ref": "#/components/schemas/WaveColors",
+            "description": "Цвета."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Оформление волны."
+          }
+        }
+      },
+      "SearchFilter": {
+        "type": "object",
+        "description": "Класс, представляющий фильтр результатов поиска.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор фильтра."
+          },
+          "displayName": {
+            "type": "string",
+            "description": "Отображаемое название."
+          }
+        }
+      },
+      "SearchMixed": {
+        "type": "object",
+        "description": "Класс, представляющий смешанные результаты поиска.",
+        "properties": {
+          "searchRequestId": {
+            "type": "string",
+            "description": "Уникальный идентификатор запроса."
+          },
+          "text": {
+            "type": "string",
+            "description": "Текст запроса."
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchMixedItem"
+            },
+            "description": "Результаты."
+          },
+          "bestResults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchMixedItem"
+            },
+            "description": "Лучшие результаты."
+          },
+          "q2vResults": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchMixedItem"
+            },
+            "description": "Волны, подобранные по тексту запроса."
+          },
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchFilter"
+            },
+            "description": "Доступные фильтры."
+          },
+          "lastPage": {
+            "type": "boolean",
+            "description": "Последняя ли страница."
+          },
+          "perPage": {
+            "type": "integer",
+            "description": "Количество результатов на странице."
+          },
+          "misspellCorrected": {
+            "type": "boolean",
+            "description": "Исправлен ли запрос."
+          },
+          "misspellResult": {
+            "type": "string",
+            "description": "Исправленный текст запроса."
+          },
+          "misspellOriginal": {
+            "type": "string",
+            "description": "Исходный текст запроса."
+          },
+          "responseType": {
+            "type": "string",
+            "description": "Тип ответа."
+          }
+        }
+      },
+      "SearchMixedItem": {
+        "type": "object",
+        "description": "Класс, представляющий элемент смешанных результатов поиска.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип элемента."
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Трек."
+          },
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "artist": {
+            "$ref": "#/components/schemas/Artist",
+            "description": "Исполнитель."
+          },
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          },
+          "clip": {
+            "$ref": "#/components/schemas/Clip",
+            "description": "Клип."
+          },
+          "podcast": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Подкаст."
+          },
+          "podcastEpisode": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Выпуск подкаста."
+          },
+          "concert": {
+            "$ref": "#/components/schemas/ConcertFeedItemData",
+            "description": "Концерт."
+          },
+          "wave": {
+            "$ref": "#/components/schemas/SearchWave",
+            "description": "Волна."
+          },
+          "q2vWave": {
+            "$ref": "#/components/schemas/SimilarEntityData",
+            "description": "Волна, подобранная по тексту запроса."
+          },
+          "bestResultTrack": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Трек."
+          },
+          "bestResultAlbum": {
+            "$ref": "#/components/schemas/SearchBestAlbum",
+            "description": "Альбом."
+          },
+          "bestResultRecentRelease": {
+            "$ref": "#/components/schemas/SearchBestAlbum",
+            "description": "Новый релиз."
+          },
+          "bestResultArtist": {
+            "$ref": "#/components/schemas/ArtistInfo",
+            "description": "Исполнитель."
+          },
+          "bestResultArtistsRelated": {
+            "$ref": "#/components/schemas/SearchBestArtists",
+            "description": "Похожие исполнители."
+          },
+          "bestResultPlaylist": {
+            "$ref": "#/components/schemas/SearchBestPlaylist",
+            "description": "Плейлист."
+          },
+          "bestResultClip": {
+            "$ref": "#/components/schemas/Clip",
+            "description": "Клип."
+          },
+          "bestResultConcert": {
+            "$ref": "#/components/schemas/Concert",
+            "description": "Концерт."
+          },
+          "bestResultUpcoming": {
+            "$ref": "#/components/schemas/UpcomingAlbum",
+            "description": "Предстоящий альбом."
+          },
+          "bestResultReleases": {
+            "$ref": "#/components/schemas/SearchBestReleases",
+            "description": "Релизы и популярные треки."
+          },
+          "bestResultOverview": {
+            "$ref": "#/components/schemas/SearchBestOverview",
+            "description": "Текстовая справка."
+          },
+          "bestResultWave": {
+            "$ref": "#/components/schemas/SearchBestWave",
+            "description": "Волна."
+          },
+          "bestResultPodcast": {
+            "$ref": "#/components/schemas/SearchBestAlbum",
+            "description": "Подкаст."
+          },
+          "bestResultPodcastEpisode": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Выпуск подкаста."
+          },
+          "bestResultBookChapter": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Глава книги."
+          },
+          "bestResultNonMusic": {
+            "$ref": "#/components/schemas/SearchBestAlbum",
+            "description": "Подкаст или книга."
+          }
+        }
+      },
+      "SearchWave": {
+        "type": "object",
+        "description": "Класс, представляющий волну в результатах поиска.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id",
+            "description": "Уникальный идентификатор станции."
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Сиды волны."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subTitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "color": {
+            "type": "string",
+            "description": "Цвет в формате HEX."
+          },
+          "image": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Оформление волны."
+          }
+        }
+      },
       "Sequence": {
         "type": "object",
         "description": "Класс, представляющий звено последовательности.",
@@ -19648,6 +21531,20 @@
           "type": {
             "type": "string",
             "description": "Тип сущности."
+          }
+        }
+      },
+      "WaveColors": {
+        "type": "object",
+        "description": "Класс, представляющий цвета кнопки волны.",
+        "properties": {
+          "average": {
+            "type": "string",
+            "description": "Основной цвет."
+          },
+          "waveText": {
+            "type": "string",
+            "description": "Цвет текста."
           }
         }
       },
