@@ -1,6 +1,6 @@
-from typing import TYPE_CHECKING, Any, Optional, Union
+from typing import TYPE_CHECKING, Any, List, Optional, Union
 
-from yandex_music import Disclaimer
+from yandex_music import Disclaimer, DisclaimerInfo
 from yandex_music._client_async import log
 from yandex_music._client_base import ClientBase
 
@@ -113,6 +113,26 @@ class DisclaimersMixin(ClientBase):
             :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
         """
         return await self._get_disclaimer('artists', artist_id, *args, **kwargs)
+
+    @log
+    async def disclaimers(self, *args: Any, **kwargs: Any) -> List[DisclaimerInfo]:
+        """Получение справочника дисклеймеров.
+
+        Args:
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`list` из :obj:`yandex_music.DisclaimerInfo`: Описания дисклеймеров.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/disclaimers'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return list(DisclaimerInfo.de_list(result, self))
 
     # camelCase псевдонимы
 

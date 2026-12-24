@@ -90,6 +90,12 @@
 
       Класс, представляющий рекомендации для плейлиста
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` PlaylistSearchTracks
+      :link: yandex_music.playlist.playlist_search_tracks
+      :link-type: doc
+
+      Класс, представляющий результат поиска треков внутри плейлиста
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` PlaylistSimilarEntities
       :link: yandex_music.playlist.playlist_similar_entities
       :link-type: doc
@@ -145,6 +151,7 @@
    yandex_music.playlist.playlist_id
    yandex_music.playlist.playlist_personal_data
    yandex_music.playlist.playlist_recommendation
+   yandex_music.playlist.playlist_search_tracks
    yandex_music.playlist.playlist_similar_entities
    yandex_music.playlist.playlist_trailer
    yandex_music.playlist.playlists_list

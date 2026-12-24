@@ -32,6 +32,7 @@ from yandex_music._client.radio import RadioMixin
 from yandex_music._client.recap import RecapMixin
 from yandex_music._client.rotor_sessions import RotorSessionsMixin
 from yandex_music._client.search import SearchMixin
+from yandex_music._client.search_playlist import SearchPlaylistMixin
 from yandex_music._client.streams_progress import StreamsProgressMixin
 from yandex_music._client.track_filters import TrackFiltersMixin
 from yandex_music._client.tracks import TracksMixin
@@ -61,6 +62,7 @@ class Client(
     TracksMixin,
     SearchMixin,
     StreamsProgressMixin,
+    SearchPlaylistMixin,
     PlaylistsMixin,
     UgcMixin,
     RadioMixin,

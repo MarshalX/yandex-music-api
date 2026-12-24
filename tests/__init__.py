@@ -1,11 +1,14 @@
 from .test_about_artist import TestArtistAbout
 from .test_account import TestAccount
+from .test_account_about import TestAccountAbout
 from .test_ad_params import TestAdParams
 from .test_album import TestAlbum
 from .test_album_action_button import TestAlbumActionButton
 from .test_album_chart import TestAlbumChart
 from .test_album_chart_item import TestAlbumChartItem
 from .test_album_event import TestAlbumEvent
+from .test_album_related_content import TestAlbumRelatedContent
+from .test_album_related_content_block import TestAlbumRelatedContentBlock
 from .test_album_similar_entities import TestAlbumSimilarEntities
 from .test_album_trailer import TestAlbumTrailer
 from .test_album_trailer_status import TestAlbumTrailerStatus
@@ -24,13 +27,20 @@ from .test_artist_donation_item import TestArtistDonationItem
 from .test_artist_donations import TestArtistDonations
 from .test_artist_event import TestArtistEvent
 from .test_artist_extra_action import TestArtistExtraAction
+from .test_artist_familiar_collection import TestArtistFamiliarCollection
+from .test_artist_familiar_wave import TestArtistFamiliarWave
+from .test_artist_familiar_you import TestArtistFamiliarYou
 from .test_artist_info import TestArtistInfo
 from .test_artist_link import TestArtistLink
 from .test_artist_links import TestArtistLinks
+from .test_artist_player_info import TestArtistPlayerInfo
 from .test_artist_similar import TestArtistSimilar
 from .test_artist_skeleton import TestArtistSkeleton
 from .test_artist_trailer import TestArtistTrailer
 from .test_artist_trailer_status import TestArtistTrailerStatus
+from .test_artist_with_concerts import TestArtistWithConcerts
+from .test_artists_player_info import TestArtistsPlayerInfo
+from .test_artists_with_concerts import TestArtistsWithConcerts
 from .test_auto_renewable import TestAutoRenewable
 from .test_best import TestBest
 from .test_block import TestBlock
@@ -81,6 +91,7 @@ from .test_combined_session_queue_item import TestCombinedSessionQueueItem
 from .test_concert import TestConcert
 from .test_concert_cashback import TestConcertCashback
 from .test_concert_description import TestConcertDescription
+from .test_concert_details import TestConcertDetails
 from .test_concert_event_info import TestConcertEventInfo
 from .test_concert_feed import TestConcertFeed
 from .test_concert_feed_item import TestConcertFeedItem
@@ -113,6 +124,8 @@ from .test_description import TestDescription
 from .test_device_auth import TestDeviceAuth
 from .test_device_code import TestDeviceCode
 from .test_disclaimer import TestDisclaimer
+from .test_disclaimer_details import TestDisclaimerDetails
+from .test_disclaimer_info import TestDisclaimerInfo
 from .test_discrete_scale import TestDiscreteScale
 from .test_editorial_albums import TestEditorialAlbums
 from .test_editorial_playlists import TestEditorialPlaylists
@@ -121,7 +134,11 @@ from .test_event import TestEvent
 from .test_experiment_detail import TestExperimentDetail
 from .test_experiment_detail_value import TestExperimentDetailValue
 from .test_experiments_details import TestExperimentsDetails
+from .test_external_streaming_link import TestExternalStreamingLink
+from .test_external_streaming_links import TestExternalStreamingLinks
+from .test_external_streaming_service import TestExternalStreamingService
 from .test_fade import TestFade
+from .test_family_invite_info import TestFamilyInviteInfo
 from .test_feed_promotion import TestFeedPromotion
 from .test_feed_promotion_playlist import TestFeedPromotionPlaylist
 from .test_feed_wizard_artists import TestFeedWizardArtists
@@ -165,6 +182,8 @@ from .test_lyrics_major import TestLyricsMajor
 from .test_made_for import TestMadeFor
 from .test_made_for_user import TestMadeForUser
 from .test_major import TestMajor
+from .test_masterhub import TestMasterhub
+from .test_masterhub_subscription import TestMasterhubSubscription
 from .test_meta_data import TestMetaData
 from .test_metatag import TestMetatag
 from .test_metatag_albums import TestMetatagAlbums
@@ -223,6 +242,7 @@ from .test_playlist_absence import TestPlaylistAbsence
 from .test_playlist_availability import TestPlaylistAvailability
 from .test_playlist_id import TestPlaylistId
 from .test_playlist_personal_data import TestPlaylistPersonalData
+from .test_playlist_search_tracks import TestPlaylistSearchTracks
 from .test_playlist_similar_entities import TestPlaylistSimilarEntities
 from .test_playlist_trailer import TestPlaylistTrailer
 from .test_playlists_list import TestPlaylistsList
@@ -304,6 +324,9 @@ from .test_settings import TestSettings
 from .test_shot import TestShot
 from .test_shot_data import TestShotData
 from .test_shot_type import TestShotType
+from .test_similar_artist_data import TestSimilarArtistData
+from .test_similar_artist_item import TestSimilarArtistItem
+from .test_similar_artists_block import TestSimilarArtistsBlock
 from .test_similar_entity_data import TestSimilarEntityData
 from .test_similar_entity_item import TestSimilarEntityItem
 from .test_skeleton import TestSkeleton
@@ -387,12 +410,15 @@ from .test_words_viewed_big_card import TestWordsViewedBigCard
 
 __all__ = [
     'TestAccount',
+    'TestAccountAbout',
     'TestAdParams',
     'TestAlbum',
     'TestAlbumActionButton',
     'TestAlbumChart',
     'TestAlbumChartItem',
     'TestAlbumEvent',
+    'TestAlbumRelatedContent',
+    'TestAlbumRelatedContentBlock',
     'TestAlbumSimilarEntities',
     'TestAlbumTrailer',
     'TestAlbumTrailerStatus',
@@ -412,13 +438,20 @@ __all__ = [
     'TestArtistDonations',
     'TestArtistEvent',
     'TestArtistExtraAction',
+    'TestArtistFamiliarCollection',
+    'TestArtistFamiliarWave',
+    'TestArtistFamiliarYou',
     'TestArtistInfo',
     'TestArtistLink',
     'TestArtistLinks',
+    'TestArtistPlayerInfo',
     'TestArtistSimilar',
     'TestArtistSkeleton',
     'TestArtistTrailer',
     'TestArtistTrailerStatus',
+    'TestArtistWithConcerts',
+    'TestArtistsPlayerInfo',
+    'TestArtistsWithConcerts',
     'TestAutoRenewable',
     'TestBest',
     'TestBlock',
@@ -469,6 +502,7 @@ __all__ = [
     'TestConcert',
     'TestConcertCashback',
     'TestConcertDescription',
+    'TestConcertDetails',
     'TestConcertEventInfo',
     'TestConcertFeed',
     'TestConcertFeedItem',
@@ -501,6 +535,8 @@ __all__ = [
     'TestDeviceAuth',
     'TestDeviceCode',
     'TestDisclaimer',
+    'TestDisclaimerDetails',
+    'TestDisclaimerInfo',
     'TestDiscreteScale',
     'TestEditorialAlbums',
     'TestEditorialPlaylists',
@@ -509,7 +545,11 @@ __all__ = [
     'TestExperimentDetail',
     'TestExperimentDetailValue',
     'TestExperimentsDetails',
+    'TestExternalStreamingLink',
+    'TestExternalStreamingLinks',
+    'TestExternalStreamingService',
     'TestFade',
+    'TestFamilyInviteInfo',
     'TestFeedPromotion',
     'TestFeedPromotionPlaylist',
     'TestFeedWizardArtists',
@@ -553,6 +593,8 @@ __all__ = [
     'TestMadeFor',
     'TestMadeForUser',
     'TestMajor',
+    'TestMasterhub',
+    'TestMasterhubSubscription',
     'TestMetaData',
     'TestMetatag',
     'TestMetatagAlbums',
@@ -611,6 +653,7 @@ __all__ = [
     'TestPlaylistAvailability',
     'TestPlaylistId',
     'TestPlaylistPersonalData',
+    'TestPlaylistSearchTracks',
     'TestPlaylistSimilarEntities',
     'TestPlaylistTrailer',
     'TestPlaylistsList',
@@ -692,6 +735,9 @@ __all__ = [
     'TestShot',
     'TestShotData',
     'TestShotType',
+    'TestSimilarArtistData',
+    'TestSimilarArtistItem',
+    'TestSimilarArtistsBlock',
     'TestSimilarEntityData',
     'TestSimilarEntityItem',
     'TestSkeleton',

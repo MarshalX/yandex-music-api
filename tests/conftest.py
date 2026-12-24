@@ -5,12 +5,15 @@ import pytest
 from yandex_music import (
     R128,
     Account,
+    AccountAbout,
     AdParams,
     Album,
     AlbumActionButton,
     AlbumChart,
     AlbumChartItem,
     AlbumEvent,
+    AlbumRelatedContent,
+    AlbumRelatedContentBlock,
     AlbumSimilarEntities,
     AlbumTrailer,
     AlbumTrailerStatus,
@@ -30,13 +33,20 @@ from yandex_music import (
     ArtistDonations,
     ArtistEvent,
     ArtistExtraAction,
+    ArtistFamiliarCollection,
+    ArtistFamiliarWave,
+    ArtistFamiliarYou,
     ArtistInfo,
     ArtistLink,
     ArtistLinks,
+    ArtistPlayerInfo,
     ArtistSimilar,
     ArtistSkeleton,
+    ArtistsPlayerInfo,
+    ArtistsWithConcerts,
     ArtistTrailer,
     ArtistTrailerStatus,
+    ArtistWithConcerts,
     AutoRenewable,
     Best,
     Block,
@@ -89,6 +99,7 @@ from yandex_music import (
     Concert,
     ConcertCashback,
     ConcertDescription,
+    ConcertDetails,
     ConcertEventInfo,
     ConcertFeed,
     ConcertFeedItem,
@@ -120,6 +131,8 @@ from yandex_music import (
     Description,
     DeviceCode,
     Disclaimer,
+    DisclaimerDetails,
+    DisclaimerInfo,
     DiscreteScale,
     EditorialAlbums,
     EditorialPlaylists,
@@ -128,7 +141,11 @@ from yandex_music import (
     ExperimentDetail,
     ExperimentDetailValue,
     ExperimentsDetails,
+    ExternalStreamingLink,
+    ExternalStreamingLinks,
+    ExternalStreamingService,
     Fade,
+    FamilyInviteInfo,
     FeedPromotion,
     FeedPromotionPlaylist,
     FeedWizardArtists,
@@ -170,6 +187,7 @@ from yandex_music import (
     MadeFor,
     MadeForUser,
     Major,
+    Masterhub,
     MetaData,
     Metatag,
     MetatagAlbums,
@@ -228,6 +246,7 @@ from yandex_music import (
     PlaylistAvailability,
     PlaylistId,
     PlaylistPersonalData,
+    PlaylistSearchTracks,
     PlaylistSimilarEntities,
     PlaylistsList,
     PlaylistTrailer,
@@ -307,6 +326,9 @@ from yandex_music import (
     Shot,
     ShotData,
     ShotType,
+    SimilarArtistData,
+    SimilarArtistItem,
+    SimilarArtistsBlock,
     SimilarEntityData,
     SimilarEntityItem,
     Skeleton,
@@ -390,11 +412,13 @@ from yandex_music import (
 
 from . import (
     TestAccount,
+    TestAccountAbout,
     TestAdParams,
     TestAlbum,
     TestAlbumActionButton,
     TestAlbumChart,
     TestAlbumChartItem,
+    TestAlbumRelatedContentBlock,
     TestAlbumTrailerStatus,
     TestAlert,
     TestAlertButton,
@@ -409,10 +433,14 @@ from . import (
     TestArtistDonationItem,
     TestArtistEvent,
     TestArtistExtraAction,
+    TestArtistFamiliarCollection,
+    TestArtistFamiliarWave,
     TestArtistInfo,
     TestArtistLink,
+    TestArtistPlayerInfo,
     TestArtistSkeleton,
     TestArtistTrailerStatus,
+    TestArtistWithConcerts,
     TestAutoRenewable,
     TestBest,
     TestBlock,
@@ -452,6 +480,7 @@ from . import (
     TestConcert,
     TestConcertCashback,
     TestConcertDescription,
+    TestConcertDetails,
     TestConcertEventInfo,
     TestConcertFeedItem,
     TestConcertInfo,
@@ -475,6 +504,8 @@ from . import (
     TestDeprecation,
     TestDescription,
     TestDeviceCode,
+    TestDisclaimerDetails,
+    TestDisclaimerInfo,
     TestDiscreteScale,
     TestEditorialAlbums,
     TestEditorialPlaylists,
@@ -482,7 +513,11 @@ from . import (
     TestEvent,
     TestExperimentDetail,
     TestExperimentDetailValue,
+    TestExternalStreamingLink,
+    TestExternalStreamingLinks,
+    TestExternalStreamingService,
     TestFade,
+    TestFamilyInviteInfo,
     TestFeedPromotion,
     TestFeedWizardArtists,
     TestFeedWizardEntryBlock,
@@ -562,6 +597,7 @@ from . import (
     TestPlaylistAvailability,
     TestPlaylistId,
     TestPlaylistPersonalData,
+    TestPlaylistSearchTracks,
     TestPlaylistTrailer,
     TestPlus,
     TestPoetryLoverMatch,
@@ -632,6 +668,7 @@ from . import (
     TestShot,
     TestShotData,
     TestShotType,
+    TestSimilarArtistItem,
     TestSimilarEntityItem,
     TestSkeleton,
     TestSkeletonBlock,
@@ -2090,6 +2127,11 @@ def status(
 
 
 @pytest.fixture(scope='session')
+def masterhub() -> Masterhub:
+    return Masterhub(active_subscriptions=[], available_subscriptions=[])
+
+
+@pytest.fixture(scope='session')
 def station_data() -> StationData:
     return StationData(TestStationData.name)
 
@@ -3295,6 +3337,196 @@ def wizard_genre() -> WizardGenre:
     return WizardGenre(
         id=TestWizardGenre.id,
         title=TestWizardGenre.title,
+    )
+
+
+@pytest.fixture(scope='session')
+def account_about() -> AccountAbout:
+    return AccountAbout(
+        uid=TestAccountAbout.uid,
+        login=TestAccountAbout.login,
+        email=TestAccountAbout.email,
+        public_id=TestAccountAbout.public_id,
+        public_name=TestAccountAbout.public_name,
+        avatar_id=TestAccountAbout.avatar_id,
+        has_plus=TestAccountAbout.has_plus,
+        has_music_subscription=TestAccountAbout.has_music_subscription,
+        is_child=TestAccountAbout.is_child,
+        service_available=TestAccountAbout.service_available,
+        geo_region_iso=TestAccountAbout.geo_region_iso,
+        user_session_region_iso=TestAccountAbout.user_session_region_iso,
+        options=TestAccountAbout.options,
+    )
+
+
+@pytest.fixture(scope='session')
+def family_invite_info() -> FamilyInviteInfo:
+    return FamilyInviteInfo(
+        name=TestFamilyInviteInfo.name,
+        avatar_url=TestFamilyInviteInfo.avatar_url,
+        has_plus=TestFamilyInviteInfo.has_plus,
+    )
+
+
+@pytest.fixture(scope='session')
+def album_related_content_block(album: Album) -> AlbumRelatedContentBlock:
+    return AlbumRelatedContentBlock(
+        id=TestAlbumRelatedContentBlock.id,
+        type=TestAlbumRelatedContentBlock.type,
+        title=TestAlbumRelatedContentBlock.title,
+        albums=[album],
+        author_ids=TestAlbumRelatedContentBlock.author_ids,
+        category_id=TestAlbumRelatedContentBlock.category_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def album_related_content(album_related_content_block: AlbumRelatedContentBlock) -> AlbumRelatedContent:
+    return AlbumRelatedContent(
+        blocks=[album_related_content_block],
+    )
+
+
+@pytest.fixture(scope='session')
+def external_streaming_service() -> ExternalStreamingService:
+    return ExternalStreamingService(
+        name=TestExternalStreamingService.name,
+        logo_url=TestExternalStreamingService.logo_url,
+    )
+
+
+@pytest.fixture(scope='session')
+def external_streaming_link(external_streaming_service: ExternalStreamingService) -> ExternalStreamingLink:
+    return ExternalStreamingLink(
+        service=external_streaming_service,
+        url=TestExternalStreamingLink.url,
+    )
+
+
+@pytest.fixture(scope='session')
+def external_streaming_links(external_streaming_link: ExternalStreamingLink) -> ExternalStreamingLinks:
+    return ExternalStreamingLinks(
+        album_id=TestExternalStreamingLinks.album_id,
+        links=[external_streaming_link],
+    )
+
+
+@pytest.fixture(scope='session')
+def artist_familiar_wave(track: Track) -> ArtistFamiliarWave:
+    return ArtistFamiliarWave(
+        track_count=TestArtistFamiliarWave.track_count,
+        tracks=[track],
+    )
+
+
+@pytest.fixture(scope='session')
+def artist_familiar_collection(track: Track, album: Album) -> ArtistFamiliarCollection:
+    return ArtistFamiliarCollection(
+        track_count=TestArtistFamiliarCollection.track_count,
+        album_count=TestArtistFamiliarCollection.album_count,
+        tracks=[track],
+        albums=[album],
+    )
+
+
+@pytest.fixture(scope='session')
+def artist_familiar_you(
+    artist_familiar_wave: ArtistFamiliarWave, artist_familiar_collection: ArtistFamiliarCollection
+) -> ArtistFamiliarYou:
+    return ArtistFamiliarYou(
+        wave=artist_familiar_wave,
+        collection=artist_familiar_collection,
+    )
+
+
+@pytest.fixture(scope='session')
+def artist_player_info(artist: Artist, stats: Stats, artist_donation_data: ArtistDonationData) -> ArtistPlayerInfo:
+    return ArtistPlayerInfo(
+        artist=artist,
+        stats=stats,
+        description=TestArtistPlayerInfo.description,
+        donation=artist_donation_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def artists_player_info(artist_player_info: ArtistPlayerInfo) -> ArtistsPlayerInfo:
+    return ArtistsPlayerInfo(
+        items=[artist_player_info],
+    )
+
+
+@pytest.fixture(scope='session')
+def similar_artist_data(artist: Artist, artist_trailer_status: ArtistTrailerStatus) -> SimilarArtistData:
+    return SimilarArtistData(
+        artist=artist,
+        trailer=artist_trailer_status,
+    )
+
+
+@pytest.fixture(scope='session')
+def similar_artist_item(similar_artist_data: SimilarArtistData) -> SimilarArtistItem:
+    return SimilarArtistItem(
+        type=TestSimilarArtistItem.type,
+        data=similar_artist_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def similar_artists_block(similar_artist_item: SimilarArtistItem) -> SimilarArtistsBlock:
+    return SimilarArtistsBlock(
+        items=[similar_artist_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def concert_details(concert_feed_item: ConcertFeedItem) -> ConcertDetails:
+    return ConcertDetails(
+        title=TestConcertDetails.title,
+        items=[concert_feed_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def artist_with_concerts(concert_feed_item_data: ConcertFeedItemData) -> ArtistWithConcerts:
+    return ArtistWithConcerts(
+        artist_id=TestArtistWithConcerts.artist_id,
+        concerts=[concert_feed_item_data],
+    )
+
+
+@pytest.fixture(scope='session')
+def artists_with_concerts(artist_with_concerts: ArtistWithConcerts) -> ArtistsWithConcerts:
+    return ArtistsWithConcerts(
+        items=[artist_with_concerts],
+    )
+
+
+@pytest.fixture(scope='session')
+def disclaimer_details() -> DisclaimerDetails:
+    return DisclaimerDetails(
+        text=TestDisclaimerDetails.text,
+        url=TestDisclaimerDetails.url,
+    )
+
+
+@pytest.fixture(scope='session')
+def disclaimer_info(disclaimer_details: DisclaimerDetails) -> DisclaimerInfo:
+    return DisclaimerInfo(
+        id=TestDisclaimerInfo.id,
+        type=TestDisclaimerInfo.type,
+        reason=TestDisclaimerInfo.reason,
+        title=TestDisclaimerInfo.title,
+        description=TestDisclaimerInfo.description,
+        details=disclaimer_details,
+    )
+
+
+@pytest.fixture(scope='session')
+def playlist_search_tracks() -> PlaylistSearchTracks:
+    return PlaylistSearchTracks(
+        playlist_track_ids=TestPlaylistSearchTracks.playlist_track_ids,
+        suggested_track_ids=TestPlaylistSearchTracks.suggested_track_ids,
     )
 
 

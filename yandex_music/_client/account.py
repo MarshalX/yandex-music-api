@@ -7,8 +7,10 @@ from typing import TYPE_CHECKING, Any, Dict, Optional, Union
 from typing_extensions import Self
 
 from yandex_music import (
+    AccountAbout,
     Experiments,
     ExperimentsDetails,
+    FamilyInviteInfo,
     PermissionAlerts,
     PromoCodeStatus,
     Settings,
@@ -242,6 +244,67 @@ class AccountMixin(ClientBase):
 
         return PromoCodeStatus.de_json(result, self)
 
+    @log
+    def account_about(self, *args: Any, **kwargs: Any) -> Optional[AccountAbout]:
+        """Получение краткой информации об аккаунте.
+
+        Args:
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.AccountAbout` | :obj:`None`: Краткая информация об аккаунте или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/account/about'
+
+        result = self._request.get(url, *args, **kwargs)
+
+        return AccountAbout.de_json(result, self)
+
+    @log
+    def account_family_invite_info(self, invite_id: str, *args: Any, **kwargs: Any) -> Optional[FamilyInviteInfo]:
+        """Получение информации о приглашении в семейную подписку.
+
+        Args:
+            invite_id (:obj:`str`): Уникальный идентификатор приглашения.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FamilyInviteInfo` | :obj:`None`: Информация о приглашении или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/account/family/invite-info/{invite_id}/'
+
+        result = self._request.get(url, *args, **kwargs)
+
+        return FamilyInviteInfo.de_json(result, self)
+
+    @log
+    def account_family_accept_invite(self, invite_id: str, **kwargs: Any) -> bool:
+        """Принятие приглашения в семейную подписку.
+
+        Args:
+            invite_id (:obj:`str`): Уникальный идентификатор приглашения.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`bool`: :obj:`True`, если запрос выполнен без исключения. Тело ответа не используется.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/account/family/accept-invite/{invite_id}'
+
+        _ = self._request.post(url, **kwargs)
+
+        return True
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`account_status`
@@ -258,3 +321,9 @@ class AccountMixin(ClientBase):
     accountExperimentsDetails = account_experiments_details
     #: Псевдоним для :attr:`consume_promo_code`
     consumePromoCode = consume_promo_code
+    #: Псевдоним для :attr:`account_about`
+    accountAbout = account_about
+    #: Псевдоним для :attr:`account_family_invite_info`
+    accountFamilyInviteInfo = account_family_invite_info
+    #: Псевдоним для :attr:`account_family_accept_invite`
+    accountFamilyAcceptInvite = account_family_accept_invite

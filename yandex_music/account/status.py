@@ -4,7 +4,7 @@ from yandex_music import YandexMusicModel
 from yandex_music.utils import model
 
 if TYPE_CHECKING:
-    from yandex_music import Account, Alert, ClientType, Permissions, Plus, StationData, Subscription
+    from yandex_music import Account, Alert, ClientType, Masterhub, Permissions, Plus, StationData, Subscription
 
 
 @model
@@ -30,6 +30,7 @@ class Status(YandexMusicModel):
         pretrial_active (:obj:`bool`, optional): TODO.
         userhash (:obj:`str`, optional): Хэш-код идентификатора пользователя.
         has_options (:obj:`list` из :obj:`str`, optional): Подключённые опции (например, `bookmate`).
+        masterhub (:obj:`yandex_music.Masterhub`, optional): Действующие и доступные подписки.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -51,6 +52,7 @@ class Status(YandexMusicModel):
     pretrial_active: Optional[bool] = None
     userhash: Optional[str] = None
     has_options: Optional[List[str]] = None
+    masterhub: Optional['Masterhub'] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

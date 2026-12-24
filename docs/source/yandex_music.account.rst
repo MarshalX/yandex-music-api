@@ -12,6 +12,12 @@
 
       Класс, представляющий основную информацию об аккаунте пользователя
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` AccountAbout
+      :link: yandex_music.account.account_about
+      :link-type: doc
+
+      Класс, представляющий краткую информацию об аккаунте
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Alert
       :link: yandex_music.account.alert
       :link-type: doc
@@ -35,6 +41,24 @@
       :link-type: doc
 
       Класс, представляющий способы деактивации мобильной услуги
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` FamilyInviteInfo
+      :link: yandex_music.account.family_invite_info
+      :link-type: doc
+
+      Класс, представляющий информацию о приглашении в семейную подписку
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Masterhub
+      :link: yandex_music.account.masterhub
+      :link-type: doc
+
+      Класс, представляющий действующие и доступные подписки аккаунта
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` MasterhubSubscription
+      :link: yandex_music.account.masterhub_subscription
+      :link-type: doc
+
+      Класс, представляющий подписку из :class:`yandex_music.Masterhub`
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` NonAutoRenewable
       :link: yandex_music.account.non_auto_renewable
@@ -108,10 +132,14 @@
    :maxdepth: 1
 
    yandex_music.account.account
+   yandex_music.account.account_about
    yandex_music.account.alert
    yandex_music.account.alert_button
    yandex_music.account.auto_renewable
    yandex_music.account.deactivation
+   yandex_music.account.family_invite_info
+   yandex_music.account.masterhub
+   yandex_music.account.masterhub_subscription
    yandex_music.account.non_auto_renewable
    yandex_music.account.operator
    yandex_music.account.passport_phone

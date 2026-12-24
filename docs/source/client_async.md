@@ -60,19 +60,19 @@ await full_track.download()
       :link: yandex_music._client_async.account
       :link-type: doc
 
-      ``account_experiments``, ``account_experiments_details``, ``account_settings``, ``account_settings_set``, ``account_status``, ``consume_promo_code``, ``init``, ``permission_alerts``, ``settings``
+      ``account_about``, ``account_experiments``, ``account_experiments_details``, ``account_family_accept_invite``, ``account_family_invite_info``, ``account_settings``, ``account_settings_set``, ``account_status``, ``consume_promo_code``, ``init``, ``permission_alerts``, ``settings``
 
    .. grid-item-card:: Альбомы
       :link: yandex_music._client_async.albums
       :link-type: doc
 
-      ``albums``, ``albums_similar_entities``, ``albums_trailer``, ``albums_with_tracks``
+      ``albums``, ``albums_donation``, ``albums_external_streaming_links``, ``albums_related_content``, ``albums_similar_entities``, ``albums_trailer``, ``albums_with_tracks``
 
    .. grid-item-card:: Артисты
       :link: yandex_music._client_async.artists
       :link-type: doc
 
-      ``artists``, ``artists_about``, ``artists_also_albums``, ``artists_brief_info``, ``artists_clips``, ``artists_direct_albums``, ``artists_discography_albums``, ``artists_donation``, ``artists_info``, ``artists_links``, ``artists_safe_direct_albums``, ``artists_similar``, ``artists_skeleton``, ``artists_track_ids``, ``artists_tracks``, ``artists_trailer``
+      ``artists``, ``artists_about``, ``artists_also_albums``, ``artists_brief_info``, ``artists_clips``, ``artists_direct_albums``, ``artists_discography_albums``, ``artists_donation``, ``artists_familiar_you``, ``artists_familiar_you_info``, ``artists_info``, ``artists_links``, ``artists_player_info``, ``artists_safe_direct_albums``, ``artists_similar``, ``artists_similar_block``, ``artists_skeleton``, ``artists_track_ids``, ``artists_tracks``, ``artists_trailer``
 
    .. grid-item-card:: Детский раздел
       :link: yandex_music._client_async.children_landing
@@ -90,7 +90,7 @@ await full_track.download()
       :link: yandex_music._client_async.concerts
       :link-type: doc
 
-      ``artists_concerts``, ``concert_info``, ``concert_skeleton``, ``concerts_feed``, ``concerts_locations``, ``concerts_tab_config``
+      ``artists_concerts``, ``concert_info``, ``concert_skeleton``, ``concerts_by_artists``, ``concerts_details``, ``concerts_feed``, ``concerts_locations``, ``concerts_tab_config``
 
    .. grid-item-card:: Авторы контента
       :link: yandex_music._client_async.credits
@@ -108,7 +108,7 @@ await full_track.download()
       :link: yandex_music._client_async.disclaimers
       :link-type: doc
 
-      ``albums_disclaimer``, ``artists_disclaimer``, ``clips_disclaimer``, ``tracks_disclaimer``
+      ``albums_disclaimer``, ``artists_disclaimer``, ``clips_disclaimer``, ``disclaimers``, ``tracks_disclaimer``
 
    .. grid-item-card:: Информеры плеера
       :link: yandex_music._client_async.informers
@@ -212,6 +212,12 @@ await full_track.download()
 
       ``search``, ``search_feedback``, ``search_instant_mixed``, ``search_q2v_suggestions_feedback``, ``search_suggest``, ``users_search_history``, ``users_search_history_clear``
 
+   .. grid-item-card:: Поиск в плейлисте
+      :link: yandex_music._client_async.search_playlist
+      :link-type: doc
+
+      ``playlist_search_tracks``
+
    .. grid-item-card:: Позиции прослушивания
       :link: yandex_music._client_async.streams_progress
       :link-type: doc
@@ -287,6 +293,7 @@ await full_track.download()
    yandex_music._client_async.recap
    yandex_music._client_async.rotor_sessions
    yandex_music._client_async.search
+   yandex_music._client_async.search_playlist
    yandex_music._client_async.streams_progress
    yandex_music._client_async.track_filters
    yandex_music._client_async.tracks

@@ -37,6 +37,7 @@ class Concert(YandexMusicModel):
         event_info (:obj:`yandex_music.ConcertEventInfo`, optional): Информация о типе события.
         cover (:obj:`yandex_music.Cover`, optional): Обложка концерта.
         data_session_id (:obj:`str`, optional): Идентификатор сессии данных, используется Афишей.
+        rank (:obj:`int`, optional): Ранг концерта.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -55,6 +56,7 @@ class Concert(YandexMusicModel):
     event_info: Optional['ConcertEventInfo'] = None
     cover: Optional['Cover'] = None
     data_session_id: Optional[str] = None
+    rank: Optional[int] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

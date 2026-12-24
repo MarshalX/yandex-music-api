@@ -84,6 +84,24 @@
 
       Класс, представляющий дополнительную кнопку-действие на странице артиста
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistFamiliarCollection
+      :link: yandex_music.artist.artist_familiar_collection
+      :link-type: doc
+
+      Класс, представляющий материалы артиста из коллекции пользователя
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistFamiliarWave
+      :link: yandex_music.artist.artist_familiar_wave
+      :link-type: doc
+
+      Класс, представляющий знакомые пользователю треки артиста из волны
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistFamiliarYou
+      :link: yandex_music.artist.artist_familiar_you
+      :link-type: doc
+
+      Класс, представляющий знакомые пользователю материалы артиста
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistInfo
       :link: yandex_music.artist.artist_info
       :link-type: doc
@@ -101,6 +119,12 @@
       :link-type: doc
 
       Класс, представляющий ссылки на страницы артиста
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistPlayerInfo
+      :link: yandex_music.artist.artist_player_info
+      :link-type: doc
+
+      Класс, представляющий информацию об артисте для плеера
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistSimilar
       :link: yandex_music.artist.artist_similar
@@ -131,6 +155,12 @@
       :link-type: doc
 
       Класс, представляющий статус доступности трейлера артиста
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistsPlayerInfo
+      :link: yandex_music.artist.artists_player_info
+      :link-type: doc
+
+      Класс, представляющий информацию об артистах для плеера
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` BriefInfo
       :link: yandex_music.artist.brief_info
@@ -174,6 +204,24 @@
 
       Класс, представляющий рейтинг исполнителя
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SimilarArtistData
+      :link: yandex_music.artist.similar_artist_data
+      :link-type: doc
+
+      Класс, представляющий данные элемента блока похожих артистов
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SimilarArtistItem
+      :link: yandex_music.artist.similar_artist_item
+      :link-type: doc
+
+      Класс, представляющий элемент блока похожих артистов
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SimilarArtistsBlock
+      :link: yandex_music.artist.similar_artists_block
+      :link-type: doc
+
+      Класс, представляющий блок похожих артистов
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Stats
       :link: yandex_music.artist.stats
       :link-type: doc
@@ -210,14 +258,19 @@
    yandex_music.artist.artist_donation_item
    yandex_music.artist.artist_donations
    yandex_music.artist.artist_extra_action
+   yandex_music.artist.artist_familiar_collection
+   yandex_music.artist.artist_familiar_wave
+   yandex_music.artist.artist_familiar_you
    yandex_music.artist.artist_info
    yandex_music.artist.artist_link
    yandex_music.artist.artist_links
+   yandex_music.artist.artist_player_info
    yandex_music.artist.artist_similar
    yandex_music.artist.artist_skeleton
    yandex_music.artist.artist_tracks
    yandex_music.artist.artist_trailer
    yandex_music.artist.artist_trailer_status
+   yandex_music.artist.artists_player_info
    yandex_music.artist.brief_info
    yandex_music.artist.counts
    yandex_music.artist.description
@@ -225,6 +278,9 @@
    yandex_music.artist.personal_top_artist
    yandex_music.artist.personal_top_artists
    yandex_music.artist.ratings
+   yandex_music.artist.similar_artist_data
+   yandex_music.artist.similar_artist_item
+   yandex_music.artist.similar_artists_block
    yandex_music.artist.stats
    yandex_music.artist.upcoming_album
    yandex_music.artist.vinyl

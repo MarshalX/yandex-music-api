@@ -2,7 +2,7 @@
 # THIS IS AUTO GENERATED COPY OF yandex_music/_client_async/artists.py. DON'T EDIT IT BY HANDS #
 ################################################################################################
 
-from typing import TYPE_CHECKING, Any, List, Optional, Union
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
 
 from yandex_music import (
     Artist,
@@ -10,13 +10,16 @@ from yandex_music import (
     ArtistAlbums,
     ArtistClips,
     ArtistDonations,
+    ArtistFamiliarYou,
     ArtistInfo,
     ArtistLinks,
     ArtistSimilar,
     ArtistSkeleton,
+    ArtistsPlayerInfo,
     ArtistTracks,
     ArtistTrailer,
     BriefInfo,
+    SimilarArtistsBlock,
 )
 from yandex_music._client import log
 from yandex_music._client._batch import _BatchMixin
@@ -498,6 +501,136 @@ class ArtistsMixin(_BatchMixin):
 
         return ArtistTrailer.de_json(result, self)
 
+    @log
+    def artists_familiar_you(
+        self,
+        artist_id: Union[str, int],
+        wave_tracks_limit: Optional[int] = None,
+        collection_tracks_limit: Optional[int] = None,
+        collection_albums_limit: Optional[int] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[ArtistFamiliarYou]:
+        """Получение знакомых пользователю треков и альбомов артиста.
+
+        Args:
+            artist_id (:obj:`str` | :obj:`int`): Уникальный идентификатор артиста.
+            wave_tracks_limit (:obj:`int`, optional): Максимальное количество треков из волны.
+            collection_tracks_limit (:obj:`int`, optional): Максимальное количество треков из коллекции.
+            collection_albums_limit (:obj:`int`, optional): Максимальное количество альбомов из коллекции.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.ArtistFamiliarYou` | :obj:`None`: Знакомые материалы артиста или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/artists/{artist_id}/familiar-you'
+
+        params: Dict[str, int] = {}
+        if wave_tracks_limit is not None:
+            params['waveTracksLimit'] = wave_tracks_limit
+        if collection_tracks_limit is not None:
+            params['collectionTracksLimit'] = collection_tracks_limit
+        if collection_albums_limit is not None:
+            params['collectionAlbumsLimit'] = collection_albums_limit
+
+        result = self._request.get(url, params, *args, **kwargs)
+
+        return ArtistFamiliarYou.de_json(result, self)
+
+    @log
+    def artists_familiar_you_info(
+        self,
+        artist_id: Union[str, int],
+        with_wave_info: bool = True,
+        with_collection_info: bool = True,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[ArtistFamiliarYou]:
+        """Получение количества знакомых пользователю треков и альбомов артиста.
+
+        Note:
+            В ответе заполнены только количества, без списков треков и альбомов.
+
+        Args:
+            artist_id (:obj:`str` | :obj:`int`): Уникальный идентификатор артиста.
+            with_wave_info (:obj:`bool`, optional): Возвращать ли данные о волне.
+            with_collection_info (:obj:`bool`, optional): Возвращать ли данные о коллекции.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.ArtistFamiliarYou` | :obj:`None`: Количество знакомых материалов или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/artists/{artist_id}/familiar-you/info'
+
+        params = {
+            'withWaveInfo': str(with_wave_info).lower(),
+            'withCollectionInfo': str(with_collection_info).lower(),
+        }
+
+        result = self._request.get(url, params, *args, **kwargs)
+
+        return ArtistFamiliarYou.de_json(result, self)
+
+    @log
+    def artists_similar_block(
+        self,
+        artist_id: Union[str, int],
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[SimilarArtistsBlock]:
+        """Получение блока похожих артистов.
+
+        Args:
+            artist_id (:obj:`str` | :obj:`int`): Уникальный идентификатор артиста.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.SimilarArtistsBlock` | :obj:`None`: Блок похожих артистов или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/artists/{artist_id}/blocks/similar-artists'
+
+        result = self._request.get(url, *args, **kwargs)
+
+        return SimilarArtistsBlock.de_json(result, self)
+
+    @log
+    def artists_player_info(
+        self,
+        artist_ids: List[Union[str, int]],
+        **kwargs: Any,
+    ) -> Optional[ArtistsPlayerInfo]:
+        """Получение информации об артистах для плеера.
+
+        Args:
+            artist_ids (:obj:`list` из :obj:`str` | :obj:`int`): Уникальные идентификаторы артистов.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.ArtistsPlayerInfo` | :obj:`None`: Информация об артистах или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/artists/blocks/player-info'
+
+        body = {'artistIds': [str(artist_id) for artist_id in artist_ids]}
+
+        result = self._request.post(url, json=body, **kwargs)
+
+        return ArtistsPlayerInfo.de_json(result, self)
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`artists_brief_info`
@@ -530,3 +663,11 @@ class ArtistsMixin(_BatchMixin):
     artistsSkeleton = artists_skeleton
     #: Псевдоним для :attr:`artists_trailer`
     artistsTrailer = artists_trailer
+    #: Псевдоним для :attr:`artists_familiar_you`
+    artistsFamiliarYou = artists_familiar_you
+    #: Псевдоним для :attr:`artists_familiar_you_info`
+    artistsFamiliarYouInfo = artists_familiar_you_info
+    #: Псевдоним для :attr:`artists_similar_block`
+    artistsSimilarBlock = artists_similar_block
+    #: Псевдоним для :attr:`artists_player_info`
+    artistsPlayerInfo = artists_player_info

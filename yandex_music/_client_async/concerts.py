@@ -2,6 +2,8 @@ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
 
 from yandex_music import (
     ArtistConcerts,
+    ArtistsWithConcerts,
+    ConcertDetails,
     ConcertFeed,
     ConcertInfo,
     ConcertLocations,
@@ -169,6 +171,79 @@ class ConcertsMixin(ClientBase):
 
         return ConcertTabConfig.de_json(result, self)
 
+    @log
+    async def concerts_details(
+        self,
+        details_type: str,
+        details_id: Union[str, int],
+        locations: Optional[List[Union[str, int]]] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[ConcertDetails]:
+        """Получение подборки концертов.
+
+        Note:
+            Тип и идентификатор подборки берутся из ссылок вида ``/concerts/details/<тип>/<идентификатор>``.
+
+            Рабочие значения типа подборки неизвестны, структура ответа может отличаться от описанной.
+
+        Args:
+            details_type (:obj:`str`): Тип подборки.
+            details_id (:obj:`str` | :obj:`int`): Уникальный идентификатор подборки.
+            locations (:obj:`list` из :obj:`str` | :obj:`int`, optional): Список идентификаторов
+                местоположений (geoId).
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.ConcertDetails` | :obj:`None`: Подборка концертов или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/concerts/details/{details_type}/{details_id}'
+
+        params: Dict[str, str] = {}
+        if locations is not None and len(locations) > 0:
+            params['locations'] = ','.join(str(location) for location in locations)
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return ConcertDetails.de_json(result, self)
+
+    @log
+    async def concerts_by_artists(
+        self,
+        artist_ids: List[Union[str, int]],
+        locations: Optional[List[Union[str, int]]] = None,
+        **kwargs: Any,
+    ) -> Optional[ArtistsWithConcerts]:
+        """Получение ближайших концертов нескольких артистов.
+
+        Args:
+            artist_ids (:obj:`list` из :obj:`str` | :obj:`int`): Уникальные идентификаторы артистов.
+            locations (:obj:`list` из :obj:`str` | :obj:`int`, optional): Список идентификаторов
+                местоположений (geoId).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.ArtistsWithConcerts` | :obj:`None`: Концерты артистов или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/concerts/landing/artists'
+
+        params: Dict[str, str] = {}
+        if locations is not None and len(locations) > 0:
+            params['locations'] = ','.join(str(location) for location in locations)
+
+        body = {'artistIds': [str(artist_id) for artist_id in artist_ids]}
+
+        result = await self._request.post(url, params=params, json=body, **kwargs)
+
+        return ArtistsWithConcerts.de_json(result, self)
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`artists_concerts`
@@ -183,3 +258,7 @@ class ConcertsMixin(ClientBase):
     concertsLocations = concerts_locations
     #: Псевдоним для :attr:`concerts_tab_config`
     concertsTabConfig = concerts_tab_config
+    #: Псевдоним для :attr:`concerts_details`
+    concertsDetails = concerts_details
+    #: Псевдоним для :attr:`concerts_by_artists`
+    concertsByArtists = concerts_by_artists
