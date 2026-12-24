@@ -289,6 +289,9 @@ from yandex_music import (
     PromotionPreview,
     PromoUtm,
     Q2vSuggestionFeedback,
+    RadioRegion,
+    RadioRegions,
+    RadioUserRegion,
     Ratings,
     RecapAnimation,
     RecapBackground,
@@ -668,6 +671,7 @@ from . import (
     TestPromoUtm,
     TestQ2vSuggestionFeedback,
     TestR128,
+    TestRadioRegion,
     TestRatings,
     TestRecapAnimation,
     TestRecapBackground,
@@ -3575,6 +3579,30 @@ def rotor_cache_recommendation(rotor_cache_interval: RotorCacheInterval) -> Roto
 def rotor_offline_recommender() -> RotorOfflineRecommender:
     return RotorOfflineRecommender(
         offline_recommender_source=TestRotorOfflineRecommender.offline_recommender_source,
+    )
+
+
+@pytest.fixture(scope='session')
+def radio_region() -> RadioRegion:
+    return RadioRegion(
+        slug=TestRadioRegion.slug,
+        name=TestRadioRegion.name,
+        comment=TestRadioRegion.comment,
+        is_pinned=TestRadioRegion.is_pinned,
+    )
+
+
+@pytest.fixture(scope='session')
+def radio_regions(radio_region: RadioRegion) -> RadioRegions:
+    return RadioRegions(
+        regions=[radio_region],
+    )
+
+
+@pytest.fixture(scope='session')
+def radio_user_region(radio_region: RadioRegion) -> RadioUserRegion:
+    return RadioUserRegion(
+        region=radio_region,
     )
 
 

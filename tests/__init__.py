@@ -287,6 +287,9 @@ from .test_promotion_preview import TestPromotionPreview
 from .test_q2v_suggestion_feedback import TestQ2vSuggestionFeedback
 from .test_queue_item import TestQueueItem
 from .test_r128 import TestR128
+from .test_radio_region import TestRadioRegion
+from .test_radio_regions import TestRadioRegions
+from .test_radio_user_region import TestRadioUserRegion
 from .test_ratings import TestRatings
 from .test_recap_animation import TestRecapAnimation
 from .test_recap_background import TestRecapBackground
@@ -736,6 +739,9 @@ __all__ = [
     'TestQ2vSuggestionFeedback',
     'TestQueueItem',
     'TestR128',
+    'TestRadioRegion',
+    'TestRadioRegions',
+    'TestRadioUserRegion',
     'TestRatings',
     'TestRecapAnimation',
     'TestRecapBackground',

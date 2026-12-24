@@ -207,6 +207,11 @@
       "name": "Фильтры треков",
       "x-displayName": "🎚️ Фильтры треков",
       "description": "Миксин для методов, связанных с фильтрами треков."
+    },
+    {
+      "name": "Эфирное радио",
+      "x-displayName": "🗺️ Эфирное радио",
+      "description": "Миксин для методов, связанных с регионами эфирного радио."
     }
   ],
   "paths": {
@@ -11089,6 +11094,165 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.queue_update_position(queue_id=..., current_index=...)"
+          }
+        ]
+      }
+    },
+    "/radio/v1/regions/landing": {
+      "get": {
+        "operationId": "radio_regions",
+        "summary": "Получение списка регионов эфирного радио.",
+        "description": "Метод библиотеки: [`Client.radio_regions`](https://ym.marshal.dev/yandex_music._client.radio_regions/#yandex_music._client.radio_regions.RadioRegionsMixin.radio_regions)",
+        "tags": [
+          "Эфирное радио"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RadioRegions"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.radio_regions()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.radio_regions()"
+          }
+        ]
+      }
+    },
+    "/radio/v1/regions/{region_id}": {
+      "get": {
+        "operationId": "radio_region",
+        "summary": "Получение региона эфирного радио.",
+        "description": "Метод библиотеки: [`Client.radio_region`](https://ym.marshal.dev/yandex_music._client.radio_regions/#yandex_music._client.radio_regions.RadioRegionsMixin.radio_region)",
+        "tags": [
+          "Эфирное радио"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "region_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор региона (`yandex_music.RadioRegion.slug`).",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RadioRegion"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.radio_region(region_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.radio_region(region_id=...)"
+          }
+        ]
+      }
+    },
+    "/radio/v1/user/region": {
+      "get": {
+        "operationId": "radio_user_region",
+        "summary": "Получение региона эфирного радио, определённого для пользователя.",
+        "description": "Метод библиотеки: [`Client.radio_user_region`](https://ym.marshal.dev/yandex_music._client.radio_regions/#yandex_music._client.radio_regions.RadioRegionsMixin.radio_user_region)",
+        "tags": [
+          "Эфирное радио"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RadioUserRegion"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.radio_user_region()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.radio_user_region()"
           }
         ]
       }
@@ -28270,6 +28434,51 @@
           "i",
           "tp"
         ]
+      },
+      "RadioRegion": {
+        "type": "object",
+        "description": "Класс, представляющий регион эфирного радио.",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Уникальный идентификатор региона (например, `moscow`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Название."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Пояснение."
+          },
+          "isPinned": {
+            "type": "boolean",
+            "description": "Закреплён ли регион в начале списка. Возвращается только в списке регионов."
+          }
+        }
+      },
+      "RadioRegions": {
+        "type": "object",
+        "description": "Класс, представляющий список регионов эфирного радио.",
+        "properties": {
+          "regions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RadioRegion"
+            },
+            "description": "Регионы."
+          }
+        }
+      },
+      "RadioUserRegion": {
+        "type": "object",
+        "description": "Класс, представляющий регион эфирного радио, определённый для пользователя.",
+        "properties": {
+          "region": {
+            "$ref": "#/components/schemas/RadioRegion",
+            "description": "Регион."
+          }
+        }
       },
       "Ratings": {
         "type": "object",

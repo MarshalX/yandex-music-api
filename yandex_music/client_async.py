@@ -26,6 +26,7 @@ from yandex_music._client_async.presaves import PresavesMixin
 from yandex_music._client_async.promo import PromoMixin
 from yandex_music._client_async.queue import QueueMixin
 from yandex_music._client_async.radio import RadioMixin
+from yandex_music._client_async.radio_regions import RadioRegionsMixin
 from yandex_music._client_async.recap import RecapMixin
 from yandex_music._client_async.rotor_sessions import RotorSessionsMixin
 from yandex_music._client_async.search import SearchMixin
@@ -65,6 +66,7 @@ class ClientAsync(
     PlaylistsMixin,
     UgcMixin,
     RadioMixin,
+    RadioRegionsMixin,
     RotorSessionsMixin,
     WaveMixin,
     WaveRoomsMixin,

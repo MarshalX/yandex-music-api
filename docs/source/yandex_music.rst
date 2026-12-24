@@ -32,6 +32,7 @@ yandex\_music
    yandex_music.presave
    yandex_music.promo
    yandex_music.queue
+   yandex_music.radio_region
    yandex_music.recap
    yandex_music.rotor
    yandex_music.search
