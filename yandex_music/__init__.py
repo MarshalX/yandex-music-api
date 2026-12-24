@@ -277,6 +277,9 @@ from .wave.collection_waves import CollectionWaves
 
 from .wizard.wizard_genre import WizardGenre
 
+from .radio_region.radio_region import RadioRegion
+from .radio_region.radio_regions import RadioRegions
+from .radio_region.radio_user_region import RadioUserRegion
 
 from .wave_room.wave_room_member import WaveRoomMember
 from .wave_room.wave_room import WaveRoom
@@ -839,6 +842,9 @@ __all__ = [
     'Q2vSuggestionFeedback',
     'Queue',
     'QueueItem',
+    'RadioRegion',
+    'RadioRegions',
+    'RadioUserRegion',
     'Ratings',
     'RecapAnimation',
     'RecapBackground',

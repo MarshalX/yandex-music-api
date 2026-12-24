@@ -176,6 +176,12 @@ client = Client().init()
 
       ``rotor_account_status``, ``rotor_station_feedback``, ``rotor_station_feedback_radio_started``, ``rotor_station_feedback_skip``, ``rotor_station_feedback_track_finished``, ``rotor_station_feedback_track_started``, ``rotor_station_info``, ``rotor_station_settings2``, ``rotor_station_stream``, ``rotor_station_stream_feedback``, ``rotor_station_tracks``, ``rotor_stations_dashboard``, ``rotor_stations_list``
 
+   .. grid-item-card:: Эфирное радио
+      :link: yandex_music._client.radio_regions
+      :link-type: doc
+
+      ``radio_region``, ``radio_regions``, ``radio_user_region``
+
    .. grid-item-card:: Итоги прослушивания
       :link: yandex_music._client.recap
       :link-type: doc
@@ -279,6 +285,7 @@ client = Client().init()
    yandex_music._client.promo
    yandex_music._client.queue
    yandex_music._client.radio
+   yandex_music._client.radio_regions
    yandex_music._client.recap
    yandex_music._client.rotor_sessions
    yandex_music._client.search
