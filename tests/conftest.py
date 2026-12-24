@@ -437,7 +437,15 @@ from yandex_music import (
     WheelItem,
     WheelItemData,
     WheelResumeFrom,
+    WizardArtist,
+    WizardCoordinate,
     WizardGenre,
+    WizardInitialArtists,
+    WizardLikes,
+    WizardProgress,
+    WizardSelectedArtist,
+    WizardSimilarArtists,
+    WizardStatus,
     WordsActionPayload,
     WordsActionPayloadData,
     WordsAnalyticPayload,
@@ -801,7 +809,15 @@ from . import (
     TestWheelItem,
     TestWheelItemData,
     TestWheelResumeFrom,
+    TestWizardArtist,
+    TestWizardCoordinate,
     TestWizardGenre,
+    TestWizardInitialArtists,
+    TestWizardLikes,
+    TestWizardProgress,
+    TestWizardSelectedArtist,
+    TestWizardSimilarArtists,
+    TestWizardStatus,
     TestWordsActionPayload,
     TestWordsActionPayloadData,
     TestWordsAnalyticPayload,
@@ -3607,10 +3623,94 @@ def radio_user_region(radio_region: RadioRegion) -> RadioUserRegion:
 
 
 @pytest.fixture(scope='session')
+def wizard_status() -> WizardStatus:
+    return WizardStatus(
+        need_to_pass_wizard=TestWizardStatus.need_to_pass_wizard,
+        need_to_pass_on_relogin=TestWizardStatus.need_to_pass_on_relogin,
+        need_to_pass_on_tabs=TestWizardStatus.need_to_pass_on_tabs,
+    )
+
+
+@pytest.fixture(scope='session')
+def wizard_coordinate() -> WizardCoordinate:
+    return WizardCoordinate(
+        x=TestWizardCoordinate.x,
+        y=TestWizardCoordinate.y,
+    )
+
+
+@pytest.fixture(scope='session')
+def wizard_artist(cover: Cover, wizard_coordinate: WizardCoordinate, wizard_genre: WizardGenre) -> WizardArtist:
+    return WizardArtist(
+        id=TestWizardArtist.id,
+        name=TestWizardArtist.name,
+        cover=cover,
+        coordinate=wizard_coordinate,
+        genres=[wizard_genre],
+        has_trailer=TestWizardArtist.has_trailer,
+    )
+
+
+@pytest.fixture(scope='session')
+def wizard_selected_artist(wizard_coordinate: WizardCoordinate) -> WizardSelectedArtist:
+    return WizardSelectedArtist(
+        id=TestWizardSelectedArtist.id,
+        coordinate=wizard_coordinate,
+    )
+
+
+@pytest.fixture(scope='session')
 def wizard_genre() -> WizardGenre:
     return WizardGenre(
         id=TestWizardGenre.id,
         title=TestWizardGenre.title,
+    )
+
+
+@pytest.fixture(scope='session')
+def wizard_progress() -> WizardProgress:
+    return WizardProgress(
+        text=TestWizardProgress.text,
+        type=TestWizardProgress.type,
+        min_artists_for_passed_wizard=TestWizardProgress.min_artists_for_passed_wizard,
+        count_of_liked_artists=TestWizardProgress.count_of_liked_artists,
+        upper_bound_of_likes=TestWizardProgress.upper_bound_of_likes,
+        pass_bound_of_likes=TestWizardProgress.pass_bound_of_likes,
+        wizard_finished=TestWizardProgress.wizard_finished,
+    )
+
+
+@pytest.fixture(scope='session')
+def wizard_initial_artists(
+    wizard_artist: WizardArtist, wizard_genre: WizardGenre, wizard_progress: WizardProgress
+) -> WizardInitialArtists:
+    return WizardInitialArtists(
+        artists=[wizard_artist],
+        genres=[wizard_genre],
+        liked_artists=TestWizardInitialArtists.liked_artists,
+        progress=wizard_progress,
+        pumpkin=TestWizardInitialArtists.pumpkin,
+    )
+
+
+@pytest.fixture(scope='session')
+def wizard_similar_artists(
+    wizard_artist: WizardArtist, wizard_genre: WizardGenre, wizard_progress: WizardProgress
+) -> WizardSimilarArtists:
+    return WizardSimilarArtists(
+        artists=[wizard_artist],
+        liked_artists=TestWizardSimilarArtists.liked_artists,
+        progress=wizard_progress,
+        pumpkin=TestWizardSimilarArtists.pumpkin,
+        genres=[wizard_genre],
+    )
+
+
+@pytest.fixture(scope='session')
+def wizard_likes(wizard_progress: WizardProgress) -> WizardLikes:
+    return WizardLikes(
+        liked_artists=TestWizardLikes.liked_artists,
+        progress=wizard_progress,
     )
 
 

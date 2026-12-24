@@ -436,7 +436,15 @@ from .test_wheel_feedback_item import TestWheelFeedbackItem
 from .test_wheel_item import TestWheelItem
 from .test_wheel_item_data import TestWheelItemData
 from .test_wheel_resume_from import TestWheelResumeFrom
+from .test_wizard_artist import TestWizardArtist
+from .test_wizard_coordinate import TestWizardCoordinate
 from .test_wizard_genre import TestWizardGenre
+from .test_wizard_initial_artists import TestWizardInitialArtists
+from .test_wizard_likes import TestWizardLikes
+from .test_wizard_progress import TestWizardProgress
+from .test_wizard_selected_artist import TestWizardSelectedArtist
+from .test_wizard_similar_artists import TestWizardSimilarArtists
+from .test_wizard_status import TestWizardStatus
 from .test_words_action_payload import TestWordsActionPayload
 from .test_words_action_payload_data import TestWordsActionPayloadData
 from .test_words_analytic_payload import TestWordsAnalyticPayload
@@ -888,7 +896,15 @@ __all__ = [
     'TestWheelItem',
     'TestWheelItemData',
     'TestWheelResumeFrom',
+    'TestWizardArtist',
+    'TestWizardCoordinate',
     'TestWizardGenre',
+    'TestWizardInitialArtists',
+    'TestWizardLikes',
+    'TestWizardProgress',
+    'TestWizardSelectedArtist',
+    'TestWizardSimilarArtists',
+    'TestWizardStatus',
     'TestWordsActionPayload',
     'TestWordsActionPayloadData',
     'TestWordsAnalyticPayload',

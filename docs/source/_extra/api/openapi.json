@@ -64,6 +64,11 @@
       "description": "Миксин для методов, связанных с волной (последняя волна пользователя, её настройки, волны из коллекции и\nссылки на волны)."
     },
     {
+      "name": "Выбор любимых исполнителей",
+      "x-displayName": "🪄 Выбор любимых исполнителей",
+      "description": "Миксин для методов, связанных с выбором любимых исполнителей, по которому настраиваются рекомендации."
+    },
+    {
       "name": "Детский раздел",
       "x-displayName": "🧸 Детский раздел",
       "description": "Миксин для методов, связанных с детским разделом и детской коллекцией."
@@ -19723,6 +19728,522 @@
         ]
       }
     },
+    "/wizard3/close": {
+      "put": {
+        "operationId": "wizard_close",
+        "summary": "Закрытие выбора исполнителей без завершения.",
+        "description": "Метод библиотеки: [`Client.wizard_close`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_close)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_close()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_close()"
+          }
+        ]
+      }
+    },
+    "/wizard3/finish": {
+      "get": {
+        "operationId": "wizard_finish",
+        "summary": "Завершение выбора исполнителей.",
+        "description": "Метод библиотеки: [`Client.wizard_finish`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_finish)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_finish()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_finish()"
+          }
+        ]
+      }
+    },
+    "/wizard3/initial-artists": {
+      "post": {
+        "operationId": "wizard_initial_artists",
+        "summary": "Получение начального набора исполнителей для выбора.",
+        "description": "Метод библиотеки: [`Client.wizard_initial_artists`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_initial_artists)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "genre": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор жанра. По умолчанию все жанры."
+                  },
+                  "matrixWidth": {
+                    "type": "string",
+                    "description": "Ширина сетки."
+                  },
+                  "matrixHeight": {
+                    "type": "string",
+                    "description": "Высота сетки."
+                  },
+                  "wizardType": {
+                    "type": "string",
+                    "description": "Направление роста сетки."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WizardInitialArtists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_initial_artists()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_initial_artists()"
+          }
+        ]
+      }
+    },
+    "/wizard3/is-need-to-pass": {
+      "get": {
+        "operationId": "wizard_status",
+        "summary": "Проверка, нужно ли пройти выбор любимых исполнителей.",
+        "description": "Метод библиотеки: [`Client.wizard_status`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_status)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "entryPoint",
+            "in": "query",
+            "required": false,
+            "description": "Откуда открывается выбор.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WizardStatus"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_status()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_status()"
+          }
+        ]
+      }
+    },
+    "/wizard3/like": {
+      "post": {
+        "operationId": "wizard_like",
+        "summary": "Выбор исполнителя.",
+        "description": "Метод библиотеки: [`Client.wizard_like`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_like)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "selectedArtist": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WizardLikes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_like(artist_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_like(artist_id=...)"
+          }
+        ]
+      }
+    },
+    "/wizard3/similar-artists": {
+      "post": {
+        "operationId": "wizard_similar_artists",
+        "summary": "Получение исполнителей, похожих на показанных в сетке.",
+        "description": "Метод библиотеки: [`Client.wizard_similar_artists`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_similar_artists)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "genre": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор жанра. По умолчанию все жанры."
+                  },
+                  "currentArtists": {
+                    "type": "string",
+                    "description": "Исполнители, которые уже есть в сетке."
+                  },
+                  "wizardType": {
+                    "type": "string",
+                    "description": "Направление роста сетки."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WizardSimilarArtists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_similar_artists(current_artists=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_similar_artists(current_artists=...)"
+          }
+        ]
+      }
+    },
+    "/wizard3/similar-artists-by-tap": {
+      "post": {
+        "operationId": "wizard_similar_artists_by_tap",
+        "summary": "Получение исполнителей, похожих на выбранного в сетке.",
+        "description": "Метод библиотеки: [`Client.wizard_similar_artists_by_tap`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_similar_artists_by_tap)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "genre": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор жанра. По умолчанию все жанры."
+                  },
+                  "selectedArtist": {
+                    "type": "string",
+                    "description": "Выбранный исполнитель."
+                  },
+                  "currentArtists": {
+                    "type": "string",
+                    "description": "Исполнители, которые уже есть в сетке."
+                  },
+                  "wizardType": {
+                    "type": "string",
+                    "description": "Направление роста сетки."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WizardSimilarArtists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_similar_artists_by_tap(selected_artist=..., current_artists=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_similar_artists_by_tap(selected_artist=..., current_artists=...)"
+          }
+        ]
+      }
+    },
+    "/wizard3/unlike": {
+      "post": {
+        "operationId": "wizard_unlike",
+        "summary": "Отмена выбора исполнителя.",
+        "description": "Метод библиотеки: [`Client.wizard_unlike`](https://ym.marshal.dev/yandex_music._client.wizard/#yandex_music._client.wizard.WizardMixin.wizard_unlike)",
+        "tags": [
+          "Выбор любимых исполнителей"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "selectedArtist": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WizardLikes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wizard_unlike(artist_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wizard_unlike(artist_id=...)"
+          }
+        ]
+      }
+    },
     "/words/big-cards": {
       "post": {
         "operationId": "words_big_cards",
@@ -32776,6 +33297,53 @@
           }
         }
       },
+      "WizardArtist": {
+        "type": "object",
+        "description": "Класс, представляющий исполнителя в сетке выбора.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор исполнителя."
+          },
+          "name": {
+            "type": "string",
+            "description": "Имя."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "coordinate": {
+            "$ref": "#/components/schemas/WizardCoordinate",
+            "description": "Положение в сетке."
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WizardGenre"
+            },
+            "description": "Жанры."
+          },
+          "hasTrailer": {
+            "type": "boolean",
+            "description": "Есть ли трейлер."
+          }
+        }
+      },
+      "WizardCoordinate": {
+        "type": "object",
+        "description": "Класс, представляющий положение исполнителя в сетке.",
+        "properties": {
+          "x": {
+            "type": "integer",
+            "description": "Номер столбца."
+          },
+          "y": {
+            "type": "integer",
+            "description": "Номер строки."
+          }
+        }
+      },
       "WizardGenre": {
         "type": "object",
         "description": "Класс, представляющий жанр в выборе исполнителей.",
@@ -32787,6 +33355,154 @@
           "title": {
             "type": "string",
             "description": "Название."
+          }
+        }
+      },
+      "WizardInitialArtists": {
+        "type": "object",
+        "description": "Класс, представляющий начальный набор исполнителей для выбора.",
+        "properties": {
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WizardArtist"
+            },
+            "description": "Исполнители."
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WizardGenre"
+            },
+            "description": "Жанры."
+          },
+          "likedArtists": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Идентификаторы выбранных исполнителей."
+          },
+          "progress": {
+            "$ref": "#/components/schemas/WizardProgress",
+            "description": "Прогресс выбора."
+          },
+          "pumpkin": {
+            "type": "boolean",
+            "description": "TODO."
+          }
+        }
+      },
+      "WizardLikes": {
+        "type": "object",
+        "description": "Класс, представляющий выбранных исполнителей и прогресс выбора.",
+        "properties": {
+          "likedArtists": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Идентификаторы выбранных исполнителей."
+          },
+          "progress": {
+            "$ref": "#/components/schemas/WizardProgress",
+            "description": "Прогресс выбора."
+          }
+        }
+      },
+      "WizardProgress": {
+        "type": "object",
+        "description": "Класс, представляющий прогресс выбора исполнителей.",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Текст подсказки."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип."
+          },
+          "minArtistsForPassedWizard": {
+            "type": "integer",
+            "description": "Сколько исполнителей нужно выбрать."
+          },
+          "countOfLikedArtists": {
+            "type": "integer",
+            "description": "Сколько исполнителей выбрано."
+          },
+          "upperBoundOfLikes": {
+            "type": "integer",
+            "description": "Верхняя граница числа отметок."
+          },
+          "passBoundOfLikes": {
+            "type": "integer",
+            "description": "Число отметок для завершения выбора."
+          },
+          "wizardFinished": {
+            "type": "boolean",
+            "description": "Завершён ли выбор исполнителей."
+          }
+        }
+      },
+      "WizardSimilarArtists": {
+        "type": "object",
+        "description": "Класс, представляющий исполнителей, похожих на показанных или выбранных.",
+        "properties": {
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WizardArtist"
+            },
+            "description": "Исполнители."
+          },
+          "likedArtists": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Идентификаторы выбранных исполнителей."
+          },
+          "progress": {
+            "$ref": "#/components/schemas/WizardProgress",
+            "description": "Прогресс выбора."
+          },
+          "pumpkin": {
+            "type": "boolean",
+            "description": "TODO."
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WizardGenre"
+            },
+            "description": "Все жанры выбора."
+          }
+        }
+      },
+      "WizardStatus": {
+        "type": "object",
+        "description": "Класс, представляющий необходимость пройти выбор любимых исполнителей.",
+        "properties": {
+          "needToPassWizard": {
+            "type": "boolean",
+            "description": "Нужно ли пройти выбор."
+          },
+          "needToPassOnRelogin": {
+            "type": "boolean",
+            "description": "Нужно ли предложить выбор после повторного входа."
+          },
+          "needToPassOnTabs": {
+            "type": "boolean",
+            "description": "Нужно ли предложить выбор на вкладках."
           }
         }
       },

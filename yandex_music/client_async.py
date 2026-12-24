@@ -38,6 +38,7 @@ from yandex_music._client_async.ugc import UgcMixin
 from yandex_music._client_async.wave import WaveMixin
 from yandex_music._client_async.wave_rooms import WaveRoomsMixin
 from yandex_music._client_async.wheel import WheelMixin
+from yandex_music._client_async.wizard import WizardMixin
 from yandex_music._client_async.words import WordsMixin
 from yandex_music.utils.json_backend import JsonBackend
 from yandex_music.utils.request_async import Request
@@ -70,6 +71,7 @@ class ClientAsync(
     RotorSessionsMixin,
     WaveMixin,
     WaveRoomsMixin,
+    WizardMixin,
     ArtistsMixin,
     LikesMixin,
     MetatagsMixin,
