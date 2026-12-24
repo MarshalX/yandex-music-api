@@ -4,7 +4,11 @@ from yandex_music import (
     CombinedSession,
     CombinedSessionLanding,
     CombinedSessionQueueItem,
+    RotorCachedTrack,
+    RotorCacheRecommendation,
+    RotorOfflineRecommender,
     RotorSession,
+    RotorSessionInfo,
     RotorSessionTracks,
     SessionEvent,
     SessionFeedback,
@@ -525,6 +529,120 @@ class RotorSessionsMixin(ClientBase):
 
         return CombinedSessionLanding.de_json(result, self)
 
+    @log
+    async def rotor_session_info(
+        self, radio_session_id: str, include_wave_model: bool = True, *args: Any, **kwargs: Any
+    ) -> Optional[RotorSessionInfo]:
+        """Получение сведений о существующей сессии радио.
+
+        Args:
+            radio_session_id (:obj:`str`): Уникальный идентификатор сессии.
+            include_wave_model (:obj:`bool`, optional): Возвращать ли модель волны
+                (:attr:`yandex_music.RotorSessionInfo.wave`).
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.RotorSessionInfo` | :obj:`None`: Сведения о сессии или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/rotor/session/{radio_session_id}'
+
+        params = {'includeWaveModel': str(include_wave_model).lower()}
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return RotorSessionInfo.de_json(result, self)
+
+    @log
+    async def rotor_cache_recommendation(
+        self,
+        user_cached_tracks: List[RotorCachedTrack],
+        auto_cached_liked_tracks: List[RotorCachedTrack],
+        smart_cached_tracks: List[RotorCachedTrack],
+        storage_total_size_mb: int,
+        storage_occupied_size_mb: int,
+        total_occupied_size_mb: int,
+        current_quality: str,
+        **kwargs: Any,
+    ) -> Optional[RotorCacheRecommendation]:
+        """Получение рекомендаций для умного кеша: какие треки сохранить на устройстве, а какие удалить.
+
+        Note:
+            Известные значения `current_quality`: `auto`, `lq`, `nq`, `hq`, `lossless`.
+
+        Args:
+            user_cached_tracks (:obj:`list` из :obj:`yandex_music.RotorCachedTrack`): Треки, сохранённые
+                пользователем.
+            auto_cached_liked_tracks (:obj:`list` из :obj:`yandex_music.RotorCachedTrack`): Автоматически
+                сохранённые понравившиеся треки.
+            smart_cached_tracks (:obj:`list` из :obj:`yandex_music.RotorCachedTrack`): Треки умного кеша.
+            storage_total_size_mb (:obj:`int`): Размер умного кеша в мегабайтах.
+            storage_occupied_size_mb (:obj:`int`): Занятый размер умного кеша в мегабайтах.
+            total_occupied_size_mb (:obj:`int`): Размер всех сохранённых треков в мегабайтах.
+            current_quality (:obj:`str`): Текущее качество звука.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.RotorCacheRecommendation` | :obj:`None`: Рекомендации или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/rotor/get-cache-recommendation'
+
+        body = {
+            'userCachedTracks': [track.to_dict(for_request=True) for track in user_cached_tracks],
+            'autoCachedLikedTracks': [track.to_dict(for_request=True) for track in auto_cached_liked_tracks],
+            'smartCachedTracks': [track.to_dict(for_request=True) for track in smart_cached_tracks],
+            'smartCacheStorageTotalSizeMb': storage_total_size_mb,
+            'smartCacheStorageOccupiedSizeMb': storage_occupied_size_mb,
+            'totalOccupiedSizeMb': total_occupied_size_mb,
+            'currentQuality': current_quality,
+        }
+
+        result = await self._request.post(url, json=body, **kwargs)
+
+        return RotorCacheRecommendation.de_json(result, self)
+
+    @log
+    async def rotor_offline_recommender(
+        self,
+        auto_cached_liked_tracks: List[str],
+        auto_cached_recommender_tracks: List[str],
+        user_cached_tracks: List[str],
+        **kwargs: Any,
+    ) -> Optional[RotorOfflineRecommender]:
+        """Получение данных для офлайн-рекомендаций.
+
+        Args:
+            auto_cached_liked_tracks (:obj:`list` из :obj:`str`): Идентификаторы автоматически сохранённых
+                понравившихся треков.
+            auto_cached_recommender_tracks (:obj:`list` из :obj:`str`): Идентификаторы автоматически сохранённых
+                рекомендованных треков.
+            user_cached_tracks (:obj:`list` из :obj:`str`): Идентификаторы треков, сохранённых пользователем.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.RotorOfflineRecommender` | :obj:`None`: Данные для офлайн-рекомендаций или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/rotor/get-offline-recommender'
+
+        body = {
+            'autoCachedLikedTracks': auto_cached_liked_tracks,
+            'autoCachedRecommenderTracks': auto_cached_recommender_tracks,
+            'userCachedTracks': user_cached_tracks,
+        }
+
+        result = await self._request.post(url, json=body, **kwargs)
+
+        return RotorOfflineRecommender.de_json(result, self)
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`rotor_session_new`
@@ -553,3 +671,9 @@ class RotorSessionsMixin(ClientBase):
     rotorCombinedSessionNext = rotor_combined_session_next
     #: Псевдоним для :attr:`rotor_combined_session_landing`
     rotorCombinedSessionLanding = rotor_combined_session_landing
+    #: Псевдоним для :attr:`rotor_session_info`
+    rotorSessionInfo = rotor_session_info
+    #: Псевдоним для :attr:`rotor_cache_recommendation`
+    rotorCacheRecommendation = rotor_cache_recommendation
+    #: Псевдоним для :attr:`rotor_offline_recommender`
+    rotorOfflineRecommender = rotor_offline_recommender

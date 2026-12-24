@@ -90,6 +90,30 @@
 
       Класс, представляющий ограничения для настроек станции
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RotorCacheInterval
+      :link: yandex_music.rotor.rotor_cache_interval
+      :link-type: doc
+
+      Класс, представляющий интервал времени для загрузки умного кеша
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RotorCacheRecommendation
+      :link: yandex_music.rotor.rotor_cache_recommendation
+      :link-type: doc
+
+      Класс, представляющий рекомендации для умного кеша
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RotorCachedTrack
+      :link: yandex_music.rotor.rotor_cached_track
+      :link-type: doc
+
+      Класс, представляющий трек, сохранённый на устройстве
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RotorOfflineRecommender
+      :link: yandex_music.rotor.rotor_offline_recommender
+      :link-type: doc
+
+      Класс, представляющий данные офлайн-рекомендаций
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RotorSeed
       :link: yandex_music.rotor.rotor_seed
       :link-type: doc
@@ -101,6 +125,12 @@
       :link-type: doc
 
       Класс, представляющий сессию радио
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RotorSessionInfo
+      :link: yandex_music.rotor.rotor_session_info
+      :link-type: doc
+
+      Класс, представляющий сведения о существующей сессии радио
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RotorSessionTracks
       :link: yandex_music.rotor.rotor_session_tracks
@@ -199,8 +229,13 @@
    yandex_music.rotor.generative_stream_info
    yandex_music.rotor.id
    yandex_music.rotor.restrictions
+   yandex_music.rotor.rotor_cache_interval
+   yandex_music.rotor.rotor_cache_recommendation
+   yandex_music.rotor.rotor_cached_track
+   yandex_music.rotor.rotor_offline_recommender
    yandex_music.rotor.rotor_seed
    yandex_music.rotor.rotor_session
+   yandex_music.rotor.rotor_session_info
    yandex_music.rotor.rotor_session_tracks
    yandex_music.rotor.rotor_settings
    yandex_music.rotor.sequence

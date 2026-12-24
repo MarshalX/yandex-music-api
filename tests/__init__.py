@@ -84,6 +84,9 @@ from .test_collection_sync_presaves_values import TestCollectionSyncPresavesValu
 from .test_collection_sync_section import TestCollectionSyncSection
 from .test_collection_sync_sections import TestCollectionSyncSections
 from .test_collection_sync_values import TestCollectionSyncValues
+from .test_collection_wave_data import TestCollectionWaveData
+from .test_collection_wave_item import TestCollectionWaveItem
+from .test_collection_waves import TestCollectionWaves
 from .test_combined_session import TestCombinedSession
 from .test_combined_session_item import TestCombinedSessionItem
 from .test_combined_session_landing import TestCombinedSessionLanding
@@ -314,8 +317,13 @@ from .test_recap_user_actions import TestRecapUserActions
 from .test_recap_video import TestRecapVideo
 from .test_renewable_remainder import TestRenewableRemainder
 from .test_restrictions import TestRestrictions
+from .test_rotor_cache_interval import TestRotorCacheInterval
+from .test_rotor_cache_recommendation import TestRotorCacheRecommendation
+from .test_rotor_cached_track import TestRotorCachedTrack
+from .test_rotor_offline_recommender import TestRotorOfflineRecommender
 from .test_rotor_seed import TestRotorSeed
 from .test_rotor_session import TestRotorSession
+from .test_rotor_session_info import TestRotorSessionInfo
 from .test_rotor_session_tracks import TestRotorSessionTracks
 from .test_rotor_settings import TestRotorSettings
 from .test_search_banner import TestSearchBanner
@@ -402,10 +410,21 @@ from .test_vinyl import TestVinyl
 from .test_wave import TestWave
 from .test_wave_agent import TestWaveAgent
 from .test_wave_agent_entity import TestWaveAgentEntity
+from .test_wave_animations import TestWaveAnimations
+from .test_wave_batch import TestWaveBatch
+from .test_wave_batch_error import TestWaveBatchError
+from .test_wave_batch_item import TestWaveBatchItem
+from .test_wave_button import TestWaveButton
 from .test_wave_colors import TestWaveColors
 from .test_wave_default_station import TestWaveDefaultStation
+from .test_wave_id import TestWaveId
+from .test_wave_room import TestWaveRoom
+from .test_wave_room_member import TestWaveRoomMember
+from .test_wave_room_reference import TestWaveRoomReference
 from .test_wave_settings import TestWaveSettings
 from .test_wave_settings_block import TestWaveSettingsBlock
+from .test_wave_share import TestWaveShare
+from .test_wave_share_link import TestWaveShareLink
 from .test_wheel import TestWheel
 from .test_wheel_context import TestWheelContext
 from .test_wheel_context_data import TestWheelContextData
@@ -514,6 +533,9 @@ __all__ = [
     'TestCollectionSyncSection',
     'TestCollectionSyncSections',
     'TestCollectionSyncValues',
+    'TestCollectionWaveData',
+    'TestCollectionWaveItem',
+    'TestCollectionWaves',
     'TestCombinedSession',
     'TestCombinedSessionItem',
     'TestCombinedSessionLanding',
@@ -744,8 +766,13 @@ __all__ = [
     'TestRecapVideo',
     'TestRenewableRemainder',
     'TestRestrictions',
+    'TestRotorCacheInterval',
+    'TestRotorCacheRecommendation',
+    'TestRotorCachedTrack',
+    'TestRotorOfflineRecommender',
     'TestRotorSeed',
     'TestRotorSession',
+    'TestRotorSessionInfo',
     'TestRotorSessionTracks',
     'TestRotorSettings',
     'TestSearchBanner',
@@ -832,10 +859,21 @@ __all__ = [
     'TestWave',
     'TestWaveAgent',
     'TestWaveAgentEntity',
+    'TestWaveAnimations',
+    'TestWaveBatch',
+    'TestWaveBatchError',
+    'TestWaveBatchItem',
+    'TestWaveButton',
     'TestWaveColors',
     'TestWaveDefaultStation',
+    'TestWaveId',
+    'TestWaveRoom',
+    'TestWaveRoomMember',
+    'TestWaveRoomReference',
     'TestWaveSettings',
     'TestWaveSettingsBlock',
+    'TestWaveShare',
+    'TestWaveShareLink',
     'TestWheel',
     'TestWheelContext',
     'TestWheelContextData',

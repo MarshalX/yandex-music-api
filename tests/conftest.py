@@ -92,6 +92,9 @@ from yandex_music import (
     CollectionSyncSection,
     CollectionSyncSections,
     CollectionSyncValues,
+    CollectionWaveData,
+    CollectionWaveItem,
+    CollectionWaves,
     CombinedSession,
     CombinedSessionItem,
     CombinedSessionLanding,
@@ -316,8 +319,13 @@ from yandex_music import (
     RecapVideo,
     RenewableRemainder,
     Restrictions,
+    RotorCachedTrack,
+    RotorCacheInterval,
+    RotorCacheRecommendation,
+    RotorOfflineRecommender,
     RotorSeed,
     RotorSession,
+    RotorSessionInfo,
     RotorSessionTracks,
     RotorSettings,
     SearchBanner,
@@ -403,10 +411,21 @@ from yandex_music import (
     Wave,
     WaveAgent,
     WaveAgentEntity,
+    WaveAnimations,
+    WaveBatch,
+    WaveBatchError,
+    WaveBatchItem,
+    WaveButton,
     WaveColors,
     WaveDefaultStation,
+    WaveId,
+    WaveRoom,
+    WaveRoomMember,
+    WaveRoomReference,
     WaveSettings,
     WaveSettingsBlock,
+    WaveShare,
+    WaveShareLink,
     Wheel,
     WheelContext,
     WheelContextData,
@@ -492,6 +511,8 @@ from . import (
     TestCollectionSyncItem,
     TestCollectionSyncPlaylistId,
     TestCollectionSyncPlaylistRevision,
+    TestCollectionWaveItem,
+    TestCollectionWaves,
     TestCombinedSession,
     TestCombinedSessionItem,
     TestCombinedSessionLanding,
@@ -674,8 +695,13 @@ from . import (
     TestRecapUserAction,
     TestRecapVideo,
     TestRenewableRemainder,
+    TestRotorCachedTrack,
+    TestRotorCacheInterval,
+    TestRotorCacheRecommendation,
+    TestRotorOfflineRecommender,
     TestRotorSeed,
     TestRotorSession,
+    TestRotorSessionInfo,
     TestRotorSessionTracks,
     TestRotorSettings,
     TestSearchBanner,
@@ -752,9 +778,17 @@ from . import (
     TestWave,
     TestWaveAgent,
     TestWaveAgentEntity,
+    TestWaveAnimations,
+    TestWaveBatchError,
+    TestWaveButton,
     TestWaveColors,
     TestWaveDefaultStation,
+    TestWaveId,
+    TestWaveRoom,
+    TestWaveRoomMember,
+    TestWaveRoomReference,
     TestWaveSettingsBlock,
+    TestWaveShareLink,
     TestWheel,
     TestWheelContext,
     TestWheelContextData,
@@ -3359,10 +3393,188 @@ def upcoming_album(artist_without_tracks: Artist, content_restrictions: ContentR
 
 
 @pytest.fixture(scope='session')
+def wave_id() -> WaveId:
+    return WaveId(
+        seeds=TestWaveId.seeds,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_batch_item(wave_id: WaveId, similar_entity_data: SimilarEntityData) -> WaveBatchItem:
+    return WaveBatchItem(
+        wave_id=wave_id,
+        wave=similar_entity_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_batch_error(wave_id: WaveId) -> WaveBatchError:
+    return WaveBatchError(
+        wave_id=wave_id,
+        error=TestWaveBatchError.error,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_batch(wave_batch_item: WaveBatchItem, wave_batch_error: WaveBatchError) -> WaveBatch:
+    return WaveBatch(
+        waves=[wave_batch_item],
+        errors=[wave_batch_error],
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_share(similar_entity_data: SimilarEntityData) -> WaveShare:
+    return WaveShare(
+        data=similar_entity_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_share_link() -> WaveShareLink:
+    return WaveShareLink(
+        share_id=TestWaveShareLink.share_id,
+    )
+
+
+@pytest.fixture(scope='session')
 def wave_colors() -> WaveColors:
     return WaveColors(
         average=TestWaveColors.average,
         wave_text=TestWaveColors.wave_text,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_button(wave_colors: WaveColors, wave_agent: WaveAgent) -> WaveButton:
+    return WaveButton(
+        title=TestWaveButton.title,
+        header=TestWaveButton.header,
+        animation_url=TestWaveButton.animation_url,
+        background_image_url=TestWaveButton.background_image_url,
+        station_id=TestWaveButton.station_id,
+        seeds=TestWaveButton.seeds,
+        colors=wave_colors,
+        agent=wave_agent,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_animations() -> WaveAnimations:
+    return WaveAnimations(
+        collection_animation=TestWaveAnimations.collection_animation,
+        personal_playlists_animation=TestWaveAnimations.personal_playlists_animation,
+        personal_background_image_url=TestWaveAnimations.personal_background_image_url,
+        square_agent_animation=TestWaveAnimations.square_agent_animation,
+        circle_agent_animation=TestWaveAnimations.circle_agent_animation,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_room_member(cover: Cover) -> WaveRoomMember:
+    return WaveRoomMember(
+        uid=TestWaveRoomMember.uid,
+        name=TestWaveRoomMember.name,
+        cover=cover,
+        status=TestWaveRoomMember.status,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_room(wave_room_member: WaveRoomMember, wave: Wave) -> WaveRoom:
+    return WaveRoom(
+        id=TestWaveRoom.id,
+        name=TestWaveRoom.name,
+        owner=wave_room_member,
+        members=[wave_room_member],
+        wave=wave,
+        status=TestWaveRoom.status,
+        timestamp=TestWaveRoom.timestamp,
+    )
+
+
+@pytest.fixture(scope='session')
+def wave_room_reference() -> WaveRoomReference:
+    return WaveRoomReference(
+        room_id=TestWaveRoomReference.room_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_wave_data(wave: Wave, wave_agent: WaveAgent, wave_room: WaveRoom) -> CollectionWaveData:
+    return CollectionWaveData(
+        wave=wave,
+        agent=wave_agent,
+        room=wave_room,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_wave_item(collection_wave_data: CollectionWaveData) -> CollectionWaveItem:
+    return CollectionWaveItem(
+        type=TestCollectionWaveItem.type,
+        data=collection_wave_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_waves(collection_wave_item: CollectionWaveItem) -> CollectionWaves:
+    return CollectionWaves(
+        content=[collection_wave_item],
+        next_page_token=TestCollectionWaves.next_page_token,
+    )
+
+
+@pytest.fixture(scope='session')
+def rotor_session_info(wave: Wave) -> RotorSessionInfo:
+    return RotorSessionInfo(
+        id=TestRotorSessionInfo.id,
+        session_type=TestRotorSessionInfo.session_type,
+        original_seeds=TestRotorSessionInfo.original_seeds,
+        accepted_seeds=TestRotorSessionInfo.accepted_seeds,
+        description_seed=TestRotorSessionInfo.description_seed,
+        wave=wave,
+        terminated=TestRotorSessionInfo.terminated,
+        incognito=TestRotorSessionInfo.incognito,
+        child=TestRotorSessionInfo.child,
+        allow_explicit=TestRotorSessionInfo.allow_explicit,
+        created_at=TestRotorSessionInfo.created_at,
+        last_access=TestRotorSessionInfo.last_access,
+    )
+
+
+@pytest.fixture(scope='session')
+def rotor_cached_track() -> RotorCachedTrack:
+    return RotorCachedTrack(
+        id=TestRotorCachedTrack.id,
+        timestamp=TestRotorCachedTrack.timestamp,
+    )
+
+
+@pytest.fixture(scope='session')
+def rotor_cache_interval() -> RotorCacheInterval:
+    return RotorCacheInterval(
+        start=TestRotorCacheInterval.start,
+        end=TestRotorCacheInterval.end,
+        time_zone=TestRotorCacheInterval.time_zone,
+    )
+
+
+@pytest.fixture(scope='session')
+def rotor_cache_recommendation(rotor_cache_interval: RotorCacheInterval) -> RotorCacheRecommendation:
+    return RotorCacheRecommendation(
+        tracks_to_add=TestRotorCacheRecommendation.tracks_to_add,
+        tracks_to_delete=TestRotorCacheRecommendation.tracks_to_delete,
+        download_intervals=[rotor_cache_interval],
+        next_request_time=TestRotorCacheRecommendation.next_request_time,
+        program_data=TestRotorCacheRecommendation.program_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def rotor_offline_recommender() -> RotorOfflineRecommender:
+    return RotorOfflineRecommender(
+        offline_recommender_source=TestRotorOfflineRecommender.offline_recommender_source,
     )
 
 

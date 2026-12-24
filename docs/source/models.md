@@ -354,6 +354,7 @@
    yandex_music.track
    yandex_music.ugc
    yandex_music.wave
+   yandex_music.wave_room
    yandex_music.wheel
    yandex_music.wizard
    yandex_music.words
