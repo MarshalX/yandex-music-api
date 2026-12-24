@@ -343,6 +343,25 @@ from .icon import Icon
 from .pin.pin_data import PinData
 from .pin.pin import Pin
 from .pin.pins_list import PinsList
+from .dynamic_page.div_layout import DivLayout
+from .dynamic_page.dynamic_page_screen import DynamicPageScreen
+from .dynamic_page.dynamic_page_action import DynamicPageAction
+from .dynamic_page.dynamic_page_button import DynamicPageButton
+from .dynamic_page.dynamic_page_content import DynamicPageContent
+from .dynamic_page.dynamic_page_trigger_meta import DynamicPageTriggerMeta
+from .dynamic_page.dynamic_page_trigger import DynamicPageTrigger
+from .dynamic_page.dynamic_page_anchor import DynamicPageAnchor
+from .dynamic_page.dynamic_page_triggers import DynamicPageTriggers
+from .dynamic_page.main_page_image import MainPageImage
+from .dynamic_page.main_page_animation import MainPageAnimation
+from .dynamic_page.main_page_cover import MainPageCover
+from .dynamic_page.main_page_label import MainPageLabel
+from .dynamic_page.main_page_action import MainPageAction
+from .dynamic_page.main_page_communication import MainPageCommunication
+from .dynamic_page.splash_screen_data import SplashScreenData
+from .dynamic_page.splash_screen_rule import SplashScreenRule
+from .dynamic_page.splash_screen import SplashScreen
+from .dynamic_page.promo_code_activation import PromoCodeActivation
 
 from .catalogue.chart_position import ChartPosition
 from .catalogue.album_chart_item import AlbumChartItem
@@ -629,7 +648,16 @@ __all__ = [
     'DisclaimerDetails',
     'DisclaimerInfo',
     'DiscreteScale',
+    'DivLayout',
     'DownloadInfo',
+    'DynamicPageAction',
+    'DynamicPageAnchor',
+    'DynamicPageButton',
+    'DynamicPageContent',
+    'DynamicPageScreen',
+    'DynamicPageTrigger',
+    'DynamicPageTriggerMeta',
+    'DynamicPageTriggers',
     'EditorialAlbums',
     'EditorialPlaylists',
     'Enum',
@@ -690,6 +718,12 @@ __all__ = [
     'LyricsMajor',
     'MadeFor',
     'MadeForUser',
+    'MainPageAction',
+    'MainPageAnimation',
+    'MainPageCommunication',
+    'MainPageCover',
+    'MainPageImage',
+    'MainPageLabel',
     'Major',
     'MapTypeToDeJson',
     'Masterhub',
@@ -772,6 +806,7 @@ __all__ = [
     'PromoCardButton',
     'PromoCardWave',
     'PromoCards',
+    'PromoCodeActivation',
     'PromoCodeStatus',
     'PromoImpression',
     'PromoPlaybackParams',
@@ -857,6 +892,9 @@ __all__ = [
     'SpecialHeaderButton',
     'SpecialHeaderDoodle',
     'SpecialHeaderTheme',
+    'SplashScreen',
+    'SplashScreenData',
+    'SplashScreenRule',
     'Station',
     'StationData',
     'StationResult',

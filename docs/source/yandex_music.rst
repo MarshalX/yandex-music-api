@@ -16,6 +16,7 @@ yandex\_music
    yandex_music.clip
    yandex_music.concert
    yandex_music.device_auth
+   yandex_music.dynamic_page
    yandex_music.experiment
    yandex_music.feed
    yandex_music.genre

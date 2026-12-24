@@ -127,6 +127,15 @@ from .test_disclaimer import TestDisclaimer
 from .test_disclaimer_details import TestDisclaimerDetails
 from .test_disclaimer_info import TestDisclaimerInfo
 from .test_discrete_scale import TestDiscreteScale
+from .test_div_layout import TestDivLayout
+from .test_dynamic_page_action import TestDynamicPageAction
+from .test_dynamic_page_anchor import TestDynamicPageAnchor
+from .test_dynamic_page_button import TestDynamicPageButton
+from .test_dynamic_page_content import TestDynamicPageContent
+from .test_dynamic_page_screen import TestDynamicPageScreen
+from .test_dynamic_page_trigger import TestDynamicPageTrigger
+from .test_dynamic_page_trigger_meta import TestDynamicPageTriggerMeta
+from .test_dynamic_page_triggers import TestDynamicPageTriggers
 from .test_editorial_albums import TestEditorialAlbums
 from .test_editorial_playlists import TestEditorialPlaylists
 from .test_enum import TestEnum
@@ -181,6 +190,12 @@ from .test_lyrics_info import TestLyricsInfo
 from .test_lyrics_major import TestLyricsMajor
 from .test_made_for import TestMadeFor
 from .test_made_for_user import TestMadeForUser
+from .test_main_page_action import TestMainPageAction
+from .test_main_page_animation import TestMainPageAnimation
+from .test_main_page_communication import TestMainPageCommunication
+from .test_main_page_cover import TestMainPageCover
+from .test_main_page_image import TestMainPageImage
+from .test_main_page_label import TestMainPageLabel
 from .test_major import TestMajor
 from .test_masterhub import TestMasterhub
 from .test_masterhub_subscription import TestMasterhubSubscription
@@ -260,6 +275,7 @@ from .test_promo_card import TestPromoCard
 from .test_promo_card_button import TestPromoCardButton
 from .test_promo_card_wave import TestPromoCardWave
 from .test_promo_cards import TestPromoCards
+from .test_promo_code_activation import TestPromoCodeActivation
 from .test_promo_impression import TestPromoImpression
 from .test_promo_playback_params import TestPromoPlaybackParams
 from .test_promo_utm import TestPromoUtm
@@ -341,6 +357,9 @@ from .test_special_header import TestSpecialHeader
 from .test_special_header_button import TestSpecialHeaderButton
 from .test_special_header_doodle import TestSpecialHeaderDoodle
 from .test_special_header_theme import TestSpecialHeaderTheme
+from .test_splash_screen import TestSplashScreen
+from .test_splash_screen_data import TestSplashScreenData
+from .test_splash_screen_rule import TestSplashScreenRule
 from .test_station import TestStation
 from .test_station_data import TestStationData
 from .test_station_result import TestStationResult
@@ -538,6 +557,15 @@ __all__ = [
     'TestDisclaimerDetails',
     'TestDisclaimerInfo',
     'TestDiscreteScale',
+    'TestDivLayout',
+    'TestDynamicPageAction',
+    'TestDynamicPageAnchor',
+    'TestDynamicPageButton',
+    'TestDynamicPageContent',
+    'TestDynamicPageScreen',
+    'TestDynamicPageTrigger',
+    'TestDynamicPageTriggerMeta',
+    'TestDynamicPageTriggers',
     'TestEditorialAlbums',
     'TestEditorialPlaylists',
     'TestEnum',
@@ -592,6 +620,12 @@ __all__ = [
     'TestLyricsMajor',
     'TestMadeFor',
     'TestMadeForUser',
+    'TestMainPageAction',
+    'TestMainPageAnimation',
+    'TestMainPageCommunication',
+    'TestMainPageCover',
+    'TestMainPageImage',
+    'TestMainPageLabel',
     'TestMajor',
     'TestMasterhub',
     'TestMasterhubSubscription',
@@ -671,6 +705,7 @@ __all__ = [
     'TestPromoCardButton',
     'TestPromoCardWave',
     'TestPromoCards',
+    'TestPromoCodeActivation',
     'TestPromoImpression',
     'TestPromoPlaybackParams',
     'TestPromoUtm',
@@ -752,6 +787,9 @@ __all__ = [
     'TestSpecialHeaderButton',
     'TestSpecialHeaderDoodle',
     'TestSpecialHeaderTheme',
+    'TestSplashScreen',
+    'TestSplashScreenData',
+    'TestSplashScreenRule',
     'TestStation',
     'TestStationData',
     'TestStationResult',

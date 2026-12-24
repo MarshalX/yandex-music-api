@@ -69,6 +69,11 @@
       "description": "Миксин для методов, связанных с детским разделом и детской коллекцией."
     },
     {
+      "name": "Динамические страницы",
+      "x-displayName": "📱 Динамические страницы",
+      "description": "Миксин для методов, связанных с динамическими страницами, заставкой и коммуникациями."
+    },
+    {
       "name": "Дисклеймеры",
       "x-displayName": "🚫 Дисклеймеры",
       "description": "Миксин для методов, связанных с получением дисклеймеров контента."
@@ -4398,6 +4403,971 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.albums_donation(album_id=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/div-screens/{screen_id}": {
+      "get": {
+        "operationId": "dynamic_pages_screen",
+        "summary": "Получение экрана динамической страницы.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_screen`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_screen)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "screen_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор экрана.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DynamicPageScreen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_screen(screen_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_screen(screen_id=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/main-page-communication": {
+      "get": {
+        "operationId": "dynamic_pages_main_page_communication",
+        "summary": "Получение коммуникации на главной странице.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_main_page_communication`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_main_page_communication)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/MainPageCommunication"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_main_page_communication()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_main_page_communication()"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/promocodes/consume": {
+      "post": {
+        "operationId": "dynamic_pages_promo_code_consume",
+        "summary": "Активация промокода.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_promo_code_consume`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_promo_code_consume)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор сессии активации."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PromoCodeActivation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_promo_code_consume(session_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_promo_code_consume(session_id=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/promocodes/status": {
+      "post": {
+        "operationId": "dynamic_pages_promo_code_status",
+        "summary": "Получение состояния активации промокода.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_promo_code_status`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_promo_code_status)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "variantTag": {
+                    "type": "string",
+                    "description": "Метка варианта активации."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PromoCodeActivation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_promo_code_status(variant_tag=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_promo_code_status(variant_tag=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/splash": {
+      "get": {
+        "operationId": "dynamic_pages_splash",
+        "summary": "Получение заставки приложения.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_splash`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_splash)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/SplashScreen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_splash()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_splash()"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/trigger/action": {
+      "post": {
+        "operationId": "dynamic_pages_trigger_action",
+        "summary": "Отправка действия пользователя с триггером.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_trigger_action`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_trigger_action)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchorIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы якорей."
+                  },
+                  "screenId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор экрана из триггера."
+                  },
+                  "actionId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор действия из кнопки."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_trigger_action(anchor_ids=..., screen_id=..., action_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_trigger_action(anchor_ids=..., screen_id=..., action_id=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/trigger/polling": {
+      "post": {
+        "operationId": "dynamic_pages_triggers",
+        "summary": "Получение триггеров нескольких якорей.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_triggers`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_triggers)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchorIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы якорей."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DynamicPageTriggers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_triggers(anchor_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_triggers(anchor_ids=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/trigger/polling/{anchor_id}": {
+      "get": {
+        "operationId": "dynamic_pages_trigger",
+        "summary": "Получение триггеров одного якоря.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_trigger`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_trigger)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "anchor_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор якоря.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DynamicPageTriggers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_trigger(anchor_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_trigger(anchor_id=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/trigger/shown": {
+      "post": {
+        "operationId": "dynamic_pages_trigger_shown",
+        "summary": "Отправка события показа триггера.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_trigger_shown`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_trigger_shown)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchorIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы якорей."
+                  },
+                  "screenId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор экрана из триггера."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_trigger_shown(anchor_ids=..., screen_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_trigger_shown(anchor_ids=..., screen_id=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/v2/trigger/action": {
+      "post": {
+        "operationId": "dynamic_pages_trigger_action_v2",
+        "summary": "Отправка действия пользователя с триггером, вторая версия API.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_trigger_action_v2`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_trigger_action_v2)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchorIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы якорей."
+                  },
+                  "actionId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор действия из кнопки."
+                  },
+                  "feedbackToken": {
+                    "type": "string",
+                    "description": "Токен обратной связи из триггера."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DynamicPageTriggers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_trigger_action_v2(anchor_ids=..., action_id=..., feedback_token=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_trigger_action_v2(anchor_ids=..., action_id=..., feedback_token=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/v2/trigger/polling": {
+      "post": {
+        "operationId": "dynamic_pages_triggers_v2",
+        "summary": "Получение триггеров нескольких якорей, вторая версия API.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_triggers_v2`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_triggers_v2)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchorIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы якорей."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DynamicPageTriggers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_triggers_v2(anchor_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_triggers_v2(anchor_ids=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/v2/trigger/shown": {
+      "post": {
+        "operationId": "dynamic_pages_trigger_shown_v2",
+        "summary": "Отправка события показа триггера, вторая версия API.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_trigger_shown_v2`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_trigger_shown_v2)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchorIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы якорей."
+                  },
+                  "feedbackToken": {
+                    "type": "string",
+                    "description": "Токен обратной связи из триггера."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DynamicPageTriggers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_trigger_shown_v2(anchor_ids=..., feedback_token=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_trigger_shown_v2(anchor_ids=..., feedback_token=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/v3/trigger/action": {
+      "post": {
+        "operationId": "dynamic_pages_trigger_action_v3",
+        "summary": "Отправка действия пользователя с триггером, третья версия API.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_trigger_action_v3`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_trigger_action_v3)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actionId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор действия из кнопки."
+                  },
+                  "feedbackToken": {
+                    "type": "string",
+                    "description": "Токен обратной связи из триггера."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_trigger_action_v3(action_id=..., feedback_token=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_trigger_action_v3(action_id=..., feedback_token=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/v3/trigger/polling": {
+      "post": {
+        "operationId": "dynamic_pages_triggers_v3",
+        "summary": "Получение триггеров нескольких якорей, третья версия API.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_triggers_v3`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_triggers_v3)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "anchorIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы якорей."
+                  },
+                  "targetDomain": {
+                    "type": "string",
+                    "description": "Домены, для которых запрашиваются триггеры."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/DynamicPageTriggers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_triggers_v3(anchor_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_triggers_v3(anchor_ids=...)"
+          }
+        ]
+      }
+    },
+    "/dynamic-pages/v3/trigger/shown": {
+      "post": {
+        "operationId": "dynamic_pages_trigger_shown_v3",
+        "summary": "Отправка события показа триггера, третья версия API.",
+        "description": "Метод библиотеки: [`Client.dynamic_pages_trigger_shown_v3`](https://ym.marshal.dev/yandex_music._client.dynamic_pages/#yandex_music._client.dynamic_pages.DynamicPagesMixin.dynamic_pages_trigger_shown_v3)",
+        "tags": [
+          "Динамические страницы"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "feedbackToken": {
+                    "type": "string",
+                    "description": "Токен обратной связи из триггера."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.dynamic_pages_trigger_shown_v3(feedback_token=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.dynamic_pages_trigger_shown_v3(feedback_token=...)"
           }
         ]
       }
@@ -21654,6 +22624,68 @@
           "max"
         ]
       },
+      "DivLayout": {
+        "type": "object",
+        "description": "Класс, представляющий разметку экрана в формате DivKit.",
+        "properties": {
+          "card": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "description": "Карточка DivKit."
+          },
+          "templates": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "description": "Шаблоны DivKit."
+          }
+        }
+      },
       "DownloadInfo": {
         "type": "object",
         "description": "Класс, представляющий информацию о вариантах загрузки трека.",
@@ -21691,6 +22723,323 @@
           "downloadInfoUrl",
           "direct"
         ]
+      },
+      "DynamicPageAction": {
+        "type": "object",
+        "description": "Класс, представляющий действие кнопки динамической страницы.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор действия."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип действия."
+          },
+          "value": {
+            "type": "string",
+            "description": "Значение действия."
+          },
+          "communicationId": {
+            "type": "string",
+            "description": "Уникальный идентификатор коммуникации."
+          }
+        }
+      },
+      "DynamicPageAnchor": {
+        "type": "object",
+        "description": "Класс, представляющий якорь динамической страницы и его триггеры.",
+        "properties": {
+          "anchorId": {
+            "type": "string",
+            "description": "Уникальный идентификатор якоря."
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicPageTrigger"
+            },
+            "description": "Триггеры якоря."
+          }
+        }
+      },
+      "DynamicPageButton": {
+        "type": "object",
+        "description": "Класс, представляющий кнопку динамической страницы.",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "Цвет текста."
+          },
+          "color": {
+            "type": "string",
+            "description": "Цвет кнопки."
+          },
+          "action": {
+            "$ref": "#/components/schemas/DynamicPageAction",
+            "description": "Действие по нажатию."
+          }
+        }
+      },
+      "DynamicPageContent": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое триггера динамической страницы.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "titleColor": {
+            "type": "string",
+            "description": "Цвет заголовка."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "Цвет текста."
+          },
+          "bgUrl": {
+            "type": "string",
+            "description": "Ссылка на фон."
+          },
+          "bgUrlLarge": {
+            "type": "string",
+            "description": "Ссылка на большой фон."
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "Цвет фона."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "logoUrl": {
+            "type": "string",
+            "description": "Ссылка на логотип."
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicPageButton"
+            },
+            "description": "Кнопки."
+          },
+          "isModal": {
+            "type": [
+              "boolean",
+              "integer",
+              "string"
+            ],
+            "description": "Показывать ли содержимое в модальном окне."
+          },
+          "withShadow": {
+            "type": [
+              "boolean",
+              "integer",
+              "string"
+            ],
+            "description": "Показывать ли тень."
+          },
+          "closeActionId": {
+            "type": "string",
+            "description": "Идентификатор действия при закрытии."
+          },
+          "disclaimer": {
+            "type": "string",
+            "description": "Дисклеймер."
+          },
+          "disclaimerColor": {
+            "type": "string",
+            "description": "Цвет дисклеймера."
+          },
+          "advDisclaimer": {
+            "type": "string",
+            "description": "Рекламный дисклеймер."
+          },
+          "card": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "description": "Карточка DivKit."
+          },
+          "templates": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "description": "Шаблоны DivKit."
+          }
+        }
+      },
+      "DynamicPageScreen": {
+        "type": "object",
+        "description": "Класс, представляющий экран динамической страницы.",
+        "properties": {
+          "layout": {
+            "type": "string",
+            "description": "Вид разметки."
+          },
+          "div": {
+            "$ref": "#/components/schemas/DivLayout",
+            "description": "Разметка экрана."
+          }
+        }
+      },
+      "DynamicPageTrigger": {
+        "type": "object",
+        "description": "Класс, представляющий триггер динамической страницы.",
+        "properties": {
+          "screenId": {
+            "type": "string",
+            "description": "Уникальный идентификатор экрана."
+          },
+          "feedbackToken": {
+            "type": "string",
+            "description": "Токен для отправки обратной связи."
+          },
+          "anchorId": {
+            "type": "string",
+            "description": "Уникальный идентификатор якоря."
+          },
+          "data": {
+            "$ref": "#/components/schemas/DynamicPageContent",
+            "description": "Содержимое триггера."
+          },
+          "div": {
+            "$ref": "#/components/schemas/DynamicPageContent",
+            "description": "Содержимое триггера в первой версии API."
+          },
+          "meta": {
+            "$ref": "#/components/schemas/DynamicPageTriggerMeta",
+            "description": "Метаданные триггера."
+          }
+        }
+      },
+      "DynamicPageTriggerMeta": {
+        "type": "object",
+        "description": "Класс, представляющий метаданные триггера динамической страницы.",
+        "properties": {
+          "notificationId": {
+            "type": "string",
+            "description": "Место показа в веб-версии."
+          },
+          "uiType": {
+            "type": "string",
+            "description": "Вид интерфейса."
+          },
+          "hasTabDot": {
+            "type": "boolean",
+            "description": "Показывать ли точку на вкладке."
+          },
+          "showAfter": {
+            "type": "integer",
+            "description": "Время, начиная с которого можно показывать."
+          },
+          "showBefore": {
+            "type": "integer",
+            "description": "Время, до которого можно показывать."
+          },
+          "myVibeLaunchCommunicationDelayMs": {
+            "type": "string",
+            "description": "Задержка показа при запуске Моей волны в миллисекундах."
+          },
+          "isOneTimeCommunication": {
+            "type": "boolean",
+            "description": "Показывается ли коммуникация один раз."
+          },
+          "missionControl": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "description": "Исходные настройки коммуникации."
+          }
+        }
+      },
+      "DynamicPageTriggers": {
+        "type": "object",
+        "description": "Класс, представляющий триггеры динамических страниц.",
+        "properties": {
+          "triggers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DynamicPageAnchor"
+            },
+            "description": "Якоря с триггерами."
+          }
+        }
       },
       "EditorialAlbums": {
         "type": "object",
@@ -23243,6 +24592,94 @@
           "caseForms": {
             "$ref": "#/components/schemas/CaseForms",
             "description": "Склонение имени пользователя."
+          }
+        }
+      },
+      "MainPageAction": {
+        "type": "object",
+        "description": "Класс, представляющий действие коммуникации на главной странице.",
+        "properties": {
+          "deeplink": {
+            "type": "string",
+            "description": "Ссылка для приложения."
+          },
+          "weblink": {
+            "type": "string",
+            "description": "Ссылка для веб-версии."
+          }
+        }
+      },
+      "MainPageAnimation": {
+        "type": "object",
+        "description": "Класс, представляющий анимацию коммуникации на главной странице.",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Ссылка на анимацию."
+          },
+          "repeatMode": {
+            "type": "string",
+            "description": "Режим повтора."
+          },
+          "launchPolicy": {
+            "type": "string",
+            "description": "Условие запуска."
+          }
+        }
+      },
+      "MainPageCommunication": {
+        "type": "object",
+        "description": "Класс, представляющий коммуникацию на главной странице.",
+        "properties": {
+          "cover": {
+            "$ref": "#/components/schemas/MainPageCover",
+            "description": "Обложка."
+          },
+          "label": {
+            "$ref": "#/components/schemas/MainPageLabel",
+            "description": "Подпись."
+          },
+          "action": {
+            "$ref": "#/components/schemas/MainPageAction",
+            "description": "Действие по нажатию."
+          }
+        }
+      },
+      "MainPageCover": {
+        "type": "object",
+        "description": "Класс, представляющий обложку коммуникации на главной странице.",
+        "properties": {
+          "image": {
+            "$ref": "#/components/schemas/MainPageImage",
+            "description": "Изображение."
+          },
+          "animation": {
+            "$ref": "#/components/schemas/MainPageAnimation",
+            "description": "Анимация."
+          }
+        }
+      },
+      "MainPageImage": {
+        "type": "object",
+        "description": "Класс, представляющий изображение коммуникации на главной странице.",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          }
+        }
+      },
+      "MainPageLabel": {
+        "type": "object",
+        "description": "Класс, представляющий подпись коммуникации на главной странице.",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Текст подписи."
+          },
+          "color": {
+            "type": "string",
+            "description": "Цвет подписи."
           }
         }
       },
@@ -25382,6 +26819,32 @@
               "$ref": "#/components/schemas/PromoCard"
             },
             "description": "Карточки."
+          }
+        }
+      },
+      "PromoCodeActivation": {
+        "type": "object",
+        "description": "Класс, представляющий состояние активации промокода.",
+        "properties": {
+          "variantTag": {
+            "type": "string",
+            "description": "Метка варианта активации."
+          },
+          "status": {
+            "type": "string",
+            "description": "Статус активации."
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "Код ошибки."
+          },
+          "errorDescription": {
+            "type": "string",
+            "description": "Описание ошибки."
+          },
+          "errorIsRetryable": {
+            "type": "boolean",
+            "description": "Можно ли повторить активацию после ошибки."
           }
         }
       },
@@ -27558,6 +29021,56 @@
           "doodleImageUrl": {
             "type": "string",
             "description": "Ссылка на изображение рисунка."
+          }
+        }
+      },
+      "SplashScreen": {
+        "type": "object",
+        "description": "Класс, представляющий заставку приложения.",
+        "properties": {
+          "screenId": {
+            "type": "string",
+            "description": "Уникальный идентификатор экрана."
+          },
+          "data": {
+            "$ref": "#/components/schemas/SplashScreenData",
+            "description": "Содержимое заставки."
+          },
+          "rule": {
+            "$ref": "#/components/schemas/SplashScreenRule",
+            "description": "Правило показа."
+          },
+          "durationMs": {
+            "type": "integer",
+            "description": "Длительность показа в миллисекундах."
+          },
+          "isVibrationEnabled": {
+            "type": "boolean",
+            "description": "Включена ли вибрация."
+          }
+        }
+      },
+      "SplashScreenData": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое заставки.",
+        "properties": {
+          "div": {
+            "$ref": "#/components/schemas/DivLayout",
+            "description": "Разметка заставки."
+          }
+        }
+      },
+      "SplashScreenRule": {
+        "type": "object",
+        "description": "Класс, представляющий правило показа заставки.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип правила."
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "description": "Интервал между показами в миллисекундах."
           }
         }
       },
