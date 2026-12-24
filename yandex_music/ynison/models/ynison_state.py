@@ -5,6 +5,8 @@ from typing import List, Optional
 
 import betterproto
 
+from yandex_music.ynison.models.message import YnisonMessage
+
 
 class DeviceType(betterproto.Enum):
     """Тип устройства.
@@ -114,6 +116,7 @@ class PlayerQueueEntityContext(betterproto.Enum):
         MUSIC_HISTORY_SEARCH: Поиск по истории прослушивания.
         ARTIST_MY_COLLECTION: Коллекция артиста у пользователя.
         ARTIST_FAMILIAR_FROM_WAVE: Артисты, знакомые по волне.
+        SIMILAR_TRACKS: Блок «Похожие треки» или экран похожих треков.
     """
 
     BASED_ON_ENTITY_BY_DEFAULT = 0
@@ -124,6 +127,7 @@ class PlayerQueueEntityContext(betterproto.Enum):
     MUSIC_HISTORY_SEARCH = 5
     ARTIST_MY_COLLECTION = 6
     ARTIST_FAMILIAR_FROM_WAVE = 7
+    SIMILAR_TRACKS = 8
 
 
 class PlayerQueueQueueWaveQueueEntityOptionsWaveSourceSourceType(betterproto.Enum):
@@ -186,7 +190,7 @@ class PutYnisonStateRequestActivityInterceptionType(betterproto.Enum):
 
 
 @dataclass
-class Playable(betterproto.Message):
+class Playable(YnisonMessage):
     """Класс, представляющий проигрываемую сущность.
 
     Может быть треком, видеоклипом и т.п.
@@ -225,7 +229,7 @@ class Playable(betterproto.Message):
 
 
 @dataclass
-class VideoClipInfo(betterproto.Message):
+class VideoClipInfo(YnisonMessage):
     """Класс, представляющий дополнительную информацию о видеоклипе.
 
     Attributes:
@@ -237,7 +241,7 @@ class VideoClipInfo(betterproto.Message):
 
 
 @dataclass
-class TrackInfo(betterproto.Message):
+class TrackInfo(YnisonMessage):
     """Класс, представляющий дополнительную информацию о треке.
 
     Attributes:
@@ -253,7 +257,7 @@ class TrackInfo(betterproto.Message):
 
 
 @dataclass
-class UpdateVersion(betterproto.Message):
+class UpdateVersion(YnisonMessage):
     """Класс, представляющий версию изменений.
 
     Attributes:
@@ -269,7 +273,7 @@ class UpdateVersion(betterproto.Message):
 
 
 @dataclass
-class PlayerQueue(betterproto.Message):
+class PlayerQueue(YnisonMessage):
     """Класс, представляющий очередь воспроизведения.
 
     Attributes:
@@ -324,7 +328,7 @@ class PlayerQueue(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueue(betterproto.Message):
+class PlayerQueueQueue(YnisonMessage):
     """Класс, представляющий иерархическую структуру очередей.
 
     Каждому виду очередей соответствует один из типов :class:`PlayablePlayableType`.
@@ -353,7 +357,7 @@ class PlayerQueueQueue(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueWaveQueue(betterproto.Message):
+class PlayerQueueQueueWaveQueue(YnisonMessage):
     """Класс, представляющий волновую очередь.
 
     Состоит из :attr:`PlayablePlayableType.TRACK`. Автоматически продлевается, если треки
@@ -401,7 +405,7 @@ class PlayerQueueQueueWaveQueue(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptions(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptions(YnisonMessage):
     """Класс, представляющий параметры сущностей волновой очереди.
 
     Attributes:
@@ -418,18 +422,20 @@ class PlayerQueueQueueWaveQueueEntityOptions(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptionsWaveSession(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptionsWaveSession(YnisonMessage):
     """Класс, представляющий rotor-сессию волновой очереди.
 
     Attributes:
         session_id (:obj:`str`): Идентификатор rotor-сессии.
+        seeds (:obj:`list` из :obj:`str`): Сиды, по которым была инициализирована rotor-сессия.
     """
 
     session_id: str = betterproto.string_field(1)
+    seeds: List[str] = betterproto.string_field(2)
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptionsTrackSourceWithKey(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptionsTrackSourceWithKey(YnisonMessage):
     """Класс, представляющий запись в таблице источников треков с ключом.
 
     Attributes:
@@ -449,7 +455,7 @@ class PlayerQueueQueueWaveQueueEntityOptionsTrackSourceWithKey(betterproto.Messa
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptionsWaveSource(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptionsWaveSource(YnisonMessage):
     """Класс, представляющий волновой источник попадания трека в очередь.
 
     Трек в волну попадает в результате ответа рекомендаций. Рекомендации делятся на
@@ -464,7 +470,7 @@ class PlayerQueueQueueWaveQueueEntityOptionsWaveSource(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptionsPhonotekaSource(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptionsPhonotekaSource(YnisonMessage):
     """Класс, представляющий фонотечный источник попадания трека в очередь.
 
     Attributes:
@@ -476,16 +482,33 @@ class PlayerQueueQueueWaveQueueEntityOptionsPhonotekaSource(betterproto.Message)
             Идентификатор альбома (в oneof ``id``).
         entity_context (:obj:`yandex_music.ynison.models.ynison_state.PlayerQueueEntityContext`):
             Контекст воспроизведения.
+        source_track (:obj:`yandex_music.ynison.models.ynison_state.PlayerQueueQueueWaveQueueEntityOptionsSourceTrack`):
+            Трек, от которого запущены похожие треки (в oneof ``id``). Задаётся вместе
+            с :attr:`PlayerQueueEntityContext.SIMILAR_TRACKS`.
     """
 
     artist_id: 'PlayerQueueQueueWaveQueueEntityOptionsArtistId' = betterproto.message_field(2, group='id')
     playlist_id: 'PlayerQueueQueueWaveQueueEntityOptionsPlaylistId' = betterproto.message_field(3, group='id')
     album_id: 'PlayerQueueQueueWaveQueueEntityOptionsAlbumId' = betterproto.message_field(4, group='id')
     entity_context: 'PlayerQueueEntityContext' = betterproto.enum_field(1)
+    source_track: 'PlayerQueueQueueWaveQueueEntityOptionsSourceTrack' = betterproto.message_field(5, group='id')
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptionsArtistId(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptionsSourceTrack(YnisonMessage):
+    """Класс, представляющий трек, от которого запущены похожие треки.
+
+    Attributes:
+        id (:obj:`str`): Идентификатор трека.
+        title (:obj:`str`): Название трека для отображения.
+    """
+
+    id: str = betterproto.string_field(1)
+    title: str = betterproto.string_field(2)
+
+
+@dataclass
+class PlayerQueueQueueWaveQueueEntityOptionsArtistId(YnisonMessage):
     """Класс, представляющий идентификатор артиста в фонотечном источнике.
 
     Attributes:
@@ -496,7 +519,7 @@ class PlayerQueueQueueWaveQueueEntityOptionsArtistId(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptionsPlaylistId(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptionsPlaylistId(YnisonMessage):
     """Класс, представляющий идентификатор плейлиста в фонотечном источнике.
 
     Attributes:
@@ -511,18 +534,20 @@ class PlayerQueueQueueWaveQueueEntityOptionsPlaylistId(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueWaveQueueEntityOptionsAlbumId(betterproto.Message):
+class PlayerQueueQueueWaveQueueEntityOptionsAlbumId(YnisonMessage):
     """Класс, представляющий идентификатор альбома в фонотечном источнике.
 
     Attributes:
         id (:obj:`str`): Идентификатор альбома. Строковый по историческим причинам.
+        album_type (:obj:`str`): Тип альбома. Заполняет сервер, приходит в ответах. Известное значение: `UNKNOWN`.
     """
 
     id: str = betterproto.string_field(1)
+    album_type: str = betterproto.string_field(2)
 
 
 @dataclass
-class PlayerQueueQueueGenerativeQueue(betterproto.Message):
+class PlayerQueueQueueGenerativeQueue(YnisonMessage):
     """Класс, представляющий поток нейромузыки.
 
     Состоит из одного :attr:`PlayablePlayableType.INFINITE`.
@@ -535,7 +560,7 @@ class PlayerQueueQueueGenerativeQueue(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueFmRadioQueue(betterproto.Message):
+class PlayerQueueQueueFmRadioQueue(YnisonMessage):
     """Класс, представляющий поток FM-радио.
 
     Состоит из одного :attr:`PlayablePlayableType.INFINITE`.
@@ -548,7 +573,7 @@ class PlayerQueueQueueFmRadioQueue(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueVideoWaveQueue(betterproto.Message):
+class PlayerQueueQueueVideoWaveQueue(YnisonMessage):
     """Класс, представляющий рекомендательную очередь видеоклипов.
 
     Состоит из :attr:`PlayablePlayableType.VIDEO_CLIP`.
@@ -562,7 +587,7 @@ class PlayerQueueQueueVideoWaveQueue(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueQueueLocalTracksQueue(betterproto.Message):
+class PlayerQueueQueueLocalTracksQueue(YnisonMessage):
     """Класс, представляющий очередь локальных треков с устройства.
 
     Состоит из :attr:`PlayablePlayableType.LOCAL_TRACK`. Такую очередь нельзя перенести через
@@ -572,7 +597,7 @@ class PlayerQueueQueueLocalTracksQueue(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueInitialEntity(betterproto.Message):
+class PlayerQueueInitialEntity(YnisonMessage):
     """Класс, представляющий изначальную сущность очереди (устаревший).
 
     Attributes:
@@ -586,7 +611,7 @@ class PlayerQueueInitialEntity(betterproto.Message):
 
 
 @dataclass
-class PlayerQueuePlayerQueueOptions(betterproto.Message):
+class PlayerQueuePlayerQueueOptions(YnisonMessage):
     """Класс, представляющий дополнительные параметры очереди (устаревший).
 
     Attributes:
@@ -598,7 +623,7 @@ class PlayerQueuePlayerQueueOptions(betterproto.Message):
 
 
 @dataclass
-class PlayerQueuePlayerQueueOptionsRadioOptions(betterproto.Message):
+class PlayerQueuePlayerQueueOptionsRadioOptions(YnisonMessage):
     """Класс, представляющий параметры радио-очереди (устаревший).
 
     Для ``entity_type == RADIO(4)``. Информация о волновой очереди теперь находится
@@ -612,7 +637,7 @@ class PlayerQueuePlayerQueueOptionsRadioOptions(betterproto.Message):
 
 
 @dataclass
-class PlayerStateOptions(betterproto.Message):
+class PlayerStateOptions(YnisonMessage):
     """Класс, представляющий настройки плеера.
 
     Attributes:
@@ -624,7 +649,7 @@ class PlayerStateOptions(betterproto.Message):
 
 
 @dataclass
-class Shuffle(betterproto.Message):
+class Shuffle(YnisonMessage):
     """Класс, представляющий настройки шаффла.
 
     Attributes:
@@ -636,7 +661,7 @@ class Shuffle(betterproto.Message):
 
 
 @dataclass
-class Device(betterproto.Message):
+class Device(YnisonMessage):
     """Класс, представляющий устройство.
 
     Attributes:
@@ -662,7 +687,7 @@ class Device(betterproto.Message):
 
 
 @dataclass
-class DeviceVolume(betterproto.Message):
+class DeviceVolume(YnisonMessage):
     """Класс, представляющий состояние громкости устройства.
 
     Attributes:
@@ -678,7 +703,7 @@ class DeviceVolume(betterproto.Message):
 
 
 @dataclass
-class DeviceInfo(betterproto.Message):
+class DeviceInfo(YnisonMessage):
     """Класс, представляющий информацию об устройстве.
 
     Attributes:
@@ -697,7 +722,7 @@ class DeviceInfo(betterproto.Message):
 
 
 @dataclass
-class DeviceCapabilities(betterproto.Message):
+class DeviceCapabilities(YnisonMessage):
     """Класс, представляющий настройки доступности устройства.
 
     Attributes:
@@ -714,7 +739,7 @@ class DeviceCapabilities(betterproto.Message):
 
 
 @dataclass
-class Session(betterproto.Message):
+class Session(YnisonMessage):
     """Класс, представляющий сессию подключения устройства.
 
     Attributes:
@@ -727,7 +752,7 @@ class Session(betterproto.Message):
 
 
 @dataclass
-class PlayingStatus(betterproto.Message):
+class PlayingStatus(YnisonMessage):
     """Класс, представляющий статус воспроизведения.
 
     Attributes:
@@ -749,7 +774,7 @@ class PlayingStatus(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueInject(betterproto.Message):
+class PlayerQueueInject(YnisonMessage):
     """Класс, представляющий состояние проигрывания инжектируемой в очередь сущности.
 
     Инжектироваться может шот, преролл и т.п.
@@ -769,7 +794,7 @@ class PlayerQueueInject(betterproto.Message):
 
 
 @dataclass
-class PlayerQueueInjectPlayable(betterproto.Message):
+class PlayerQueueInjectPlayable(YnisonMessage):
     """Класс, представляющий инжектируемую в очередь сущность.
 
     Attributes:
@@ -788,7 +813,7 @@ class PlayerQueueInjectPlayable(betterproto.Message):
 
 
 @dataclass
-class PlayerState(betterproto.Message):
+class PlayerState(YnisonMessage):
     """Класс, представляющий состояние плеера.
 
     Attributes:
@@ -806,7 +831,7 @@ class PlayerState(betterproto.Message):
 
 
 @dataclass
-class PutYnisonStateRequest(betterproto.Message):
+class PutYnisonStateRequest(YnisonMessage):
     """Класс, представляющий запрос на обновление состояния Ynison.
 
     Клиент отправляет на сервер один из параметров в зависимости от произошедшего события.
@@ -852,7 +877,7 @@ class PutYnisonStateRequest(betterproto.Message):
 
 
 @dataclass
-class PutYnisonStateResponse(betterproto.Message):
+class PutYnisonStateResponse(YnisonMessage):
     """Класс, представляющий ответ сервера на обновление состояния Ynison.
 
     Сервер отправляет фрейм клиенту в трёх случаях: в ответ на ``PutYnisonStateRequest``,
@@ -878,7 +903,7 @@ class PutYnisonStateResponse(betterproto.Message):
 
 
 @dataclass
-class UpdatePlayerQueueInject(betterproto.Message):
+class UpdatePlayerQueueInject(YnisonMessage):
     """Класс, представляющий обновление состояния инжектируемой в очередь сущности.
 
     Attributes:
@@ -890,7 +915,7 @@ class UpdatePlayerQueueInject(betterproto.Message):
 
 
 @dataclass
-class UpdateActiveDevice(betterproto.Message):
+class UpdateActiveDevice(YnisonMessage):
     """Класс, представляющий обновление активного устройства.
 
     Отправляется при выборе пользователем устройства, которое должно проигрывать звук.
@@ -903,7 +928,7 @@ class UpdateActiveDevice(betterproto.Message):
 
 
 @dataclass
-class UpdatePlayingStatus(betterproto.Message):
+class UpdatePlayingStatus(YnisonMessage):
     """Класс, представляющий обновление статуса воспроизведения.
 
     Отправляется при старте, паузе, перемотке или изменении скорости воспроизведения.
@@ -917,7 +942,7 @@ class UpdatePlayingStatus(betterproto.Message):
 
 
 @dataclass
-class UpdateVolume(betterproto.Message):
+class UpdateVolume(YnisonMessage):
     """Класс, представляющий обновление уровня громкости (устаревший).
 
     См. :class:`UpdateVolumeInfo`.
@@ -932,7 +957,7 @@ class UpdateVolume(betterproto.Message):
 
 
 @dataclass
-class UpdateVolumeInfo(betterproto.Message):
+class UpdateVolumeInfo(YnisonMessage):
     """Класс, представляющий обновление громкости устройства.
 
     Attributes:
@@ -946,7 +971,7 @@ class UpdateVolumeInfo(betterproto.Message):
 
 
 @dataclass
-class UpdatePlayerState(betterproto.Message):
+class UpdatePlayerState(YnisonMessage):
     """Класс, представляющий обновление состояния плеера.
 
     Отправляется при старте новой очереди, её обновлении (добавление/удаление сущности)
@@ -961,7 +986,7 @@ class UpdatePlayerState(betterproto.Message):
 
 
 @dataclass
-class UpdateFullState(betterproto.Message):
+class UpdateFullState(YnisonMessage):
     """Класс, представляющий обновление полного состояния проигрывания и устройств.
 
     Отправляется при холодном старте, выключении оффлайн-режима и появлении сети после
@@ -985,7 +1010,7 @@ class UpdateFullState(betterproto.Message):
 
 
 @dataclass
-class UpdateSessionParams(betterproto.Message):
+class UpdateSessionParams(YnisonMessage):
     """Класс, представляющий обновление поведения сервера в отношении устройства в рамках сессии.
 
     Параметры сбрасываются при переподключении.
@@ -1000,7 +1025,7 @@ class UpdateSessionParams(betterproto.Message):
 
 
 @dataclass
-class UpdateDevice(betterproto.Message):
+class UpdateDevice(YnisonMessage):
     """Класс, представляющий информацию об устройстве, передаваемую самим устройством на сервер.
 
     Attributes:
@@ -1020,7 +1045,7 @@ class UpdateDevice(betterproto.Message):
 
 
 @dataclass
-class SyncStateFromEOV(betterproto.Message):
+class SyncStateFromEOV(YnisonMessage):
     """Класс, представляющий запрос синхронизации с сервисом ЕОВ (единой очереди воспроизведения).
 
     Запрос синхронизации может быть отклонён сервером, если текущее устройство не активно

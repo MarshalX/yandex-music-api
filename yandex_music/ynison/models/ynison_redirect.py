@@ -4,9 +4,11 @@ from dataclasses import dataclass
 
 import betterproto
 
+from yandex_music.ynison.models.message import YnisonMessage
+
 
 @dataclass
-class RedirectResponse(betterproto.Message):
+class RedirectResponse(YnisonMessage):
     """Класс, представляющий ответ сервиса редиректа Ynison.
 
     Attributes:
@@ -26,7 +28,7 @@ class RedirectResponse(betterproto.Message):
 
 
 @dataclass
-class KeepAliveParams(betterproto.Message):
+class KeepAliveParams(YnisonMessage):
     """Класс, представляющий параметры keep-alive для подключения к Ynison.
 
     Attributes:

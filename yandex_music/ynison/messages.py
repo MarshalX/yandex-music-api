@@ -8,7 +8,6 @@
 нужно только для собственных сценариев через ``client.send(request)``.
 """
 
-import dataclasses
 import hashlib
 import time
 from random import random
@@ -59,11 +58,20 @@ def generate_request_id() -> str:
     return str(uuid4())
 
 
-def _new_version(device_id: str) -> ynison_state.UpdateVersion:
+def new_version(device_id: str, timestamp_ms: Optional[int] = None) -> ynison_state.UpdateVersion:
+    """Создаёт версию для собственного изменения состояния.
+
+    Args:
+        device_id: Идентификатор устройства, инициировавшего изменение.
+        timestamp_ms: Время изменения в миллисекундах. По умолчанию текущее.
+
+    Returns:
+        :obj:`yandex_music.ynison.models.ynison_state.UpdateVersion`: Версия со случайным номером.
+    """
     return ynison_state.UpdateVersion(
         device_id=device_id,
         version=int(10**18 * random()),  # noqa: S311
-        timestamp_ms=get_timestamp(),
+        timestamp_ms=timestamp_ms if timestamp_ms is not None else get_timestamp(),
     )
 
 
@@ -154,7 +162,8 @@ def build_set_paused_request(
 
     Клонирует текущий `PlayingStatus`, меняя флаг `paused` и обновляя версию.
     Прогресс пересчитывается на текущий момент (см. :func:`yandex_music.ynison.utils.get_current_progress_ms`),
-    иначе пауза откатила бы трек к позиции из последнего фрейма.
+    иначе пауза откатила бы трек к позиции из последнего фрейма. На позицию больше длительности сервер
+    отвечает ошибкой и закрывает соединение, поэтому при неизвестной длительности отправляется `0`.
 
     Args:
         device_id: Идентификатор устройства, инициировавшего изменение.
@@ -165,12 +174,14 @@ def build_set_paused_request(
         :obj:`yandex_music.ynison.models.ynison_state.PutYnisonStateRequest`:
             Запрос `UpdatePlayingStatus` с подменённым флагом `paused`.
     """
-    new_status = ynison_state.PlayingStatus(
-        progress_ms=utils.get_current_progress_ms(current_status),
-        duration_ms=current_status.duration_ms,
+    duration_ms = max(0, current_status.duration_ms)
+    progress_ms = min(max(0, utils.get_current_progress_ms(current_status)), duration_ms)
+    new_status = current_status.evolve(
+        progress_ms=progress_ms,
+        duration_ms=duration_ms,
         paused=paused,
         playback_speed=current_status.playback_speed if current_status.playback_speed != 0 else 1.0,
-        version=_new_version(device_id),
+        version=new_version(device_id),
     )
     return _wrap_request(
         ynison_state.PutYnisonStateRequest(
@@ -213,22 +224,24 @@ def build_change_track_request(
             f'в очереди из {len(queue.playable_list)} треков'
         )
 
-    new_queue = dataclasses.replace(
-        queue,
+    new_queue = queue.evolve(
         current_playable_index=new_index,
-        version=_new_version(device_id),
+        version=new_version(device_id),
     )
-    new_status = ynison_state.PlayingStatus(
+    new_status = current_state.status.evolve(
         progress_ms=0,
         duration_ms=0,
-        paused=current_state.status.paused,
         playback_speed=(current_state.status.playback_speed if current_state.status.playback_speed != 0 else 1.0),
-        version=_new_version(device_id),
+        version=new_version(device_id),
     )
     return _wrap_request(
         ynison_state.PutYnisonStateRequest(
             update_player_state=ynison_state.UpdatePlayerState(
-                player_state=ynison_state.PlayerState(player_queue=new_queue, status=new_status),
+                player_state=current_state.evolve(
+                    player_queue=new_queue,
+                    status=new_status,
+                    player_queue_inject_optional=ynison_state.PlayerQueueInject(),
+                ),
             ),
         )
     )
@@ -297,7 +310,7 @@ def build_set_volume_request(
                 device_id=target_device_id,
                 volume_info=ynison_state.DeviceVolume(
                     volume=volume,
-                    version=_new_version(device_id),
+                    version=new_version(device_id),
                 ),
             ),
         )

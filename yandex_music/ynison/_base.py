@@ -20,6 +20,7 @@ from yandex_music.exceptions import (
 from yandex_music.utils.json_backend import JsonBackend, get_default_json_backend
 from yandex_music.ynison import _transport, messages, utils
 from yandex_music.ynison.models import ynison_state
+from yandex_music.ynison.models.message import MessageT
 from yandex_music.ynison.models.ynison_redirect import RedirectResponse
 
 logger = logging.getLogger('yandex_music.ynison')
@@ -287,9 +288,15 @@ class _YnisonClientBase(Generic[ListenerT]):
             raise parse_server_error(error)
         return data
 
+    def _parse_message(self, message: MessageT, data: Dict[str, object]) -> MessageT:
+        try:
+            return message.from_dict(data)
+        except (AttributeError, KeyError, TypeError, ValueError) as e:
+            raise YnisonError(f'Не удалось разобрать {type(message).__name__}: {e!r}') from e
+
     def _parse_redirect_frame(self, message: str) -> RedirectResponse:
         data = self._load_frame(message)
-        response = RedirectResponse().from_dict(data)
+        response = self._parse_message(RedirectResponse(), data)
         if response.redirect_ticket == '' or response.session_id == 0 or response.host == '':
             raise YnisonError(f'Неполный ответ сервиса редиректа: {message[:200]!r}')
         self._redirect_response = response
@@ -297,7 +304,7 @@ class _YnisonClientBase(Generic[ListenerT]):
 
     def _parse_state_frame(self, message: str) -> ynison_state.PutYnisonStateResponse:
         data = self._load_frame(message)
-        response = ynison_state.PutYnisonStateResponse().from_dict(data)
+        response = self._parse_message(ynison_state.PutYnisonStateResponse(), data)
         self._latest_state = response
         self._reconnect_attempt = 0
         return response
