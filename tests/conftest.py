@@ -143,6 +143,11 @@ from yandex_music import (
     Images,
     InvocationInfo,
     Label,
+    LandingItem,
+    LandingItemData,
+    LandingItems,
+    LandingItemsWeb,
+    LandingItemsWebMeta,
     LibraryIds,
     LicenceTextPart,
     Like,
@@ -401,6 +406,10 @@ from . import (
     TestImages,
     TestInvocationInfo,
     TestLabel,
+    TestLandingItem,
+    TestLandingItemData,
+    TestLandingItems,
+    TestLandingItemsWebMeta,
     TestLibraryIds,
     TestLicenceTextPart,
     TestLink,
@@ -3818,6 +3827,70 @@ def playlist_personal_data(cover: Cover) -> PlaylistPersonalData:
         ever_played=TestPlaylistPersonalData.ever_played,
         cover_without_text=cover,
         url_part=TestPlaylistPersonalData.url_part,
+    )
+
+
+@pytest.fixture(scope='session')
+def landing_item_data(
+    album: Album,
+    album_trailer_status: AlbumTrailerStatus,
+    artist: Artist,
+    chart_position: ChartPosition,
+    cover: Cover,
+    playlist: Playlist,
+    skeleton_view_all_action: SkeletonViewAllAction,
+    track: Track,
+) -> LandingItemData:
+    return LandingItemData(
+        id=TestLandingItemData.id,
+        title=TestLandingItemData.title,
+        description=TestLandingItemData.description,
+        playlist_type=TestLandingItemData.playlist_type,
+        album=album,
+        artists=[artist],
+        artist=artist,
+        playlist=playlist,
+        track=track,
+        chart=chart_position,
+        likes_count=TestLandingItemData.likes_count,
+        track_count=TestLandingItemData.track_count,
+        bookmate_option_required=TestLandingItemData.bookmate_option_required,
+        trailer=album_trailer_status,
+        action=skeleton_view_all_action,
+        covers=[cover],
+    )
+
+
+@pytest.fixture(scope='session')
+def landing_item(landing_item_data: LandingItemData) -> LandingItem:
+    return LandingItem(
+        type=TestLandingItem.type,
+        data=landing_item_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def landing_items_web_meta() -> LandingItemsWebMeta:
+    return LandingItemsWebMeta(
+        title=TestLandingItemsWebMeta.title,
+        description=TestLandingItemsWebMeta.description,
+    )
+
+
+@pytest.fixture(scope='session')
+def landing_items_web(landing_items_web_meta: LandingItemsWebMeta) -> LandingItemsWeb:
+    return LandingItemsWeb(
+        meta=landing_items_web_meta,
+    )
+
+
+@pytest.fixture(scope='session')
+def landing_items(landing_item: LandingItem, landing_items_web: LandingItemsWeb, pager: Pager) -> LandingItems:
+    return LandingItems(
+        title=TestLandingItems.title,
+        items=[landing_item],
+        pager=pager,
+        web=landing_items_web,
     )
 
 

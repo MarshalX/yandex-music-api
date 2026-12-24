@@ -50,6 +50,12 @@ client = Client().init()
 
       ``artists``, ``artists_about``, ``artists_also_albums``, ``artists_brief_info``, ``artists_clips``, ``artists_direct_albums``, ``artists_discography_albums``, ``artists_donation``, ``artists_info``, ``artists_links``, ``artists_safe_direct_albums``, ``artists_similar``, ``artists_skeleton``, ``artists_track_ids``, ``artists_tracks``, ``artists_trailer``
 
+   .. grid-item-card:: Детский раздел
+      :link: yandex_music._client.children_landing
+      :link-type: doc
+
+      ``children_landing_catalogue``, ``children_landing_category``, ``children_landing_category_albums``, ``children_landing_compilation``, ``children_landing_editorial_albums``, ``children_landing_editorial_playlists``, ``kids_liked_albums``, ``kids_liked_playlists``, ``kids_liked_tracks``
+
    .. grid-item-card:: Видеоклипы
       :link: yandex_music._client.clips
       :link-type: doc
@@ -198,6 +204,7 @@ client = Client().init()
    yandex_music._client.account
    yandex_music._client.albums
    yandex_music._client.artists
+   yandex_music._client.children_landing
    yandex_music._client.clips
    yandex_music._client.concerts
    yandex_music._client.credits

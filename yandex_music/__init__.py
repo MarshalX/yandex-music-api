@@ -344,6 +344,13 @@ from .catalogue.catalogue_block_entity import CatalogueBlockEntity
 from .playlist.playlist_personal_data import PlaylistPersonalData
 
 
+from .landing.landing_item_data import LandingItemData
+from .landing.landing_item import LandingItem
+from .landing.landing_items_web_meta import LandingItemsWebMeta
+from .landing.landing_items_web import LandingItemsWeb
+from .landing.landing_items import LandingItems
+
+
 from .catalogue.bookshelf_block import BookshelfBlock
 from .catalogue.bookshelf_overview import BookshelfOverview
 from .catalogue.continue_listen_shelf import ContinueListenShelf
@@ -514,6 +521,11 @@ __all__ = [
     'LabelAlbums',
     'LabelArtists',
     'Landing',
+    'LandingItem',
+    'LandingItemData',
+    'LandingItems',
+    'LandingItemsWeb',
+    'LandingItemsWebMeta',
     'LandingList',
     'LibraryIds',
     'LicenceTextPart',

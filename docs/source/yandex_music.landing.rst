@@ -54,6 +54,36 @@
 
       Класс, представляющий лендинг
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingItem
+      :link: yandex_music.landing.landing_item
+      :link-type: doc
+
+      Класс, представляющий элемент блока лендинга
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingItemData
+      :link: yandex_music.landing.landing_item_data
+      :link-type: doc
+
+      Класс, представляющий данные элемента блока лендинга
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingItems
+      :link: yandex_music.landing.landing_items
+      :link-type: doc
+
+      Класс, представляющий содержимое блока лендинга
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingItemsWeb
+      :link: yandex_music.landing.landing_items_web
+      :link-type: doc
+
+      Класс, представляющий данные блока для веб-версии
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingItemsWebMeta
+      :link: yandex_music.landing.landing_items_web_meta
+      :link-type: doc
+
+      Класс, представляющий метаданные страницы блока
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingList
       :link: yandex_music.landing.landing_list
       :link-type: doc
@@ -115,6 +145,11 @@
    yandex_music.landing.chart_info_menu_item
    yandex_music.landing.chart_item
    yandex_music.landing.landing
+   yandex_music.landing.landing_item
+   yandex_music.landing.landing_item_data
+   yandex_music.landing.landing_items
+   yandex_music.landing.landing_items_web
+   yandex_music.landing.landing_items_web_meta
    yandex_music.landing.landing_list
    yandex_music.landing.mix_link
    yandex_music.landing.personal_playlists_data
