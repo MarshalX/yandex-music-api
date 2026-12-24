@@ -12,17 +12,23 @@
 
       Преобразование идентификаторов треков
 
-   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Decrypt
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` TrackDecryptor
       :link: yandex_music.utils.decrypt
       :link-type: doc
 
-      Расшифровка аудиофайлов
+      Последовательная расшифровка аудиофайла, полученного со способом доставки `encraw`
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Difference
       :link: yandex_music.utils.difference
       :link-type: doc
 
       Операции изменения плейлиста
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` FileStreamState
+      :link: yandex_music.utils.file_stream
+      :link-type: doc
+
+      Состояние потоковой загрузки файла: позиция, расшифровка, повторы и обновление ссылки
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` JsonBackend
       :link: yandex_music.utils.json_backend
@@ -98,6 +104,7 @@
    yandex_music.utils.convert_track_id
    yandex_music.utils.decrypt
    yandex_music.utils.difference
+   yandex_music.utils.file_stream
    yandex_music.utils.json_backend
    yandex_music.utils.json_compat
    yandex_music.utils.normalize
