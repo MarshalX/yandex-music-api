@@ -16,6 +16,9 @@ if TYPE_CHECKING:
     from yandex_music import JSONType
 
 
+WRITE_SIZE = 65_536
+
+
 @dataclass
 class Reply:
     """Отклонение от правильного ответа на один запрос файла."""
@@ -89,7 +92,9 @@ class FakeFileHandler(BaseHTTPRequestHandler):
             _ = self._fake.stopped.wait(10)
             return
 
-        _ = self.wfile.write(body[: reply.cut_after])
+        sent = memoryview(body)[: reply.cut_after]
+        for start in range(0, len(sent), WRITE_SIZE):
+            _ = self.wfile.write(sent[start : start + WRITE_SIZE])
 
     @override
     def log_message(self, format: str, *args: object) -> None:
