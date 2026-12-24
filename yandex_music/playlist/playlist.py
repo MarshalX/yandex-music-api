@@ -24,6 +24,7 @@ if TYPE_CHECKING:
         Pager,
         PlayCounter,
         PlaylistAbsence,
+        PlaylistPersonalData,
         PlaylistRecommendations,
         TrackId,
         TrackShort,
@@ -121,6 +122,9 @@ class Playlist(YandexMusicModel):
         derived_colors (:obj:`yandex_music.CoverDerivedColors`, optional): Производные цвета обложки плейлиста.
         made_for_user (:obj:`yandex_music.MadeForUser`, optional): Признак персонального плейлиста.
         personal_color (:obj:`int`, optional): Цвет персонального плейлиста. Присутствует у плейлиста итогов года.
+        personal_data (:obj:`yandex_music.PlaylistPersonalData`, optional): Персональные данные плейлиста.
+        duration_left (:obj:`int`, optional): Сколько секунд осталось дослушать.
+        block_entity_data_id (:obj:`str`, optional): Уникальный идентификатор данных сущности в блоке каталога.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -192,6 +196,9 @@ class Playlist(YandexMusicModel):
     derived_colors: Optional['CoverDerivedColors'] = None
     made_for_user: Optional['MadeForUser'] = None
     personal_color: Optional[int] = None
+    personal_data: Optional['PlaylistPersonalData'] = None
+    duration_left: Optional[int] = None
+    block_entity_data_id: Optional[str] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

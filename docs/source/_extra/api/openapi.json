@@ -79,6 +79,11 @@
       "description": "Миксин для методов, связанных с историей прослушивания."
     },
     {
+      "name": "Книги и подкасты",
+      "x-displayName": "🎧 Книги и подкасты",
+      "description": "Миксин для методов, связанных с аудиокнигами и подкастами."
+    },
+    {
       "name": "Коллекция",
       "x-displayName": "📚 Коллекция",
       "description": "Миксин для методов, связанных с коллекцией пользователя целиком."
@@ -2301,6 +2306,165 @@
         ]
       }
     },
+    "/chart/albums": {
+      "get": {
+        "operationId": "albums_chart",
+        "summary": "Получение чарта альбомов.",
+        "description": "Метод библиотеки: [`Client.albums_chart`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.albums_chart)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/AlbumChart"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.albums_chart()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.albums_chart()"
+          }
+        ]
+      }
+    },
+    "/chart/podcasts": {
+      "get": {
+        "operationId": "podcasts_chart",
+        "summary": "Получение чарта подкастов.",
+        "description": "Метод библиотеки: [`Client.podcasts_chart`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.podcasts_chart)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/AlbumChart"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.podcasts_chart()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.podcasts_chart()"
+          }
+        ]
+      }
+    },
+    "/chart/podcasts/category/{category_id}": {
+      "get": {
+        "operationId": "podcasts_chart_category",
+        "summary": "Получение чарта подкастов по категории.",
+        "description": "Метод библиотеки: [`Client.podcasts_chart_category`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.podcasts_chart_category)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор категории, например `comedy`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/AlbumChart"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.podcasts_chart_category(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.podcasts_chart_category(category_id=...)"
+          }
+        ]
+      }
+    },
     "/clips": {
       "get": {
         "operationId": "clips",
@@ -3600,6 +3764,65 @@
         ]
       }
     },
+    "/landing-blocks/non-music/continue-listen": {
+      "get": {
+        "operationId": "non_music_continue_listen",
+        "summary": "Получение блока продолжения прослушивания.",
+        "description": "Метод библиотеки: [`Client.non_music_continue_listen`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_continue_listen)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "Тип содержимого.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/ContinueListen"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_continue_listen()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_continue_listen()"
+          }
+        ]
+      }
+    },
     "/landing3": {
       "get": {
         "operationId": "landing",
@@ -4691,6 +4914,773 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.music_history_items()"
+          }
+        ]
+      }
+    },
+    "/non-music/blocks/books/{album_id}/about": {
+      "get": {
+        "operationId": "non_music_book_about",
+        "summary": "Получение описания книги.",
+        "description": "Метод библиотеки: [`Client.non_music_book_about`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_book_about)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "album_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор альбома.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/NonMusicAbout"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_book_about(album_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_book_about(album_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/blocks/podcasts/episodes/{track_id}/about": {
+      "get": {
+        "operationId": "non_music_episode_about",
+        "summary": "Получение описания выпуска подкаста.",
+        "description": "Метод библиотеки: [`Client.non_music_episode_about`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_episode_about)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "track_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор выпуска.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/NonMusicEpisodeAbout"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_episode_about(track_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_episode_about(track_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/blocks/podcasts/{album_id}/about": {
+      "get": {
+        "operationId": "non_music_podcast_about",
+        "summary": "Получение описания подкаста.",
+        "description": "Метод библиотеки: [`Client.non_music_podcast_about`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_podcast_about)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "album_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор альбома.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/NonMusicAbout"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_podcast_about(album_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_podcast_about(album_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/bookshelf": {
+      "get": {
+        "operationId": "non_music_bookshelf",
+        "summary": "Получение обзора книжной полки.",
+        "description": "Метод библиотеки: [`Client.non_music_bookshelf`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_bookshelf)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/BookshelfOverview"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_bookshelf()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_bookshelf()"
+          }
+        ]
+      }
+    },
+    "/non-music/bookshelf/liked": {
+      "get": {
+        "operationId": "non_music_liked",
+        "summary": "Получение книжной полки с понравившимся.",
+        "description": "Метод библиотеки: [`Client.non_music_liked`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_liked)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Bookshelf"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_liked()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_liked()"
+          }
+        ]
+      }
+    },
+    "/non-music/bookshelf/recently-played": {
+      "get": {
+        "operationId": "non_music_recently_played",
+        "summary": "Получение недавно прослушанных книг и подкастов.",
+        "description": "Метод библиотеки: [`Client.non_music_recently_played`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_recently_played)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Bookshelf"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_recently_played()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_recently_played()"
+          }
+        ]
+      }
+    },
+    "/non-music/catalogue": {
+      "get": {
+        "operationId": "non_music_catalogue",
+        "summary": "Получение каталога книг и подкастов.",
+        "description": "Метод библиотеки: [`Client.non_music_catalogue`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_catalogue)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Catalogue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_catalogue()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_catalogue()"
+          }
+        ]
+      }
+    },
+    "/non-music/category/{category_id}": {
+      "get": {
+        "operationId": "non_music_category",
+        "summary": "Получение категории каталога книг и подкастов.",
+        "description": "Метод библиотеки: [`Client.non_music_category`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_category)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор категории.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Catalogue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_category(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_category(category_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/category/{category_id}/albums": {
+      "get": {
+        "operationId": "non_music_category_albums",
+        "summary": "Получение списка альбомов категории.",
+        "description": "Метод библиотеки: [`Client.non_music_category_albums`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_category_albums)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор категории.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/CategoryAlbums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_category_albums(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_category_albums(category_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/compilations/{compilation_id}": {
+      "get": {
+        "operationId": "non_music_compilation",
+        "summary": "Получение подборки альбомов.",
+        "description": "Метод библиотеки: [`Client.non_music_compilation`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_compilation)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "compilation_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор подборки.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EditorialAlbums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_compilation(compilation_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_compilation(compilation_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/editorial/album/{category_id}": {
+      "get": {
+        "operationId": "non_music_editorial_albums",
+        "summary": "Получение редакционной подборки альбомов.",
+        "description": "Метод библиотеки: [`Client.non_music_editorial_albums`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_editorial_albums)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор подборки.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EditorialAlbums"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_editorial_albums(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_editorial_albums(category_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/editorial/playlist/{category_id}": {
+      "get": {
+        "operationId": "non_music_editorial_playlists",
+        "summary": "Получение редакционной подборки плейлистов.",
+        "description": "Метод библиотеки: [`Client.non_music_editorial_playlists`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_editorial_playlists)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор подборки.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/EditorialPlaylists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_editorial_playlists(category_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_editorial_playlists(category_id=...)"
+          }
+        ]
+      }
+    },
+    "/non-music/new-episodes": {
+      "get": {
+        "operationId": "non_music_new_episodes",
+        "summary": "Получение новых выпусков подкастов.",
+        "description": "Метод библиотеки: [`Client.non_music_new_episodes`](https://ym.marshal.dev/yandex_music._client.non_music/#yandex_music._client.non_music.NonMusicMixin.non_music_new_episodes)",
+        "tags": [
+          "Книги и подкасты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/NewEpisodes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.non_music_new_episodes()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.non_music_new_episodes()"
           }
         ]
       }
@@ -13579,6 +14569,22 @@
           "backgroundVideoUrl": {
             "type": "string",
             "description": "Ссылка на фоновое видео."
+          },
+          "albumType": {
+            "type": "string",
+            "description": "Тип альбома в блоках лендинга."
+          },
+          "contentRestrictions": {
+            "$ref": "#/components/schemas/ContentRestrictions",
+            "description": "Ограничения контента."
+          },
+          "durationLeft": {
+            "type": "integer",
+            "description": "Сколько секунд осталось дослушать."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке каталога."
           }
         }
       },
@@ -13605,6 +14611,65 @@
           "webUrl": {
             "type": "string",
             "description": "URL-ссылка для веб-версии."
+          }
+        }
+      },
+      "AlbumChart": {
+        "type": "object",
+        "description": "Класс, представляющий чарт альбомов.",
+        "properties": {
+          "chartType": {
+            "type": "string",
+            "description": "Тип чарта."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание."
+          },
+          "chartPositions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlbumChartItem"
+            },
+            "description": "Альбомы с позициями."
+          },
+          "backgroundImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "backgroundVideoUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое видео."
+          },
+          "backgroundVideoId": {
+            "type": "string",
+            "description": "Уникальный идентификатор фонового видео."
+          }
+        }
+      },
+      "AlbumChartItem": {
+        "type": "object",
+        "description": "Класс, представляющий альбом в чарте.",
+        "properties": {
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "chartPosition": {
+            "$ref": "#/components/schemas/ChartPosition",
+            "description": "Позиция в чарте."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
           }
         }
       },
@@ -14534,6 +15599,107 @@
           "data"
         ]
       },
+      "Bookshelf": {
+        "type": "object",
+        "description": "Класс, представляющий книжную полку.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookshelfEntity"
+            },
+            "description": "Содержимое."
+          },
+          "pager": {
+            "$ref": "#/components/schemas/Pager",
+            "description": "Пагинатор."
+          }
+        }
+      },
+      "BookshelfBlock": {
+        "type": "object",
+        "description": "Класс, представляющий блок обзора книжной полки.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор блока."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип блока."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "viewAllUrl": {
+            "type": "string",
+            "description": "Ссылка на полный список."
+          },
+          "viewAllUrlScheme": {
+            "type": "string",
+            "description": "Ссылка на полный список для мобильного приложения."
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookshelfEntity"
+            },
+            "description": "Содержимое блока."
+          }
+        }
+      },
+      "BookshelfEntity": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое книжной полки.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип содержимого."
+          },
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Трек."
+          },
+          "listeningDate": {
+            "type": "string",
+            "description": "Дата прослушивания."
+          }
+        }
+      },
+      "BookshelfOverview": {
+        "type": "object",
+        "description": "Класс, представляющий обзор книжной полки.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookshelfBlock"
+            },
+            "description": "Блоки."
+          }
+        }
+      },
       "Brand": {
         "type": "object",
         "description": "Класс, представляющий бренд плейлиста.",
@@ -14814,6 +15980,346 @@
           "prepositional"
         ]
       },
+      "Catalogue": {
+        "type": "object",
+        "description": "Класс, представляющий каталог или его категорию.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogueBlock"
+            },
+            "description": "Блоки."
+          },
+          "rupEnabled": {
+            "type": "boolean",
+            "description": "Включена ли настройка волны."
+          }
+        }
+      },
+      "CatalogueBanner": {
+        "type": "object",
+        "description": "Класс, представляющий баннер каталога.",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "buttonText": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "url": {
+            "type": "string",
+            "description": "Ссылка."
+          },
+          "urlScheme": {
+            "type": "string",
+            "description": "Ссылка для мобильного приложения."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
+          }
+        }
+      },
+      "CatalogueBlock": {
+        "type": "object",
+        "description": "Класс, представляющий блок каталога.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор блока."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип блока."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "viewAllUrl": {
+            "type": "string",
+            "description": "Ссылка на полный список."
+          },
+          "viewAllUrlScheme": {
+            "type": "string",
+            "description": "Ссылка на полный список для мобильного приложения."
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogueBlockEntity"
+            },
+            "description": "Содержимое блока."
+          }
+        }
+      },
+      "CatalogueBlockEntity": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое блока каталога.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор содержимого."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип содержимого. `yandex_music.CatalogueCategory` | `yandex_music.CatalogueMenuItem` | `yandex_music.CatalogueMenuTab` | `yandex_music.CataloguePromotion` | `yandex_music.CatalogueStation` | `yandex_music.CatalogueWidget` | `yandex_music.Playlist`, optional): Содержимое."
+          },
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Album"
+              },
+              {
+                "$ref": "#/components/schemas/AlbumChartItem"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogueBanner"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogueCategory"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogueMenuItem"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogueMenuTab"
+              },
+              {
+                "$ref": "#/components/schemas/CataloguePromotion"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogueStation"
+              },
+              {
+                "$ref": "#/components/schemas/CatalogueWidget"
+              },
+              {
+                "$ref": "#/components/schemas/Playlist"
+              }
+            ]
+          }
+        }
+      },
+      "CatalogueCategory": {
+        "type": "object",
+        "description": "Класс, представляющий категорию каталога.",
+        "properties": {
+          "categoryId": {
+            "type": "string",
+            "description": "Уникальный идентификатор категории."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "url": {
+            "type": "string",
+            "description": "Ссылка."
+          },
+          "urlScheme": {
+            "type": "string",
+            "description": "Ссылка для мобильного приложения."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "Цвет текста."
+          },
+          "textBackgroundColor": {
+            "type": "string",
+            "description": "Цвет подложки текста."
+          },
+          "backgroundImageUri": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "hasBackgroundImageText": {
+            "type": "boolean",
+            "description": "Есть ли текст на фоновом изображении."
+          },
+          "voiceTitle": {
+            "type": "string",
+            "description": "Заголовок для озвучивания."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
+          }
+        }
+      },
+      "CatalogueMenuItem": {
+        "type": "object",
+        "description": "Класс, представляющий пункт меню каталога.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ссылки на обложки."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
+          }
+        }
+      },
+      "CatalogueMenuTab": {
+        "type": "object",
+        "description": "Класс, представляющий вкладку меню каталога.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор вкладки."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип вкладки."
+          },
+          "url": {
+            "type": "string",
+            "description": "Ссылка."
+          },
+          "urlScheme": {
+            "type": "string",
+            "description": "Ссылка для мобильного приложения."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
+          }
+        }
+      },
+      "CataloguePromotion": {
+        "type": "object",
+        "description": "Класс, представляющий промо в каталоге.",
+        "properties": {
+          "promoId": {
+            "type": "string",
+            "description": "Уникальный идентификатор промо."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "heading": {
+            "type": "string",
+            "description": "Надпись над заголовком."
+          },
+          "url": {
+            "type": "string",
+            "description": "Ссылка."
+          },
+          "urlScheme": {
+            "type": "string",
+            "description": "Ссылка для мобильного приложения."
+          },
+          "image": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
+          }
+        }
+      },
+      "CatalogueStation": {
+        "type": "object",
+        "description": "Класс, представляющий станцию в каталоге.",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Id",
+            "description": "Уникальный идентификатор станции."
+          },
+          "data": {
+            "$ref": "#/components/schemas/StationResult",
+            "description": "Станция с настройками."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
+          }
+        }
+      },
+      "CatalogueWidget": {
+        "type": "object",
+        "description": "Класс, представляющий виджет приложения в каталоге.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип виджета."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "imagePath": {
+            "type": "string",
+            "description": "Путь к изображению."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке."
+          }
+        }
+      },
+      "CategoryAlbums": {
+        "type": "object",
+        "description": "Класс, представляющий список альбомов категории.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "albums": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Уникальные идентификаторы альбомов."
+          }
+        }
+      },
       "Chart": {
         "type": "object",
         "description": "Класс, представляющий элемент чарта.",
@@ -14947,6 +16453,24 @@
           "track",
           "chart"
         ]
+      },
+      "ChartPosition": {
+        "type": "object",
+        "description": "Класс, представляющий позицию в чарте.",
+        "properties": {
+          "position": {
+            "type": "integer",
+            "description": "Место в чарте."
+          },
+          "progress": {
+            "type": "string",
+            "description": "Изменение относительно прошлого чарта."
+          },
+          "shift": {
+            "type": "integer",
+            "description": "Сдвиг относительно прошлого чарта."
+          }
+        }
       },
       "Clip": {
         "type": "object",
@@ -15755,6 +17279,97 @@
           "type"
         ]
       },
+      "ContinueListen": {
+        "type": "object",
+        "description": "Класс, представляющий блок продолжения прослушивания книг и подкастов.",
+        "properties": {
+          "bookshelf": {
+            "$ref": "#/components/schemas/ContinueListenShelf",
+            "description": "Книжная полка."
+          },
+          "newEpisodes": {
+            "$ref": "#/components/schemas/ContinueListenShelf",
+            "description": "Новые выпуски."
+          },
+          "lastPlayed": {
+            "$ref": "#/components/schemas/ContinueListenItem",
+            "description": "Последнее прослушанное."
+          }
+        }
+      },
+      "ContinueListenItem": {
+        "type": "object",
+        "description": "Класс, представляющий элемент для продолжения прослушивания.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип элемента."
+          },
+          "data": {
+            "$ref": "#/components/schemas/ContinueListenItemData",
+            "description": "Данные элемента."
+          }
+        }
+      },
+      "ContinueListenItemData": {
+        "type": "object",
+        "description": "Класс, представляющий последнее прослушанное из книг и подкастов.",
+        "properties": {
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Трек."
+          },
+          "durationTotal": {
+            "type": "integer",
+            "description": "Общая длительность."
+          },
+          "durationLeft": {
+            "type": "integer",
+            "description": "Сколько осталось дослушать."
+          }
+        }
+      },
+      "ContinueListenShelf": {
+        "type": "object",
+        "description": "Класс, представляющий карточку раздела книг и подкастов.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "bookCount": {
+            "type": "integer",
+            "description": "Количество книг."
+          },
+          "podcastCount": {
+            "type": "integer",
+            "description": "Количество подкастов."
+          },
+          "trackCount": {
+            "type": "integer",
+            "description": "Количество новых выпусков."
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cover"
+            },
+            "description": "Обложки."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          }
+        }
+      },
       "Counts": {
         "type": "object",
         "description": "Класс, представляющий счётчик некоторых значений исполнителя.",
@@ -16159,6 +17774,48 @@
           "downloadInfoUrl",
           "direct"
         ]
+      },
+      "EditorialAlbums": {
+        "type": "object",
+        "description": "Класс, представляющий редакционную подборку альбомов.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Уникальные идентификаторы альбомов."
+          }
+        }
+      },
+      "EditorialPlaylists": {
+        "type": "object",
+        "description": "Класс, представляющий редакционную подборку плейлистов.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaylistId"
+            },
+            "description": "Уникальные идентификаторы плейлистов."
+          }
+        }
       },
       "Enum": {
         "type": "object",
@@ -17816,6 +19473,70 @@
           }
         }
       },
+      "NewEpisodes": {
+        "type": "object",
+        "description": "Класс, представляющий новые выпуски подкастов.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewEpisodesBlock"
+            },
+            "description": "Блоки."
+          }
+        }
+      },
+      "NewEpisodesBlock": {
+        "type": "object",
+        "description": "Класс, представляющий блок новых выпусков.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор блока."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип блока."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NewEpisodesEntity"
+            },
+            "description": "Содержимое блока."
+          }
+        }
+      },
+      "NewEpisodesEntity": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое блока новых выпусков.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип содержимого."
+          },
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист с выпусками."
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track",
+            "description": "Выпуск подкаста."
+          }
+        }
+      },
       "NonAutoRenewable": {
         "type": "object",
         "description": "Класс, представляющий отключённое автопродление.",
@@ -17833,6 +19554,63 @@
           "start",
           "end"
         ]
+      },
+      "NonMusicAbout": {
+        "type": "object",
+        "description": "Класс, представляющий описание книги или подкаста.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "likesCount": {
+            "type": "integer",
+            "description": "Количество лайков."
+          },
+          "contentWarning": {
+            "type": "string",
+            "description": "Предупреждение о содержимом."
+          },
+          "contentRestrictions": {
+            "$ref": "#/components/schemas/ContentRestrictions",
+            "description": "Ограничения контента."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NonMusicAboutArtist"
+            },
+            "description": "Исполнители."
+          }
+        }
+      },
+      "NonMusicAboutArtist": {
+        "type": "object",
+        "description": "Класс, представляющий исполнителя в описании книги.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Имя."
+          }
+        }
+      },
+      "NonMusicEpisodeAbout": {
+        "type": "object",
+        "description": "Класс, представляющий описание выпуска подкаста.",
+        "properties": {
+          "shortDescription": {
+            "type": "string",
+            "description": "Краткое описание."
+          }
+        }
       },
       "Normalization": {
         "type": "object",
@@ -18490,6 +20268,18 @@
           "personalColor": {
             "type": "integer",
             "description": "Цвет персонального плейлиста. Присутствует у плейлиста итогов года."
+          },
+          "personalData": {
+            "$ref": "#/components/schemas/PlaylistPersonalData",
+            "description": "Персональные данные плейлиста."
+          },
+          "durationLeft": {
+            "type": "integer",
+            "description": "Сколько секунд осталось дослушать."
+          },
+          "blockEntityDataId": {
+            "type": "string",
+            "description": "Уникальный идентификатор данных сущности в блоке каталога."
           }
         }
       },
@@ -18538,6 +20328,24 @@
           "uid",
           "kind"
         ]
+      },
+      "PlaylistPersonalData": {
+        "type": "object",
+        "description": "Класс, представляющий персональные данные плейлиста.",
+        "properties": {
+          "everPlayed": {
+            "type": "boolean",
+            "description": "Слушал ли пользователь плейлист."
+          },
+          "coverWithoutText": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка без текста."
+          },
+          "urlPart": {
+            "type": "string",
+            "description": "Часть ссылки на плейлист."
+          }
+        }
       },
       "PlaylistRecommendations": {
         "type": "object",
@@ -20186,13 +21994,14 @@
           "customName": {
             "type": "string",
             "description": "Название станции TODO."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Агент волны."
           }
         },
         "required": [
-          "station",
-          "settings",
-          "settings2",
-          "adParams"
+          "station"
         ]
       },
       "StationTracksResult": {

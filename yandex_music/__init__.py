@@ -319,6 +319,41 @@ from .pin.pin_data import PinData
 from .pin.pin import Pin
 from .pin.pins_list import PinsList
 
+from .catalogue.chart_position import ChartPosition
+from .catalogue.album_chart_item import AlbumChartItem
+from .catalogue.album_chart import AlbumChart
+from .catalogue.catalogue_menu_item import CatalogueMenuItem
+from .catalogue.catalogue_banner import CatalogueBanner
+from .catalogue.catalogue_category import CatalogueCategory
+from .catalogue.catalogue_promotion import CataloguePromotion
+from .catalogue.catalogue_menu_tab import CatalogueMenuTab
+from .catalogue.catalogue_widget import CatalogueWidget
+from .catalogue.catalogue_block import CatalogueBlock
+from .catalogue.catalogue import Catalogue
+from .catalogue.category_albums import CategoryAlbums
+from .catalogue.editorial_albums import EditorialAlbums
+from .catalogue.editorial_playlists import EditorialPlaylists
+from .catalogue.bookshelf_entity import BookshelfEntity
+from .catalogue.bookshelf import Bookshelf
+from .catalogue.new_episodes_entity import NewEpisodesEntity
+from .catalogue.new_episodes_block import NewEpisodesBlock
+from .catalogue.new_episodes import NewEpisodes
+from .catalogue.catalogue_station import CatalogueStation
+from .catalogue.catalogue_block_entity import CatalogueBlockEntity
+
+from .playlist.playlist_personal_data import PlaylistPersonalData
+
+
+from .catalogue.bookshelf_block import BookshelfBlock
+from .catalogue.bookshelf_overview import BookshelfOverview
+from .catalogue.continue_listen_shelf import ContinueListenShelf
+from .catalogue.continue_listen_item_data import ContinueListenItemData
+from .catalogue.continue_listen_item import ContinueListenItem
+from .catalogue.continue_listen import ContinueListen
+from .catalogue.non_music_about_artist import NonMusicAboutArtist
+from .catalogue.non_music_about import NonMusicAbout
+from .catalogue.non_music_episode_about import NonMusicEpisodeAbout
+
 
 from .client import Client
 from .client_async import ClientAsync
@@ -329,6 +364,8 @@ __all__ = [
     'AdParams',
     'Album',
     'AlbumActionButton',
+    'AlbumChart',
+    'AlbumChartItem',
     'AlbumEvent',
     'AlbumSimilarEntities',
     'AlbumTrailer',
@@ -362,14 +399,30 @@ __all__ = [
     'Best',
     'Block',
     'BlockEntity',
+    'Bookshelf',
+    'BookshelfBlock',
+    'BookshelfEntity',
+    'BookshelfOverview',
     'Brand',
     'BriefInfo',
     'CaseForms',
+    'Catalogue',
+    'CatalogueBanner',
+    'CatalogueBlock',
+    'CatalogueBlockEntity',
+    'CatalogueCategory',
+    'CatalogueMenuItem',
+    'CatalogueMenuTab',
+    'CataloguePromotion',
+    'CatalogueStation',
+    'CatalogueWidget',
+    'CategoryAlbums',
     'Chart',
     'ChartInfo',
     'ChartInfoMenu',
     'ChartInfoMenuItem',
     'ChartItem',
+    'ChartPosition',
     'Client',
     'ClientAsync',
     'ClientType',
@@ -413,6 +466,10 @@ __all__ = [
     'ContentRestrictions',
     'Contest',
     'Context',
+    'ContinueListen',
+    'ContinueListenItem',
+    'ContinueListenItemData',
+    'ContinueListenShelf',
     'Counts',
     'Cover',
     'CoverDerivedColors',
@@ -428,6 +485,8 @@ __all__ = [
     'Disclaimer',
     'DiscreteScale',
     'DownloadInfo',
+    'EditorialAlbums',
+    'EditorialPlaylists',
     'Enum',
     'Event',
     'ExperimentDetail',
@@ -491,7 +550,13 @@ __all__ = [
     'MusicHistoryItemId',
     'MusicHistoryItems',
     'MusicHistoryTab',
+    'NewEpisodes',
+    'NewEpisodesBlock',
+    'NewEpisodesEntity',
     'NonAutoRenewable',
+    'NonMusicAbout',
+    'NonMusicAboutArtist',
+    'NonMusicEpisodeAbout',
     'Normalization',
     'OAuthToken',
     'OpenGraphData',
@@ -512,6 +577,7 @@ __all__ = [
     'PlaylistAbsence',
     'PlaylistAvailability',
     'PlaylistId',
+    'PlaylistPersonalData',
     'PlaylistRecommendations',
     'PlaylistSimilarEntities',
     'PlaylistTrailer',

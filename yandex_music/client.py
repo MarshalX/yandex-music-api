@@ -20,6 +20,7 @@ from yandex_music._client.library import LibraryMixin
 from yandex_music._client.likes import LikesMixin
 from yandex_music._client.metatags import MetatagsMixin
 from yandex_music._client.music_history import MusicHistoryMixin
+from yandex_music._client.non_music import NonMusicMixin
 from yandex_music._client.pins import PinsMixin
 from yandex_music._client.playlists import PlaylistsMixin
 from yandex_music._client.presaves import PresavesMixin
@@ -64,6 +65,7 @@ class Client(
     PinsMixin,
     PresavesMixin,
     QueueMixin,
+    NonMusicMixin,
     YandexMusicObject,
 ):
     """Класс, представляющий клиент Yandex Music.

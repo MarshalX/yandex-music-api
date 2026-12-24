@@ -8,6 +8,8 @@ from yandex_music import (
     AdParams,
     Album,
     AlbumActionButton,
+    AlbumChart,
+    AlbumChartItem,
     AlbumEvent,
     AlbumSimilarEntities,
     AlbumTrailer,
@@ -39,13 +41,29 @@ from yandex_music import (
     Best,
     Block,
     BlockEntity,
+    Bookshelf,
+    BookshelfBlock,
+    BookshelfEntity,
+    BookshelfOverview,
     Brand,
     CaseForms,
+    Catalogue,
+    CatalogueBanner,
+    CatalogueBlock,
+    CatalogueBlockEntity,
+    CatalogueCategory,
+    CatalogueMenuItem,
+    CatalogueMenuTab,
+    CataloguePromotion,
+    CatalogueStation,
+    CatalogueWidget,
+    CategoryAlbums,
     Chart,
     ChartInfo,
     ChartInfoMenu,
     ChartInfoMenuItem,
     ChartItem,
+    ChartPosition,
     Client,
     Clip,
     ClipsWillLike,
@@ -86,6 +104,10 @@ from yandex_music import (
     ContentRestrictions,
     Contest,
     Context,
+    ContinueListen,
+    ContinueListenItem,
+    ContinueListenItemData,
+    ContinueListenShelf,
     Counts,
     Cover,
     CoverDerivedColors,
@@ -99,6 +121,8 @@ from yandex_music import (
     DeviceCode,
     Disclaimer,
     DiscreteScale,
+    EditorialAlbums,
+    EditorialPlaylists,
     Enum,
     Event,
     ExperimentDetail,
@@ -153,7 +177,13 @@ from yandex_music import (
     MusicHistoryItemId,
     MusicHistoryItems,
     MusicHistoryTab,
+    NewEpisodes,
+    NewEpisodesBlock,
+    NewEpisodesEntity,
     NonAutoRenewable,
+    NonMusicAbout,
+    NonMusicAboutArtist,
+    NonMusicEpisodeAbout,
     Normalization,
     OAuthToken,
     OpenGraphData,
@@ -173,6 +203,7 @@ from yandex_music import (
     PlaylistAbsence,
     PlaylistAvailability,
     PlaylistId,
+    PlaylistPersonalData,
     PlaylistSimilarEntities,
     PlaylistsList,
     PlaylistTrailer,
@@ -268,6 +299,8 @@ from . import (
     TestAdParams,
     TestAlbum,
     TestAlbumActionButton,
+    TestAlbumChart,
+    TestAlbumChartItem,
     TestAlbumTrailerStatus,
     TestAlert,
     TestAlertButton,
@@ -290,11 +323,27 @@ from . import (
     TestBest,
     TestBlock,
     TestBlockEntity,
+    TestBookshelf,
+    TestBookshelfBlock,
+    TestBookshelfEntity,
+    TestBookshelfOverview,
     TestBrand,
     TestCaseForms,
+    TestCatalogue,
+    TestCatalogueBanner,
+    TestCatalogueBlock,
+    TestCatalogueBlockEntity,
+    TestCatalogueCategory,
+    TestCatalogueMenuItem,
+    TestCatalogueMenuTab,
+    TestCataloguePromotion,
+    TestCatalogueStation,
+    TestCatalogueWidget,
+    TestCategoryAlbums,
     TestChart,
     TestChartInfo,
     TestChartInfoMenuItem,
+    TestChartPosition,
     TestClip,
     TestCollectionSyncChecksum,
     TestCollectionSyncError,
@@ -319,6 +368,9 @@ from . import (
     TestContentRestrictions,
     TestContest,
     TestContext,
+    TestContinueListenItem,
+    TestContinueListenItemData,
+    TestContinueListenShelf,
     TestCounts,
     TestCover,
     TestCoverDerivedColors,
@@ -330,6 +382,8 @@ from . import (
     TestDescription,
     TestDeviceCode,
     TestDiscreteScale,
+    TestEditorialAlbums,
+    TestEditorialPlaylists,
     TestEnum,
     TestEvent,
     TestExperimentDetail,
@@ -371,7 +425,13 @@ from . import (
     TestMusicHistoryItem,
     TestMusicHistoryItemId,
     TestMusicHistoryTab,
+    TestNewEpisodes,
+    TestNewEpisodesBlock,
+    TestNewEpisodesEntity,
     TestNonAutoRenewable,
+    TestNonMusicAbout,
+    TestNonMusicAboutArtist,
+    TestNonMusicEpisodeAbout,
     TestNormalization,
     TestOAuthToken,
     TestOpenGraphData,
@@ -389,6 +449,7 @@ from . import (
     TestPlaylistAbsence,
     TestPlaylistAvailability,
     TestPlaylistId,
+    TestPlaylistPersonalData,
     TestPlaylistTrailer,
     TestPlus,
     TestPoetryLoverMatch,
@@ -3548,6 +3609,237 @@ def ugc_upload() -> UgcUpload:
 
 
 @pytest.fixture(scope='session')
+def chart_position() -> ChartPosition:
+    return ChartPosition(
+        position=TestChartPosition.position,
+        progress=TestChartPosition.progress,
+        shift=TestChartPosition.shift,
+    )
+
+
+@pytest.fixture(scope='session')
+def album_chart_item(album: Album, chart_position: ChartPosition) -> AlbumChartItem:
+    return AlbumChartItem(
+        album=album,
+        chart_position=chart_position,
+        block_entity_data_id=TestAlbumChartItem.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def album_chart(album_chart_item: AlbumChartItem) -> AlbumChart:
+    return AlbumChart(
+        chart_type=TestAlbumChart.chart_type,
+        type_for_from=TestAlbumChart.type_for_from,
+        title=TestAlbumChart.title,
+        description=TestAlbumChart.description,
+        chart_positions=[album_chart_item],
+        background_image_url=TestAlbumChart.background_image_url,
+        background_video_url=TestAlbumChart.background_video_url,
+        background_video_id=TestAlbumChart.background_video_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_menu_item() -> CatalogueMenuItem:
+    return CatalogueMenuItem(
+        title=TestCatalogueMenuItem.title,
+        covers=TestCatalogueMenuItem.covers,
+        block_entity_data_id=TestCatalogueMenuItem.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_banner() -> CatalogueBanner:
+    return CatalogueBanner(
+        text=TestCatalogueBanner.text,
+        button_text=TestCatalogueBanner.button_text,
+        url=TestCatalogueBanner.url,
+        url_scheme=TestCatalogueBanner.url_scheme,
+        block_entity_data_id=TestCatalogueBanner.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_category() -> CatalogueCategory:
+    return CatalogueCategory(
+        category_id=TestCatalogueCategory.category_id,
+        title=TestCatalogueCategory.title,
+        url=TestCatalogueCategory.url,
+        url_scheme=TestCatalogueCategory.url_scheme,
+        text_color=TestCatalogueCategory.text_color,
+        text_background_color=TestCatalogueCategory.text_background_color,
+        background_image_uri=TestCatalogueCategory.background_image_uri,
+        has_background_image_text=TestCatalogueCategory.has_background_image_text,
+        voice_title=TestCatalogueCategory.voice_title,
+        block_entity_data_id=TestCatalogueCategory.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_promotion() -> CataloguePromotion:
+    return CataloguePromotion(
+        promo_id=TestCataloguePromotion.promo_id,
+        title=TestCataloguePromotion.title,
+        subtitle=TestCataloguePromotion.subtitle,
+        heading=TestCataloguePromotion.heading,
+        url=TestCataloguePromotion.url,
+        url_scheme=TestCataloguePromotion.url_scheme,
+        image=TestCataloguePromotion.image,
+        block_entity_data_id=TestCataloguePromotion.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_menu_tab() -> CatalogueMenuTab:
+    return CatalogueMenuTab(
+        id=TestCatalogueMenuTab.id,
+        title=TestCatalogueMenuTab.title,
+        type=TestCatalogueMenuTab.type,
+        url=TestCatalogueMenuTab.url,
+        url_scheme=TestCatalogueMenuTab.url_scheme,
+        block_entity_data_id=TestCatalogueMenuTab.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_widget() -> CatalogueWidget:
+    return CatalogueWidget(
+        type=TestCatalogueWidget.type,
+        title=TestCatalogueWidget.title,
+        subtitle=TestCatalogueWidget.subtitle,
+        text=TestCatalogueWidget.text,
+        image_path=TestCatalogueWidget.image_path,
+        block_entity_data_id=TestCatalogueWidget.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_block(catalogue_block_entity: CatalogueBlockEntity) -> CatalogueBlock:
+    return CatalogueBlock(
+        id=TestCatalogueBlock.id,
+        title=TestCatalogueBlock.title,
+        description=TestCatalogueBlock.description,
+        type=TestCatalogueBlock.type,
+        type_for_from=TestCatalogueBlock.type_for_from,
+        view_all_url=TestCatalogueBlock.view_all_url,
+        view_all_url_scheme=TestCatalogueBlock.view_all_url_scheme,
+        entities=[catalogue_block_entity],
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue(catalogue_block: CatalogueBlock) -> Catalogue:
+    return Catalogue(
+        title=TestCatalogue.title,
+        blocks=[catalogue_block],
+        rup_enabled=TestCatalogue.rup_enabled,
+    )
+
+
+@pytest.fixture(scope='session')
+def category_albums() -> CategoryAlbums:
+    return CategoryAlbums(
+        title=TestCategoryAlbums.title,
+        type_for_from=TestCategoryAlbums.type_for_from,
+        albums=TestCategoryAlbums.albums,
+    )
+
+
+@pytest.fixture(scope='session')
+def editorial_albums() -> EditorialAlbums:
+    return EditorialAlbums(
+        title=TestEditorialAlbums.title,
+        type_for_from=TestEditorialAlbums.type_for_from,
+        entities=TestEditorialAlbums.entities,
+    )
+
+
+@pytest.fixture(scope='session')
+def editorial_playlists(playlist_id: PlaylistId) -> EditorialPlaylists:
+    return EditorialPlaylists(
+        title=TestEditorialPlaylists.title,
+        type_for_from=TestEditorialPlaylists.type_for_from,
+        entities=[playlist_id],
+    )
+
+
+@pytest.fixture(scope='session')
+def bookshelf_entity(album: Album, track: Track) -> BookshelfEntity:
+    return BookshelfEntity(
+        type=TestBookshelfEntity.type,
+        album=album,
+        track=track,
+        listening_date=TestBookshelfEntity.listening_date,
+    )
+
+
+@pytest.fixture(scope='session')
+def bookshelf(bookshelf_entity: BookshelfEntity, pager: Pager) -> Bookshelf:
+    return Bookshelf(
+        title=TestBookshelf.title,
+        type_for_from=TestBookshelf.type_for_from,
+        entities=[bookshelf_entity],
+        pager=pager,
+    )
+
+
+@pytest.fixture(scope='session')
+def new_episodes_entity(playlist: Playlist, track: Track) -> NewEpisodesEntity:
+    return NewEpisodesEntity(
+        type=TestNewEpisodesEntity.type,
+        playlist=playlist,
+        track=track,
+    )
+
+
+@pytest.fixture(scope='session')
+def new_episodes_block(new_episodes_entity: NewEpisodesEntity) -> NewEpisodesBlock:
+    return NewEpisodesBlock(
+        id=TestNewEpisodesBlock.id,
+        title=TestNewEpisodesBlock.title,
+        type=TestNewEpisodesBlock.type,
+        type_for_from=TestNewEpisodesBlock.type_for_from,
+        entities=[new_episodes_entity],
+    )
+
+
+@pytest.fixture(scope='session')
+def new_episodes(new_episodes_block: NewEpisodesBlock) -> NewEpisodes:
+    return NewEpisodes(
+        title=TestNewEpisodes.title,
+        blocks=[new_episodes_block],
+    )
+
+
+@pytest.fixture(scope='session')
+def playlist_personal_data(cover: Cover) -> PlaylistPersonalData:
+    return PlaylistPersonalData(
+        ever_played=TestPlaylistPersonalData.ever_played,
+        cover_without_text=cover,
+        url_part=TestPlaylistPersonalData.url_part,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_block_entity(catalogue_category: CatalogueCategory) -> CatalogueBlockEntity:
+    return CatalogueBlockEntity(
+        id=TestCatalogueBlockEntity.id,
+        type=TestCatalogueBlockEntity.type,
+        data=catalogue_category,
+    )
+
+
+@pytest.fixture(scope='session')
+def catalogue_station(id_: Id, station_result: StationResult) -> CatalogueStation:
+    return CatalogueStation(
+        id=id_,
+        data=station_result,
+        block_entity_data_id=TestCatalogueStation.block_entity_data_id,
+    )
+
+
+@pytest.fixture(scope='session')
 def track_v2(album: Album, artist: Artist, cover: Cover, fade: Fade) -> TrackV2:
     return TrackV2(
         id=TestTrackV2.id,
@@ -3617,4 +3909,96 @@ def collection_sync_playlist_revision() -> CollectionSyncPlaylistRevision:
         revision=TestCollectionSyncPlaylistRevision.revision,
         snapshot=TestCollectionSyncPlaylistRevision.snapshot,
         all_values_required=TestCollectionSyncPlaylistRevision.all_values_required,
+    )
+
+
+@pytest.fixture(scope='session')
+def bookshelf_block(bookshelf_entity: BookshelfEntity) -> BookshelfBlock:
+    return BookshelfBlock(
+        id=TestBookshelfBlock.id,
+        title=TestBookshelfBlock.title,
+        type=TestBookshelfBlock.type,
+        type_for_from=TestBookshelfBlock.type_for_from,
+        view_all_url=TestBookshelfBlock.view_all_url,
+        view_all_url_scheme=TestBookshelfBlock.view_all_url_scheme,
+        entities=[bookshelf_entity],
+    )
+
+
+@pytest.fixture(scope='session')
+def bookshelf_overview(bookshelf_block: BookshelfBlock) -> BookshelfOverview:
+    return BookshelfOverview(
+        title=TestBookshelfOverview.title,
+        blocks=[bookshelf_block],
+    )
+
+
+@pytest.fixture(scope='session')
+def continue_listen_shelf(cover: Cover, skeleton_view_all_action: SkeletonViewAllAction) -> ContinueListenShelf:
+    return ContinueListenShelf(
+        title=TestContinueListenShelf.title,
+        book_count=TestContinueListenShelf.book_count,
+        podcast_count=TestContinueListenShelf.podcast_count,
+        track_count=TestContinueListenShelf.track_count,
+        covers=[cover],
+        action=skeleton_view_all_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def continue_listen_item_data(album: Album, playlist: Playlist, track: Track) -> ContinueListenItemData:
+    return ContinueListenItemData(
+        album=album,
+        playlist=playlist,
+        track=track,
+        duration_total=TestContinueListenItemData.duration_total,
+        duration_left=TestContinueListenItemData.duration_left,
+    )
+
+
+@pytest.fixture(scope='session')
+def continue_listen_item(continue_listen_item_data: ContinueListenItemData) -> ContinueListenItem:
+    return ContinueListenItem(
+        type=TestContinueListenItem.type,
+        data=continue_listen_item_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def continue_listen(
+    continue_listen_item: ContinueListenItem, continue_listen_shelf: ContinueListenShelf
+) -> ContinueListen:
+    return ContinueListen(
+        bookshelf=continue_listen_shelf,
+        new_episodes=continue_listen_shelf,
+        last_played=continue_listen_item,
+    )
+
+
+@pytest.fixture(scope='session')
+def non_music_about_artist() -> NonMusicAboutArtist:
+    return NonMusicAboutArtist(
+        name=TestNonMusicAboutArtist.name,
+    )
+
+
+@pytest.fixture(scope='session')
+def non_music_about(
+    content_restrictions: ContentRestrictions, cover: Cover, non_music_about_artist: NonMusicAboutArtist
+) -> NonMusicAbout:
+    return NonMusicAbout(
+        title=TestNonMusicAbout.title,
+        description=TestNonMusicAbout.description,
+        cover=cover,
+        likes_count=TestNonMusicAbout.likes_count,
+        content_warning=TestNonMusicAbout.content_warning,
+        content_restrictions=content_restrictions,
+        artists=[non_music_about_artist],
+    )
+
+
+@pytest.fixture(scope='session')
+def non_music_episode_about() -> NonMusicEpisodeAbout:
+    return NonMusicEpisodeAbout(
+        short_description=TestNonMusicEpisodeAbout.short_description,
     )

@@ -3,6 +3,8 @@ from .test_account import TestAccount
 from .test_ad_params import TestAdParams
 from .test_album import TestAlbum
 from .test_album_action_button import TestAlbumActionButton
+from .test_album_chart import TestAlbumChart
+from .test_album_chart_item import TestAlbumChartItem
 from .test_album_event import TestAlbumEvent
 from .test_album_similar_entities import TestAlbumSimilarEntities
 from .test_album_trailer import TestAlbumTrailer
@@ -33,12 +35,28 @@ from .test_auto_renewable import TestAutoRenewable
 from .test_best import TestBest
 from .test_block import TestBlock
 from .test_block_entity import TestBlockEntity
+from .test_bookshelf import TestBookshelf
+from .test_bookshelf_block import TestBookshelfBlock
+from .test_bookshelf_entity import TestBookshelfEntity
+from .test_bookshelf_overview import TestBookshelfOverview
 from .test_brand import TestBrand
 from .test_case_forms import TestCaseForms
+from .test_catalogue import TestCatalogue
+from .test_catalogue_banner import TestCatalogueBanner
+from .test_catalogue_block import TestCatalogueBlock
+from .test_catalogue_block_entity import TestCatalogueBlockEntity
+from .test_catalogue_category import TestCatalogueCategory
+from .test_catalogue_menu_item import TestCatalogueMenuItem
+from .test_catalogue_menu_tab import TestCatalogueMenuTab
+from .test_catalogue_promotion import TestCataloguePromotion
+from .test_catalogue_station import TestCatalogueStation
+from .test_catalogue_widget import TestCatalogueWidget
+from .test_category_albums import TestCategoryAlbums
 from .test_chart import TestChart
 from .test_chart_info import TestChartInfo
 from .test_chart_info_menu import TestChartInfoMenu
 from .test_chart_info_menu_item import TestChartInfoMenuItem
+from .test_chart_position import TestChartPosition
 from .test_clip import TestClip
 from .test_clips_will_like import TestClipsWillLike
 from .test_collection_sync import TestCollectionSync
@@ -78,6 +96,10 @@ from .test_concert_tab_range import TestConcertTabRange
 from .test_content_restrictions import TestContentRestrictions
 from .test_contest import TestContest
 from .test_context import TestContext
+from .test_continue_listen import TestContinueListen
+from .test_continue_listen_item import TestContinueListenItem
+from .test_continue_listen_item_data import TestContinueListenItemData
+from .test_continue_listen_shelf import TestContinueListenShelf
 from .test_counts import TestCounts
 from .test_cover import TestCover
 from .test_cover_derived_colors import TestCoverDerivedColors
@@ -92,6 +114,8 @@ from .test_device_auth import TestDeviceAuth
 from .test_device_code import TestDeviceCode
 from .test_disclaimer import TestDisclaimer
 from .test_discrete_scale import TestDiscreteScale
+from .test_editorial_albums import TestEditorialAlbums
+from .test_editorial_playlists import TestEditorialPlaylists
 from .test_enum import TestEnum
 from .test_event import TestEvent
 from .test_experiment_detail import TestExperimentDetail
@@ -148,7 +172,13 @@ from .test_music_history_item_data import TestMusicHistoryItemData
 from .test_music_history_item_id import TestMusicHistoryItemId
 from .test_music_history_items import TestMusicHistoryItems
 from .test_music_history_tab import TestMusicHistoryTab
+from .test_new_episodes import TestNewEpisodes
+from .test_new_episodes_block import TestNewEpisodesBlock
+from .test_new_episodes_entity import TestNewEpisodesEntity
 from .test_non_auto_renewable import TestNonAutoRenewable
+from .test_non_music_about import TestNonMusicAbout
+from .test_non_music_about_artist import TestNonMusicAboutArtist
+from .test_non_music_episode_about import TestNonMusicEpisodeAbout
 from .test_normalization import TestNormalization
 from .test_oauth_token import TestOAuthToken
 from .test_open_graph_data import TestOpenGraphData
@@ -168,6 +198,7 @@ from .test_playlist import TestPlaylist
 from .test_playlist_absence import TestPlaylistAbsence
 from .test_playlist_availability import TestPlaylistAvailability
 from .test_playlist_id import TestPlaylistId
+from .test_playlist_personal_data import TestPlaylistPersonalData
 from .test_playlist_similar_entities import TestPlaylistSimilarEntities
 from .test_playlist_trailer import TestPlaylistTrailer
 from .test_playlists_list import TestPlaylistsList
@@ -265,6 +296,8 @@ __all__ = [
     'TestAdParams',
     'TestAlbum',
     'TestAlbumActionButton',
+    'TestAlbumChart',
+    'TestAlbumChartItem',
     'TestAlbumEvent',
     'TestAlbumSimilarEntities',
     'TestAlbumTrailer',
@@ -296,12 +329,28 @@ __all__ = [
     'TestBest',
     'TestBlock',
     'TestBlockEntity',
+    'TestBookshelf',
+    'TestBookshelfBlock',
+    'TestBookshelfEntity',
+    'TestBookshelfOverview',
     'TestBrand',
     'TestCaseForms',
+    'TestCatalogue',
+    'TestCatalogueBanner',
+    'TestCatalogueBlock',
+    'TestCatalogueBlockEntity',
+    'TestCatalogueCategory',
+    'TestCatalogueMenuItem',
+    'TestCatalogueMenuTab',
+    'TestCataloguePromotion',
+    'TestCatalogueStation',
+    'TestCatalogueWidget',
+    'TestCategoryAlbums',
     'TestChart',
     'TestChartInfo',
     'TestChartInfoMenu',
     'TestChartInfoMenuItem',
+    'TestChartPosition',
     'TestClip',
     'TestClipsWillLike',
     'TestCollectionSync',
@@ -341,6 +390,10 @@ __all__ = [
     'TestContentRestrictions',
     'TestContest',
     'TestContext',
+    'TestContinueListen',
+    'TestContinueListenItem',
+    'TestContinueListenItemData',
+    'TestContinueListenShelf',
     'TestCounts',
     'TestCover',
     'TestCoverDerivedColors',
@@ -355,6 +408,8 @@ __all__ = [
     'TestDeviceCode',
     'TestDisclaimer',
     'TestDiscreteScale',
+    'TestEditorialAlbums',
+    'TestEditorialPlaylists',
     'TestEnum',
     'TestEvent',
     'TestExperimentDetail',
@@ -411,7 +466,13 @@ __all__ = [
     'TestMusicHistoryItemId',
     'TestMusicHistoryItems',
     'TestMusicHistoryTab',
+    'TestNewEpisodes',
+    'TestNewEpisodesBlock',
+    'TestNewEpisodesEntity',
     'TestNonAutoRenewable',
+    'TestNonMusicAbout',
+    'TestNonMusicAboutArtist',
+    'TestNonMusicEpisodeAbout',
     'TestNormalization',
     'TestOAuthToken',
     'TestOpenGraphData',
@@ -431,6 +492,7 @@ __all__ = [
     'TestPlaylistAbsence',
     'TestPlaylistAvailability',
     'TestPlaylistId',
+    'TestPlaylistPersonalData',
     'TestPlaylistSimilarEntities',
     'TestPlaylistTrailer',
     'TestPlaylistsList',

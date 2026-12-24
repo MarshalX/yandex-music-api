@@ -116,6 +116,12 @@ client = Client().init()
 
       ``music_history``, ``music_history_items``
 
+   .. grid-item-card:: Книги и подкасты
+      :link: yandex_music._client.non_music
+      :link-type: doc
+
+      ``albums_chart``, ``non_music_book_about``, ``non_music_bookshelf``, ``non_music_catalogue``, ``non_music_category``, ``non_music_category_albums``, ``non_music_compilation``, ``non_music_continue_listen``, ``non_music_editorial_albums``, ``non_music_editorial_playlists``, ``non_music_episode_about``, ``non_music_liked``, ``non_music_new_episodes``, ``non_music_podcast_about``, ``non_music_recently_played``, ``podcasts_chart``, ``podcasts_chart_category``
+
    .. grid-item-card:: Закреплённые
       :link: yandex_music._client.pins
       :link-type: doc
@@ -203,6 +209,7 @@ client = Client().init()
    yandex_music._client.likes
    yandex_music._client.metatags
    yandex_music._client.music_history
+   yandex_music._client.non_music
    yandex_music._client.pins
    yandex_music._client.playlists
    yandex_music._client.presaves

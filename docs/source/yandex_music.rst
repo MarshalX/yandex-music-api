@@ -12,6 +12,7 @@ yandex\_music
    yandex_music.account
    yandex_music.album
    yandex_music.artist
+   yandex_music.catalogue
    yandex_music.clip
    yandex_music.concert
    yandex_music.device_auth

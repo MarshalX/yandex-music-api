@@ -16,6 +16,7 @@ from yandex_music._client_async.library import LibraryMixin
 from yandex_music._client_async.likes import LikesMixin
 from yandex_music._client_async.metatags import MetatagsMixin
 from yandex_music._client_async.music_history import MusicHistoryMixin
+from yandex_music._client_async.non_music import NonMusicMixin
 from yandex_music._client_async.pins import PinsMixin
 from yandex_music._client_async.playlists import PlaylistsMixin
 from yandex_music._client_async.presaves import PresavesMixin
@@ -60,6 +61,7 @@ class ClientAsync(
     PinsMixin,
     PresavesMixin,
     QueueMixin,
+    NonMusicMixin,
     YandexMusicObject,
 ):
     """Класс, представляющий клиент Yandex Music.
