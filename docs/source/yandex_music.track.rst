@@ -108,6 +108,18 @@
 
       Класс, представляющий доступность трека
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` TrackFilter
+      :link: yandex_music.track.track_filter
+      :link-type: doc
+
+      Класс, представляющий фильтр треков
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` TrackFilters
+      :link: yandex_music.track.track_filters
+      :link-type: doc
+
+      Класс, представляющий фильтры для набора треков
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` TrackFullInfo
       :link: yandex_music.track.track_full_info
       :link-type: doc
@@ -184,6 +196,8 @@
    yandex_music.track.smart_preview_params
    yandex_music.track.track
    yandex_music.track.track_availability
+   yandex_music.track.track_filter
+   yandex_music.track.track_filters
    yandex_music.track.track_full_info
    yandex_music.track.track_lyrics
    yandex_music.track.track_similar_entities

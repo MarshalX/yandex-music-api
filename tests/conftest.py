@@ -129,6 +129,11 @@ from yandex_music import (
     ExperimentDetailValue,
     ExperimentsDetails,
     Fade,
+    FeedPromotion,
+    FeedPromotionPlaylist,
+    FeedWizardArtists,
+    FeedWizardEntryBlock,
+    FeedWizardGenres,
     FileDownloadInfo,
     FileInfo,
     FileInfoBatch,
@@ -141,6 +146,9 @@ from yandex_music import (
     Icon,
     Id,
     Images,
+    InfiniteFeed,
+    InfiniteFeedEntity,
+    InfiniteFeedRow,
     InvocationInfo,
     Label,
     LandingItem,
@@ -197,6 +205,8 @@ from yandex_music import (
     PassportPhone,
     Permissions,
     PersonalPlaylistsData,
+    PersonalTopArtist,
+    PersonalTopArtists,
     Pin,
     PinData,
     PinsList,
@@ -204,6 +214,15 @@ from yandex_music import (
     PlayContext,
     PlayContextsData,
     PlayCounter,
+    PlayerInformer,
+    PlayerInformerAnalytics,
+    PlayerInformerConcert,
+    PlayerInformerData,
+    PlayerInformerDonation,
+    PlayerInformerEntry,
+    PlayerInformerImage,
+    PlayerInformers,
+    PlayerInformerTrack,
     Playlist,
     PlaylistAbsence,
     PlaylistAvailability,
@@ -217,9 +236,49 @@ from yandex_music import (
     Presaves,
     Price,
     Product,
+    PromoAlbum,
+    PromoBanner,
+    PromoBannerReporting,
+    PromoBanners,
+    PromoBannersReporting,
+    PromoCard,
+    PromoCardButton,
+    PromoCards,
+    PromoCardWave,
+    PromoImpression,
+    PromoPlaybackParams,
     Promotion,
+    PromotionPreview,
+    PromoUtm,
     Q2vSuggestionFeedback,
     Ratings,
+    RecapAnimation,
+    RecapBackground,
+    RecapBackwardEntry,
+    RecapBlock,
+    RecapButton,
+    RecapButtonData,
+    RecapCollageImage,
+    RecapContent,
+    RecapContentData,
+    RecapDisclaimer,
+    RecapFontSize,
+    RecapImage,
+    RecapLayout,
+    RecapLogos,
+    RecapMargin,
+    RecapMeta,
+    RecapRectangle,
+    RecapSize,
+    RecapSlide,
+    RecapSlides,
+    RecapState,
+    RecapStatsItem,
+    RecapText,
+    RecapTextStyle,
+    RecapUserAction,
+    RecapUserActions,
+    RecapVideo,
     RenewableRemainder,
     Restrictions,
     RotorSeed,
@@ -250,12 +309,18 @@ from yandex_music import (
     ShotType,
     SimilarEntityData,
     SimilarEntityItem,
+    Skeleton,
     SkeletonBlock,
     SkeletonBlockData,
+    SkeletonShowCondition,
     SkeletonSource,
     SkeletonTab,
     SkeletonViewAllAction,
     SmartPreviewParams,
+    SpecialHeader,
+    SpecialHeaderButton,
+    SpecialHeaderDoodle,
+    SpecialHeaderTheme,
     Station,
     StationData,
     StationResult,
@@ -265,8 +330,11 @@ from yandex_music import (
     Subscription,
     Tag,
     Title,
+    TopByGenre,
     Track,
     TrackAvailability,
+    TrackFilter,
+    TrackFilters,
     TrackFullInfo,
     TrackId,
     TrackLyrics,
@@ -282,6 +350,7 @@ from yandex_music import (
     TrackV2,
     TrackV2Error,
     TrackWithAds,
+    TrackWordsCards,
     TrailerInfo,
     UgcUpload,
     UpcomingAlbum,
@@ -297,6 +366,26 @@ from yandex_music import (
     WaveDefaultStation,
     WaveSettings,
     WaveSettingsBlock,
+    Wheel,
+    WheelContext,
+    WheelContextData,
+    WheelFeedback,
+    WheelFeedbackItem,
+    WheelItem,
+    WheelItemData,
+    WheelResumeFrom,
+    WizardGenre,
+    WordsActionPayload,
+    WordsActionPayloadData,
+    WordsAnalyticPayload,
+    WordsBigCard,
+    WordsBigCardContext,
+    WordsCard,
+    WordsCardAction,
+    WordsCardEntry,
+    WordsCardFeedback,
+    WordsCardSource,
+    WordsViewedBigCard,
 )
 
 from . import (
@@ -394,6 +483,9 @@ from . import (
     TestExperimentDetail,
     TestExperimentDetailValue,
     TestFade,
+    TestFeedPromotion,
+    TestFeedWizardArtists,
+    TestFeedWizardEntryBlock,
     TestFileDownloadInfo,
     TestForeignAgent,
     TestGeneratedPlaylist,
@@ -404,6 +496,9 @@ from . import (
     TestIcon,
     TestId,
     TestImages,
+    TestInfiniteFeed,
+    TestInfiniteFeedEntity,
+    TestInfiniteFeedRow,
     TestInvocationInfo,
     TestLabel,
     TestLandingItem,
@@ -449,11 +544,19 @@ from . import (
     TestPassportPhone,
     TestPermissions,
     TestPersonalPlaylistsData,
+    TestPersonalTopArtist,
     TestPin,
     TestPinData,
     TestPlay,
     TestPlayContext,
     TestPlayCounter,
+    TestPlayerInformer,
+    TestPlayerInformerAnalytics,
+    TestPlayerInformerData,
+    TestPlayerInformerDonation,
+    TestPlayerInformerEntry,
+    TestPlayerInformerImage,
+    TestPlayerInformerTrack,
     TestPlaylist,
     TestPlaylistAbsence,
     TestPlaylistAvailability,
@@ -464,10 +567,44 @@ from . import (
     TestPoetryLoverMatch,
     TestPrice,
     TestProduct,
+    TestPromoAlbum,
+    TestPromoBanner,
+    TestPromoBannerReporting,
+    TestPromoCard,
+    TestPromoCardButton,
+    TestPromoCardWave,
+    TestPromoImpression,
+    TestPromoPlaybackParams,
     TestPromotion,
+    TestPromoUtm,
     TestQ2vSuggestionFeedback,
     TestR128,
     TestRatings,
+    TestRecapAnimation,
+    TestRecapBackground,
+    TestRecapBackwardEntry,
+    TestRecapBlock,
+    TestRecapButton,
+    TestRecapButtonData,
+    TestRecapContent,
+    TestRecapContentData,
+    TestRecapDisclaimer,
+    TestRecapFontSize,
+    TestRecapImage,
+    TestRecapLayout,
+    TestRecapLogos,
+    TestRecapMargin,
+    TestRecapMeta,
+    TestRecapRectangle,
+    TestRecapSize,
+    TestRecapSlide,
+    TestRecapSlides,
+    TestRecapState,
+    TestRecapStatsItem,
+    TestRecapText,
+    TestRecapTextStyle,
+    TestRecapUserAction,
+    TestRecapVideo,
     TestRenewableRemainder,
     TestRotorSeed,
     TestRotorSession,
@@ -496,12 +633,17 @@ from . import (
     TestShotData,
     TestShotType,
     TestSimilarEntityItem,
+    TestSkeleton,
     TestSkeletonBlock,
     TestSkeletonBlockData,
+    TestSkeletonShowCondition,
     TestSkeletonSource,
     TestSkeletonTab,
     TestSkeletonViewAllAction,
     TestSmartPreviewParams,
+    TestSpecialHeader,
+    TestSpecialHeaderButton,
+    TestSpecialHeaderTheme,
     TestStation,
     TestStationData,
     TestStationResult,
@@ -511,8 +653,10 @@ from . import (
     TestSubscription,
     TestTag,
     TestTitle,
+    TestTopByGenre,
     TestTrack,
     TestTrackAvailability,
+    TestTrackFilter,
     TestTrackFullInfo,
     TestTrackId,
     TestTrackLyrics,
@@ -525,6 +669,7 @@ from . import (
     TestTrackV2,
     TestTrackV2Error,
     TestTrackWithAds,
+    TestTrackWordsCards,
     TestTrailerInfo,
     TestUgcUpload,
     TestUpcomingAlbum,
@@ -539,6 +684,26 @@ from . import (
     TestWaveColors,
     TestWaveDefaultStation,
     TestWaveSettingsBlock,
+    TestWheel,
+    TestWheelContext,
+    TestWheelContextData,
+    TestWheelFeedback,
+    TestWheelFeedbackItem,
+    TestWheelItem,
+    TestWheelItemData,
+    TestWheelResumeFrom,
+    TestWizardGenre,
+    TestWordsActionPayload,
+    TestWordsActionPayloadData,
+    TestWordsAnalyticPayload,
+    TestWordsBigCard,
+    TestWordsBigCardContext,
+    TestWordsCard,
+    TestWordsCardAction,
+    TestWordsCardEntry,
+    TestWordsCardFeedback,
+    TestWordsCardSource,
+    TestWordsViewedBigCard,
 )
 
 ResultItem = Union[
@@ -3126,6 +3291,14 @@ def wave_colors() -> WaveColors:
 
 
 @pytest.fixture(scope='session')
+def wizard_genre() -> WizardGenre:
+    return WizardGenre(
+        id=TestWizardGenre.id,
+        title=TestWizardGenre.title,
+    )
+
+
+@pytest.fixture(scope='session')
 def like_album(album: Album) -> Like:
     return Like(type='album', timestamp='2024-01-01T12:00:00.000Z', album=album)
 
@@ -3831,6 +4004,23 @@ def playlist_personal_data(cover: Cover) -> PlaylistPersonalData:
 
 
 @pytest.fixture(scope='session')
+def skeleton_show_condition() -> SkeletonShowCondition:
+    return SkeletonShowCondition(
+        condition=TestSkeletonShowCondition.condition,
+        meta=TestSkeletonShowCondition.meta,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton(skeleton_block: SkeletonBlock) -> Skeleton:
+    return Skeleton(
+        id=TestSkeleton.id,
+        title=TestSkeleton.title,
+        blocks=[skeleton_block],
+    )
+
+
+@pytest.fixture(scope='session')
 def landing_item_data(
     album: Album,
     album_trailer_status: AlbumTrailerStatus,
@@ -3891,6 +4081,653 @@ def landing_items(landing_item: LandingItem, landing_items_web: LandingItemsWeb,
         items=[landing_item],
         pager=pager,
         web=landing_items_web,
+    )
+
+
+@pytest.fixture(scope='session')
+def special_header_theme() -> SpecialHeaderTheme:
+    return SpecialHeaderTheme(
+        bg_image_url=TestSpecialHeaderTheme.bg_image_url,
+        animation_url=TestSpecialHeaderTheme.animation_url,
+        button_color=TestSpecialHeaderTheme.button_color,
+        button_title_color=TestSpecialHeaderTheme.button_title_color,
+        text_color=TestSpecialHeaderTheme.text_color,
+        title_color=TestSpecialHeaderTheme.title_color,
+        doodle_image_url=TestSpecialHeaderTheme.doodle_image_url,
+    )
+
+
+@pytest.fixture(scope='session')
+def special_header_button(skeleton_view_all_action: SkeletonViewAllAction) -> SpecialHeaderButton:
+    return SpecialHeaderButton(
+        title=TestSpecialHeaderButton.title,
+        action=skeleton_view_all_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def special_header_doodle(skeleton_view_all_action: SkeletonViewAllAction) -> SpecialHeaderDoodle:
+    return SpecialHeaderDoodle(
+        action=skeleton_view_all_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def special_header(
+    special_header_button: SpecialHeaderButton,
+    special_header_doodle: SpecialHeaderDoodle,
+    special_header_theme: SpecialHeaderTheme,
+) -> SpecialHeader:
+    return SpecialHeader(
+        title=TestSpecialHeader.title,
+        light_theme=special_header_theme,
+        dark_theme=special_header_theme,
+        button=special_header_button,
+        doodle=special_header_doodle,
+    )
+
+
+@pytest.fixture(scope='session')
+def infinite_feed_entity(playlist: Playlist) -> InfiniteFeedEntity:
+    return InfiniteFeedEntity(
+        type=TestInfiniteFeedEntity.type,
+        auto_playlist_type=TestInfiniteFeedEntity.auto_playlist_type,
+        data=playlist,
+    )
+
+
+@pytest.fixture(scope='session')
+def infinite_feed_row(infinite_feed_entity: InfiniteFeedEntity) -> InfiniteFeedRow:
+    return InfiniteFeedRow(
+        row_id=TestInfiniteFeedRow.row_id,
+        type=TestInfiniteFeedRow.type,
+        type_for_from=TestInfiniteFeedRow.type_for_from,
+        title=TestInfiniteFeedRow.title,
+        entities=[infinite_feed_entity],
+    )
+
+
+@pytest.fixture(scope='session')
+def infinite_feed(infinite_feed_row: InfiniteFeedRow) -> InfiniteFeed:
+    return InfiniteFeed(
+        batch_number=TestInfiniteFeed.batch_number,
+        has_next_batch=TestInfiniteFeed.has_next_batch,
+        rows=[infinite_feed_row],
+        pumpkin=TestInfiniteFeed.pumpkin,
+    )
+
+
+@pytest.fixture(scope='session')
+def top_by_genre(album: Album, metatag_artist_entry: MetatagArtistEntry, pager: Pager, track: Track) -> TopByGenre:
+    return TopByGenre(
+        genre=TestTopByGenre.genre,
+        pager=pager,
+        albums=[album],
+        artists=[metatag_artist_entry],
+        tracks=[track],
+    )
+
+
+@pytest.fixture(scope='session')
+def track_filter() -> TrackFilter:
+    return TrackFilter(
+        id=TestTrackFilter.id,
+        name=TestTrackFilter.name,
+        tracks=TestTrackFilter.tracks,
+    )
+
+
+@pytest.fixture(scope='session')
+def track_filters(track_filter: TrackFilter) -> TrackFilters:
+    return TrackFilters(
+        filters=[track_filter],
+    )
+
+
+@pytest.fixture(scope='session')
+def feed_promotion_playlist(playlist: Playlist) -> FeedPromotionPlaylist:
+    return FeedPromotionPlaylist(
+        playlist=playlist,
+    )
+
+
+@pytest.fixture(scope='session')
+def feed_promotion(
+    album: Album, artist: Artist, feed_promotion_playlist: FeedPromotionPlaylist, pager: Pager
+) -> FeedPromotion:
+    return FeedPromotion(
+        promo_id=TestFeedPromotion.promo_id,
+        title=TestFeedPromotion.title,
+        subtitle=TestFeedPromotion.subtitle,
+        heading=TestFeedPromotion.heading,
+        category=TestFeedPromotion.category,
+        title_url=TestFeedPromotion.title_url,
+        subtitle_url=TestFeedPromotion.subtitle_url,
+        description=TestFeedPromotion.description,
+        background=TestFeedPromotion.background,
+        image_position=TestFeedPromotion.image_position,
+        promotion_type=TestFeedPromotion.promotion_type,
+        start_date=TestFeedPromotion.start_date,
+        tags=TestFeedPromotion.tags,
+        pager=pager,
+        artists=[artist],
+        albums=[album],
+        playlists=[feed_promotion_playlist],
+    )
+
+
+@pytest.fixture(scope='session')
+def feed_wizard_genres(wizard_genre: WizardGenre) -> FeedWizardGenres:
+    return FeedWizardGenres(
+        genres=[wizard_genre],
+    )
+
+
+@pytest.fixture(scope='session')
+def feed_wizard_artists(artist: Artist) -> FeedWizardArtists:
+    return FeedWizardArtists(
+        artists=[artist],
+        liked_artists=TestFeedWizardArtists.liked_artists,
+    )
+
+
+@pytest.fixture(scope='session')
+def personal_top_artist(artist: Artist, chart_position: ChartPosition) -> PersonalTopArtist:
+    return PersonalTopArtist(
+        artist=artist,
+        listen_time_seconds=TestPersonalTopArtist.listen_time_seconds,
+        top=chart_position,
+    )
+
+
+@pytest.fixture(scope='session')
+def personal_top_artists(personal_top_artist: PersonalTopArtist) -> PersonalTopArtists:
+    return PersonalTopArtists(
+        artists=[personal_top_artist],
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel_resume_from() -> WheelResumeFrom:
+    return WheelResumeFrom(
+        track_id=TestWheelResumeFrom.track_id,
+        start_position_sec=TestWheelResumeFrom.start_position_sec,
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel_item_data(
+    album: Album,
+    artist: Artist,
+    cover: Cover,
+    skeleton_view_all_action: SkeletonViewAllAction,
+    wave: Wave,
+    wave_agent: WaveAgent,
+    wheel_resume_from: WheelResumeFrom,
+) -> WheelItemData:
+    return WheelItemData(
+        id=TestWheelItemData.id,
+        title=TestWheelItemData.title,
+        description=TestWheelItemData.description,
+        wave=wave,
+        agent=wave_agent,
+        album=album,
+        artists=[artist],
+        resume_from=wheel_resume_from,
+        action=skeleton_view_all_action,
+        cover=cover,
+        color=TestWheelItemData.color,
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel_item(wheel_item_data: WheelItemData) -> WheelItem:
+    return WheelItem(
+        id=TestWheelItem.id,
+        type=TestWheelItem.type,
+        style=TestWheelItem.style,
+        description=TestWheelItem.description,
+        data=wheel_item_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel(wheel_item: WheelItem) -> Wheel:
+    return Wheel(
+        wheel_id=TestWheel.wheel_id,
+        items=[wheel_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel_context_data() -> WheelContextData:
+    return WheelContextData(
+        id=TestWheelContextData.id,
+        playlist_uuid=TestWheelContextData.playlist_uuid,
+        seeds=TestWheelContextData.seeds,
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel_context(wheel_context_data: WheelContextData) -> WheelContext:
+    return WheelContext(
+        type=TestWheelContext.type,
+        data=wheel_context_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel_feedback_item() -> WheelFeedbackItem:
+    return WheelFeedbackItem(
+        type=TestWheelFeedbackItem.type,
+        id=TestWheelFeedbackItem.id,
+    )
+
+
+@pytest.fixture(scope='session')
+def wheel_feedback(wheel_feedback_item: WheelFeedbackItem) -> WheelFeedback:
+    return WheelFeedback(
+        wheel_id=TestWheelFeedback.wheel_id,
+        timestamp=TestWheelFeedback.timestamp,
+        event_type=TestWheelFeedback.event_type,
+        item=wheel_feedback_item,
+        position=TestWheelFeedback.position,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_logos() -> RecapLogos:
+    return RecapLogos(
+        card=TestRecapLogos.card,
+        portrait=TestRecapLogos.portrait,
+        landscape=TestRecapLogos.landscape,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_background() -> RecapBackground:
+    return RecapBackground(
+        bg_image_url=TestRecapBackground.bg_image_url,
+        video_url=TestRecapBackground.video_url,
+        video_id=TestRecapBackground.video_id,
+        first_frame_thumb_hash=TestRecapBackground.first_frame_thumb_hash,
+        first_frame_video_url=TestRecapBackground.first_frame_video_url,
+        last_frame_video_url=TestRecapBackground.last_frame_video_url,
+        with_sound=TestRecapBackground.with_sound,
+        with_personal_color=TestRecapBackground.with_personal_color,
+        video_loop_enabled=TestRecapBackground.video_loop_enabled,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_meta() -> RecapMeta:
+    return RecapMeta(
+        color=TestRecapMeta.color,
+        animation_delay=TestRecapMeta.animation_delay,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_button_data(skeleton_view_all_action: SkeletonViewAllAction) -> RecapButtonData:
+    return RecapButtonData(
+        title=TestRecapButtonData.title,
+        message=TestRecapButtonData.message,
+        action=skeleton_view_all_action,
+        bg_color=TestRecapButtonData.bg_color,
+        title_color=TestRecapButtonData.title_color,
+        button_color=TestRecapButtonData.button_color,
+        text_color=TestRecapButtonData.text_color,
+        image_url=TestRecapButtonData.image_url,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_button(recap_button_data: RecapButtonData) -> RecapButton:
+    return RecapButton(
+        type=TestRecapButton.type,
+        data=recap_button_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_disclaimer() -> RecapDisclaimer:
+    return RecapDisclaimer(
+        text=TestRecapDisclaimer.text,
+        text_color=TestRecapDisclaimer.text_color,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_margin() -> RecapMargin:
+    return RecapMargin(
+        left=TestRecapMargin.left,
+        right=TestRecapMargin.right,
+        top=TestRecapMargin.top,
+        bottom=TestRecapMargin.bottom,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_font_size() -> RecapFontSize:
+    return RecapFontSize(
+        type=TestRecapFontSize.type,
+        value=TestRecapFontSize.value,
+        min=TestRecapFontSize.min,
+        max=TestRecapFontSize.max,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_text_style(recap_font_size: RecapFontSize) -> RecapTextStyle:
+    return RecapTextStyle(
+        font=TestRecapTextStyle.font,
+        font_size=recap_font_size,
+        line_height_multiplier=TestRecapTextStyle.line_height_multiplier,
+        text_align=TestRecapTextStyle.text_align,
+        color=TestRecapTextStyle.color,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_size() -> RecapSize:
+    return RecapSize(
+        type=TestRecapSize.type,
+        width=TestRecapSize.width,
+        height=TestRecapSize.height,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_image() -> RecapImage:
+    return RecapImage(
+        type=TestRecapImage.type,
+        cover=TestRecapImage.cover,
+        cover_mask=TestRecapImage.cover_mask,
+        cover_background=TestRecapImage.cover_background,
+        shape=TestRecapImage.shape,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_block(
+    recap_image: RecapImage, recap_margin: RecapMargin, recap_size: RecapSize, recap_text_style: RecapTextStyle
+) -> RecapBlock:
+    return RecapBlock(
+        type=TestRecapBlock.type,
+        text=TestRecapBlock.text,
+        max_lines=TestRecapBlock.max_lines,
+        text_style=recap_text_style,
+        value=TestRecapBlock.value,
+        image=recap_image,
+        images=[recap_image],
+        size=recap_size,
+        scale_type=TestRecapBlock.scale_type,
+        horizontal_alignment=TestRecapBlock.horizontal_alignment,
+        margin=recap_margin,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_layout() -> RecapLayout:
+    return RecapLayout(
+        type=TestRecapLayout.type,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_stats_item(recap_image: RecapImage) -> RecapStatsItem:
+    return RecapStatsItem(
+        title=TestRecapStatsItem.title,
+        subtitle=TestRecapStatsItem.subtitle,
+        image=recap_image,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_text() -> RecapText:
+    return RecapText(
+        title=TestRecapText.title,
+        subtitle=TestRecapText.subtitle,
+        size=TestRecapText.size,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_rectangle() -> RecapRectangle:
+    return RecapRectangle(
+        x=TestRecapRectangle.x,
+        y=TestRecapRectangle.y,
+        z=TestRecapRectangle.z,
+        width=TestRecapRectangle.width,
+        height=TestRecapRectangle.height,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_collage_image(recap_image: RecapImage, recap_rectangle: RecapRectangle) -> RecapCollageImage:
+    return RecapCollageImage(
+        rectangle=recap_rectangle,
+        image=recap_image,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_content_data(
+    recap_block: RecapBlock,
+    recap_collage_image: RecapCollageImage,
+    recap_image: RecapImage,
+    recap_layout: RecapLayout,
+    recap_stats_item: RecapStatsItem,
+    recap_text: RecapText,
+) -> RecapContentData:
+    return RecapContentData(
+        vertical_alignment=TestRecapContentData.vertical_alignment,
+        blocks=[recap_block],
+        title=TestRecapContentData.title,
+        subtitle=TestRecapContentData.subtitle,
+        image=recap_image,
+        overlay_image=TestRecapContentData.overlay_image,
+        header=TestRecapContentData.header,
+        layout=recap_layout,
+        show_order=TestRecapContentData.show_order,
+        items=[recap_stats_item],
+        texts=[recap_text],
+        images=[recap_collage_image],
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_content(recap_content_data: RecapContentData, recap_disclaimer: RecapDisclaimer) -> RecapContent:
+    return RecapContent(
+        type=TestRecapContent.type,
+        data=recap_content_data,
+        disclaimer=recap_disclaimer,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_animation() -> RecapAnimation:
+    return RecapAnimation(
+        type=TestRecapAnimation.type,
+        delay_ms=TestRecapAnimation.delay_ms,
+        duration_ms=TestRecapAnimation.duration_ms,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_video() -> RecapVideo:
+    return RecapVideo(
+        type=TestRecapVideo.type,
+        from_ms=TestRecapVideo.from_ms,
+        to_ms=TestRecapVideo.to_ms,
+        position_ms=TestRecapVideo.position_ms,
+        start_image_url=TestRecapVideo.start_image_url,
+        end_image_url=TestRecapVideo.end_image_url,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_user_action() -> RecapUserAction:
+    return RecapUserAction(
+        type=TestRecapUserAction.type,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_user_actions(recap_user_action: RecapUserAction) -> RecapUserActions:
+    return RecapUserActions(
+        forward=recap_user_action,
+        backward=recap_user_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_backward_entry(recap_animation: RecapAnimation, recap_video: RecapVideo) -> RecapBackwardEntry:
+    return RecapBackwardEntry(
+        type=TestRecapBackwardEntry.type,
+        animation=recap_animation,
+        video=recap_video,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_state(
+    recap_animation: RecapAnimation,
+    recap_background: RecapBackground,
+    recap_backward_entry: RecapBackwardEntry,
+    recap_user_actions: RecapUserActions,
+    recap_video: RecapVideo,
+) -> RecapState:
+    return RecapState(
+        id=TestRecapState.id,
+        type=TestRecapState.type,
+        advance=TestRecapState.advance,
+        progress_percent=TestRecapState.progress_percent,
+        button_hidden=TestRecapState.button_hidden,
+        animation=recap_animation,
+        video=recap_video,
+        background=recap_background,
+        backward_entry=recap_backward_entry,
+        user_actions_during_transition=recap_user_actions,
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_slide(
+    recap_background: RecapBackground,
+    recap_button: RecapButton,
+    recap_content: RecapContent,
+    recap_meta: RecapMeta,
+    recap_state: RecapState,
+    trailer_info: TrailerInfo,
+) -> RecapSlide:
+    return RecapSlide(
+        id=TestRecapSlide.id,
+        background=recap_background,
+        promo_logo=TestRecapSlide.promo_logo,
+        button=recap_button,
+        content=recap_content,
+        trailer=trailer_info,
+        stop_trailer_on_enter=TestRecapSlide.stop_trailer_on_enter,
+        meta=recap_meta,
+        states=[recap_state],
+    )
+
+
+@pytest.fixture(scope='session')
+def recap_slides(recap_logos: RecapLogos, recap_slide: RecapSlide) -> RecapSlides:
+    return RecapSlides(
+        logo=TestRecapSlides.logo,
+        logos=recap_logos,
+        is_stories=TestRecapSlides.is_stories,
+        slides=[recap_slide],
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_album() -> PromoAlbum:
+    return PromoAlbum(
+        active=TestPromoAlbum.active,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_card_action() -> WordsCardAction:
+    return WordsCardAction(
+        title=TestWordsCardAction.title,
+        link=TestWordsCardAction.link,
+        weblink=TestWordsCardAction.weblink,
+        deeplink=TestWordsCardAction.deeplink,
+        view_browser=TestWordsCardAction.view_browser,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_card_source(words_action_payload: WordsActionPayload) -> WordsCardSource:
+    return WordsCardSource(
+        title=TestWordsCardSource.title,
+        url=TestWordsCardSource.url,
+        favicon_url=TestWordsCardSource.favicon_url,
+        view_browser=TestWordsCardSource.view_browser,
+        payload=words_action_payload,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_analytic_payload() -> WordsAnalyticPayload:
+    return WordsAnalyticPayload(
+        object_type=TestWordsAnalyticPayload.object_type,
+        object_id=TestWordsAnalyticPayload.object_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_card(
+    words_analytic_payload: WordsAnalyticPayload, words_card_action: WordsCardAction, words_card_source: WordsCardSource
+) -> WordsCard:
+    return WordsCard(
+        id=TestWordsCard.id,
+        text=TestWordsCard.text,
+        tags=TestWordsCard.tags,
+        action=words_card_action,
+        actions=[words_card_source],
+        sources=[words_card_source],
+        big_card_ids=TestWordsCard.big_card_ids,
+        analytic_payload=words_analytic_payload,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_card_entry(words_card: WordsCard) -> WordsCardEntry:
+    return WordsCardEntry(
+        card=words_card,
+        feedback_state=TestWordsCardEntry.feedback_state,
+    )
+
+
+@pytest.fixture(scope='session')
+def track_words_cards(words_card_entry: WordsCardEntry) -> TrackWordsCards:
+    return TrackWordsCards(
+        id=TestTrackWordsCards.id,
+        type=TestTrackWordsCards.type,
+        cards=[words_card_entry],
+    )
+
+
+@pytest.fixture(scope='session')
+def words_viewed_big_card() -> WordsViewedBigCard:
+    return WordsViewedBigCard(
+        card_id=TestWordsViewedBigCard.card_id,
+        big_card_ids=TestWordsViewedBigCard.big_card_ids,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_card_feedback() -> WordsCardFeedback:
+    return WordsCardFeedback(
+        id=TestWordsCardFeedback.id,
+        big_card_id=TestWordsCardFeedback.big_card_id,
+        feedback_state=TestWordsCardFeedback.feedback_state,
     )
 
 
@@ -4074,4 +4911,247 @@ def non_music_about(
 def non_music_episode_about() -> NonMusicEpisodeAbout:
     return NonMusicEpisodeAbout(
         short_description=TestNonMusicEpisodeAbout.short_description,
+    )
+
+
+@pytest.fixture(scope='session')
+def feed_wizard_entry_block(artist: Artist) -> FeedWizardEntryBlock:
+    return FeedWizardEntryBlock(
+        title=TestFeedWizardEntryBlock.title,
+        description=TestFeedWizardEntryBlock.description,
+        artists=[artist],
+        need_to_pass_wizard=TestFeedWizardEntryBlock.need_to_pass_wizard,
+    )
+
+
+@pytest.fixture(scope='session')
+def promotion_preview(promotion: Promotion) -> PromotionPreview:
+    return PromotionPreview(
+        data=promotion,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_impression() -> PromoImpression:
+    return PromoImpression(
+        url=TestPromoImpression.url,
+        time_ms=TestPromoImpression.time_ms,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_utm() -> PromoUtm:
+    return PromoUtm(
+        utm_source=TestPromoUtm.utm_source,
+        utm_medium=TestPromoUtm.utm_medium,
+        utm_campaign=TestPromoUtm.utm_campaign,
+        utm_group=TestPromoUtm.utm_group,
+        utm_content=TestPromoUtm.utm_content,
+        utm_term=TestPromoUtm.utm_term,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_playback_params(promo_utm: PromoUtm) -> PromoPlaybackParams:
+    return PromoPlaybackParams(
+        yclid=TestPromoPlaybackParams.yclid,
+        utm=promo_utm,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_banner_reporting() -> PromoBannerReporting:
+    return PromoBannerReporting(
+        click_url=TestPromoBannerReporting.click_url,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_banner(
+    album: Album,
+    artist: Artist,
+    cover: Cover,
+    promo_banner_reporting: PromoBannerReporting,
+    promo_impression: PromoImpression,
+    promo_playback_params: PromoPlaybackParams,
+) -> PromoBanner:
+    return PromoBanner(
+        album=album,
+        artists=[artist],
+        cover=cover,
+        cover_content_mode=TestPromoBanner.cover_content_mode,
+        advertiser_artist_id=TestPromoBanner.advertiser_artist_id,
+        playback_params=promo_playback_params,
+        reporting=promo_banner_reporting,
+        ad_impressions=promo_impression,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_banners_reporting(promo_impression: PromoImpression) -> PromoBannersReporting:
+    return PromoBannersReporting(
+        block_render=promo_impression,
+        block_impression=promo_impression,
+        ad_impressions=promo_impression,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_banners(promo_banner: PromoBanner, promo_banners_reporting: PromoBannersReporting) -> PromoBanners:
+    return PromoBanners(
+        album_banners=[promo_banner],
+        reporting=promo_banners_reporting,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_card_wave() -> PromoCardWave:
+    return PromoCardWave(
+        title=TestPromoCardWave.title,
+        station=TestPromoCardWave.station,
+        image_url=TestPromoCardWave.image_url,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_card_button() -> PromoCardButton:
+    return PromoCardButton(
+        title=TestPromoCardButton.title,
+        cover_url=TestPromoCardButton.cover_url,
+        deeplink=TestPromoCardButton.deeplink,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_card(promo_card_button: PromoCardButton, promo_card_wave: PromoCardWave) -> PromoCard:
+    return PromoCard(
+        cover_type=TestPromoCard.cover_type,
+        background_image_url=TestPromoCard.background_image_url,
+        background_image_description=TestPromoCard.background_image_description,
+        button_accent_color=TestPromoCard.button_accent_color,
+        custom_wave=promo_card_wave,
+        action_button=promo_card_button,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_cards(promo_card: PromoCard) -> PromoCards:
+    return PromoCards(
+        cards=[promo_card],
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer_track() -> PlayerInformerTrack:
+    return PlayerInformerTrack(
+        track_id=TestPlayerInformerTrack.track_id,
+        artist_ids=TestPlayerInformerTrack.artist_ids,
+        album_id=TestPlayerInformerTrack.album_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer_image() -> PlayerInformerImage:
+    return PlayerInformerImage(
+        url=TestPlayerInformerImage.url,
+        is_tintable=TestPlayerInformerImage.is_tintable,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer_data(player_informer_image: PlayerInformerImage) -> PlayerInformerData:
+    return PlayerInformerData(
+        text=TestPlayerInformerData.text,
+        link_url=TestPlayerInformerData.link_url,
+        image=player_informer_image,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer_concert(concert: Concert) -> PlayerInformerConcert:
+    return PlayerInformerConcert(
+        concert=concert,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer_donation(artist_donation_goal: ArtistDonationGoal) -> PlayerInformerDonation:
+    return PlayerInformerDonation(
+        artist_id=TestPlayerInformerDonation.artist_id,
+        tip_url=TestPlayerInformerDonation.tip_url,
+        goal=artist_donation_goal,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer(
+    player_informer_concert: PlayerInformerConcert,
+    player_informer_data: PlayerInformerData,
+    player_informer_donation: PlayerInformerDonation,
+) -> PlayerInformer:
+    return PlayerInformer(
+        type=TestPlayerInformer.type,
+        informer_data=player_informer_data,
+        concert_data=player_informer_concert,
+        donation_data=player_informer_donation,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer_analytics() -> PlayerInformerAnalytics:
+    return PlayerInformerAnalytics(
+        segment=TestPlayerInformerAnalytics.segment,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informer_entry(
+    player_informer: PlayerInformer, player_informer_analytics: PlayerInformerAnalytics
+) -> PlayerInformerEntry:
+    return PlayerInformerEntry(
+        index_in_batch=TestPlayerInformerEntry.index_in_batch,
+        artist_id=TestPlayerInformerEntry.artist_id,
+        informer=player_informer,
+        error=TestPlayerInformerEntry.error,
+        analytics_payload=player_informer_analytics,
+    )
+
+
+@pytest.fixture(scope='session')
+def player_informers(player_informer_entry: PlayerInformerEntry) -> PlayerInformers:
+    return PlayerInformers(
+        informers=[player_informer_entry],
+    )
+
+
+@pytest.fixture(scope='session')
+def words_big_card(words_card_source: WordsCardSource) -> WordsBigCard:
+    return WordsBigCard(
+        id=TestWordsBigCard.id,
+        text=TestWordsBigCard.text,
+        actions=[words_card_source],
+    )
+
+
+@pytest.fixture(scope='session')
+def words_big_card_context() -> WordsBigCardContext:
+    return WordsBigCardContext(
+        big_card_id=TestWordsBigCardContext.big_card_id,
+        track_id=TestWordsBigCardContext.track_id,
+        card_id=TestWordsBigCardContext.card_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_action_payload_data() -> WordsActionPayloadData:
+    return WordsActionPayloadData(
+        replica_text=TestWordsActionPayloadData.replica_text,
+    )
+
+
+@pytest.fixture(scope='session')
+def words_action_payload(words_action_payload_data: WordsActionPayloadData) -> WordsActionPayload:
+    return WordsActionPayload(
+        type=TestWordsActionPayload.type,
+        data=words_action_payload_data,
     )

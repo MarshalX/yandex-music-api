@@ -122,6 +122,11 @@ from .test_experiment_detail import TestExperimentDetail
 from .test_experiment_detail_value import TestExperimentDetailValue
 from .test_experiments_details import TestExperimentsDetails
 from .test_fade import TestFade
+from .test_feed_promotion import TestFeedPromotion
+from .test_feed_promotion_playlist import TestFeedPromotionPlaylist
+from .test_feed_wizard_artists import TestFeedWizardArtists
+from .test_feed_wizard_entry_block import TestFeedWizardEntryBlock
+from .test_feed_wizard_genres import TestFeedWizardGenres
 from .test_file_download_info import TestFileDownloadInfo
 from .test_file_info import TestFileInfo
 from .test_file_info_batch import TestFileInfoBatch
@@ -135,6 +140,9 @@ from .test_genre import TestGenre
 from .test_icon import TestIcon
 from .test_id import TestId
 from .test_images import TestImages
+from .test_infinite_feed import TestInfiniteFeed
+from .test_infinite_feed_entity import TestInfiniteFeedEntity
+from .test_infinite_feed_row import TestInfiniteFeedRow
 from .test_invocation_info import TestInvocationInfo
 from .test_label import TestLabel
 from .test_label_albums import TestLabelAlbums
@@ -192,6 +200,8 @@ from .test_pager import TestPager
 from .test_passport_phone import TestPassportPhone
 from .test_permissions import TestPermissions
 from .test_personal_playlists_data import TestPersonalPlaylistsData
+from .test_personal_top_artist import TestPersonalTopArtist
+from .test_personal_top_artists import TestPersonalTopArtists
 from .test_pin import TestPin
 from .test_pin_data import TestPinData
 from .test_pins_list import TestPinsList
@@ -199,6 +209,15 @@ from .test_play import TestPlay
 from .test_play_context import TestPlayContext
 from .test_play_contexts_data import TestPlayContextsData
 from .test_play_counter import TestPlayCounter
+from .test_player_informer import TestPlayerInformer
+from .test_player_informer_analytics import TestPlayerInformerAnalytics
+from .test_player_informer_concert import TestPlayerInformerConcert
+from .test_player_informer_data import TestPlayerInformerData
+from .test_player_informer_donation import TestPlayerInformerDonation
+from .test_player_informer_entry import TestPlayerInformerEntry
+from .test_player_informer_image import TestPlayerInformerImage
+from .test_player_informer_track import TestPlayerInformerTrack
+from .test_player_informers import TestPlayerInformers
 from .test_playlist import TestPlaylist
 from .test_playlist_absence import TestPlaylistAbsence
 from .test_playlist_availability import TestPlaylistAvailability
@@ -212,11 +231,51 @@ from .test_poetry_lover_match import TestPoetryLoverMatch
 from .test_presaves import TestPresaves
 from .test_price import TestPrice
 from .test_product import TestProduct
+from .test_promo_album import TestPromoAlbum
+from .test_promo_banner import TestPromoBanner
+from .test_promo_banner_reporting import TestPromoBannerReporting
+from .test_promo_banners import TestPromoBanners
+from .test_promo_banners_reporting import TestPromoBannersReporting
+from .test_promo_card import TestPromoCard
+from .test_promo_card_button import TestPromoCardButton
+from .test_promo_card_wave import TestPromoCardWave
+from .test_promo_cards import TestPromoCards
+from .test_promo_impression import TestPromoImpression
+from .test_promo_playback_params import TestPromoPlaybackParams
+from .test_promo_utm import TestPromoUtm
 from .test_promotion import TestPromotion
+from .test_promotion_preview import TestPromotionPreview
 from .test_q2v_suggestion_feedback import TestQ2vSuggestionFeedback
 from .test_queue_item import TestQueueItem
 from .test_r128 import TestR128
 from .test_ratings import TestRatings
+from .test_recap_animation import TestRecapAnimation
+from .test_recap_background import TestRecapBackground
+from .test_recap_backward_entry import TestRecapBackwardEntry
+from .test_recap_block import TestRecapBlock
+from .test_recap_button import TestRecapButton
+from .test_recap_button_data import TestRecapButtonData
+from .test_recap_collage_image import TestRecapCollageImage
+from .test_recap_content import TestRecapContent
+from .test_recap_content_data import TestRecapContentData
+from .test_recap_disclaimer import TestRecapDisclaimer
+from .test_recap_font_size import TestRecapFontSize
+from .test_recap_image import TestRecapImage
+from .test_recap_layout import TestRecapLayout
+from .test_recap_logos import TestRecapLogos
+from .test_recap_margin import TestRecapMargin
+from .test_recap_meta import TestRecapMeta
+from .test_recap_rectangle import TestRecapRectangle
+from .test_recap_size import TestRecapSize
+from .test_recap_slide import TestRecapSlide
+from .test_recap_slides import TestRecapSlides
+from .test_recap_state import TestRecapState
+from .test_recap_stats_item import TestRecapStatsItem
+from .test_recap_text import TestRecapText
+from .test_recap_text_style import TestRecapTextStyle
+from .test_recap_user_action import TestRecapUserAction
+from .test_recap_user_actions import TestRecapUserActions
+from .test_recap_video import TestRecapVideo
 from .test_renewable_remainder import TestRenewableRemainder
 from .test_restrictions import TestRestrictions
 from .test_rotor_seed import TestRotorSeed
@@ -247,12 +306,18 @@ from .test_shot_data import TestShotData
 from .test_shot_type import TestShotType
 from .test_similar_entity_data import TestSimilarEntityData
 from .test_similar_entity_item import TestSimilarEntityItem
+from .test_skeleton import TestSkeleton
 from .test_skeleton_block import TestSkeletonBlock
 from .test_skeleton_block_data import TestSkeletonBlockData
+from .test_skeleton_show_condition import TestSkeletonShowCondition
 from .test_skeleton_source import TestSkeletonSource
 from .test_skeleton_tab import TestSkeletonTab
 from .test_skeleton_view_all_action import TestSkeletonViewAllAction
 from .test_smart_preview_params import TestSmartPreviewParams
+from .test_special_header import TestSpecialHeader
+from .test_special_header_button import TestSpecialHeaderButton
+from .test_special_header_doodle import TestSpecialHeaderDoodle
+from .test_special_header_theme import TestSpecialHeaderTheme
 from .test_station import TestStation
 from .test_station_data import TestStationData
 from .test_station_result import TestStationResult
@@ -263,8 +328,11 @@ from .test_subscription import TestSubscription
 from .test_suggestions import TestSuggestions
 from .test_tag import TestTag
 from .test_title import TestTitle
+from .test_top_by_genre import TestTopByGenre
 from .test_track import TestTrack
 from .test_track_availability import TestTrackAvailability
+from .test_track_filter import TestTrackFilter
+from .test_track_filters import TestTrackFilters
 from .test_track_full_info import TestTrackFullInfo
 from .test_track_id import TestTrackId
 from .test_track_lyrics import TestTrackLyrics
@@ -278,6 +346,7 @@ from .test_track_trailer import TestTrackTrailer
 from .test_track_v2 import TestTrackV2
 from .test_track_v2_error import TestTrackV2Error
 from .test_track_with_ads import TestTrackWithAds
+from .test_track_words_cards import TestTrackWordsCards
 from .test_tracks_availability import TestTracksAvailability
 from .test_tracks_v2 import TestTracksV2
 from .test_trailer_info import TestTrailerInfo
@@ -295,6 +364,26 @@ from .test_wave_colors import TestWaveColors
 from .test_wave_default_station import TestWaveDefaultStation
 from .test_wave_settings import TestWaveSettings
 from .test_wave_settings_block import TestWaveSettingsBlock
+from .test_wheel import TestWheel
+from .test_wheel_context import TestWheelContext
+from .test_wheel_context_data import TestWheelContextData
+from .test_wheel_feedback import TestWheelFeedback
+from .test_wheel_feedback_item import TestWheelFeedbackItem
+from .test_wheel_item import TestWheelItem
+from .test_wheel_item_data import TestWheelItemData
+from .test_wheel_resume_from import TestWheelResumeFrom
+from .test_wizard_genre import TestWizardGenre
+from .test_words_action_payload import TestWordsActionPayload
+from .test_words_action_payload_data import TestWordsActionPayloadData
+from .test_words_analytic_payload import TestWordsAnalyticPayload
+from .test_words_big_card import TestWordsBigCard
+from .test_words_big_card_context import TestWordsBigCardContext
+from .test_words_card import TestWordsCard
+from .test_words_card_action import TestWordsCardAction
+from .test_words_card_entry import TestWordsCardEntry
+from .test_words_card_feedback import TestWordsCardFeedback
+from .test_words_card_source import TestWordsCardSource
+from .test_words_viewed_big_card import TestWordsViewedBigCard
 
 __all__ = [
     'TestAccount',
@@ -421,6 +510,11 @@ __all__ = [
     'TestExperimentDetailValue',
     'TestExperimentsDetails',
     'TestFade',
+    'TestFeedPromotion',
+    'TestFeedPromotionPlaylist',
+    'TestFeedWizardArtists',
+    'TestFeedWizardEntryBlock',
+    'TestFeedWizardGenres',
     'TestFileDownloadInfo',
     'TestFileInfo',
     'TestFileInfoBatch',
@@ -434,6 +528,9 @@ __all__ = [
     'TestIcon',
     'TestId',
     'TestImages',
+    'TestInfiniteFeed',
+    'TestInfiniteFeedEntity',
+    'TestInfiniteFeedRow',
     'TestInvocationInfo',
     'TestLabel',
     'TestLabelAlbums',
@@ -491,6 +588,8 @@ __all__ = [
     'TestPassportPhone',
     'TestPermissions',
     'TestPersonalPlaylistsData',
+    'TestPersonalTopArtist',
+    'TestPersonalTopArtists',
     'TestPin',
     'TestPinData',
     'TestPinsList',
@@ -498,6 +597,15 @@ __all__ = [
     'TestPlayContext',
     'TestPlayContextsData',
     'TestPlayCounter',
+    'TestPlayerInformer',
+    'TestPlayerInformerAnalytics',
+    'TestPlayerInformerConcert',
+    'TestPlayerInformerData',
+    'TestPlayerInformerDonation',
+    'TestPlayerInformerEntry',
+    'TestPlayerInformerImage',
+    'TestPlayerInformerTrack',
+    'TestPlayerInformers',
     'TestPlaylist',
     'TestPlaylistAbsence',
     'TestPlaylistAvailability',
@@ -511,11 +619,51 @@ __all__ = [
     'TestPresaves',
     'TestPrice',
     'TestProduct',
+    'TestPromoAlbum',
+    'TestPromoBanner',
+    'TestPromoBannerReporting',
+    'TestPromoBanners',
+    'TestPromoBannersReporting',
+    'TestPromoCard',
+    'TestPromoCardButton',
+    'TestPromoCardWave',
+    'TestPromoCards',
+    'TestPromoImpression',
+    'TestPromoPlaybackParams',
+    'TestPromoUtm',
     'TestPromotion',
+    'TestPromotionPreview',
     'TestQ2vSuggestionFeedback',
     'TestQueueItem',
     'TestR128',
     'TestRatings',
+    'TestRecapAnimation',
+    'TestRecapBackground',
+    'TestRecapBackwardEntry',
+    'TestRecapBlock',
+    'TestRecapButton',
+    'TestRecapButtonData',
+    'TestRecapCollageImage',
+    'TestRecapContent',
+    'TestRecapContentData',
+    'TestRecapDisclaimer',
+    'TestRecapFontSize',
+    'TestRecapImage',
+    'TestRecapLayout',
+    'TestRecapLogos',
+    'TestRecapMargin',
+    'TestRecapMeta',
+    'TestRecapRectangle',
+    'TestRecapSize',
+    'TestRecapSlide',
+    'TestRecapSlides',
+    'TestRecapState',
+    'TestRecapStatsItem',
+    'TestRecapText',
+    'TestRecapTextStyle',
+    'TestRecapUserAction',
+    'TestRecapUserActions',
+    'TestRecapVideo',
     'TestRenewableRemainder',
     'TestRestrictions',
     'TestRotorSeed',
@@ -546,12 +694,18 @@ __all__ = [
     'TestShotType',
     'TestSimilarEntityData',
     'TestSimilarEntityItem',
+    'TestSkeleton',
     'TestSkeletonBlock',
     'TestSkeletonBlockData',
+    'TestSkeletonShowCondition',
     'TestSkeletonSource',
     'TestSkeletonTab',
     'TestSkeletonViewAllAction',
     'TestSmartPreviewParams',
+    'TestSpecialHeader',
+    'TestSpecialHeaderButton',
+    'TestSpecialHeaderDoodle',
+    'TestSpecialHeaderTheme',
     'TestStation',
     'TestStationData',
     'TestStationResult',
@@ -562,8 +716,11 @@ __all__ = [
     'TestSuggestions',
     'TestTag',
     'TestTitle',
+    'TestTopByGenre',
     'TestTrack',
     'TestTrackAvailability',
+    'TestTrackFilter',
+    'TestTrackFilters',
     'TestTrackFullInfo',
     'TestTrackId',
     'TestTrackLyrics',
@@ -577,6 +734,7 @@ __all__ = [
     'TestTrackV2',
     'TestTrackV2Error',
     'TestTrackWithAds',
+    'TestTrackWordsCards',
     'TestTracksAvailability',
     'TestTracksV2',
     'TestTrailerInfo',
@@ -594,4 +752,24 @@ __all__ = [
     'TestWaveDefaultStation',
     'TestWaveSettings',
     'TestWaveSettingsBlock',
+    'TestWheel',
+    'TestWheelContext',
+    'TestWheelContextData',
+    'TestWheelFeedback',
+    'TestWheelFeedbackItem',
+    'TestWheelItem',
+    'TestWheelItemData',
+    'TestWheelResumeFrom',
+    'TestWizardGenre',
+    'TestWordsActionPayload',
+    'TestWordsActionPayloadData',
+    'TestWordsAnalyticPayload',
+    'TestWordsBigCard',
+    'TestWordsBigCardContext',
+    'TestWordsCard',
+    'TestWordsCardAction',
+    'TestWordsCardEntry',
+    'TestWordsCardFeedback',
+    'TestWordsCardSource',
+    'TestWordsViewedBigCard',
 ]

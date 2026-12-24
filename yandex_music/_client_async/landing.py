@@ -1,6 +1,24 @@
 from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union
 
-from yandex_music import ChartInfo, Feed, Genre, Landing, LandingList, TagResult
+from yandex_music import (
+    ChartInfo,
+    Feed,
+    FeedPromotion,
+    FeedWizardArtists,
+    FeedWizardEntryBlock,
+    FeedWizardGenres,
+    Genre,
+    InfiniteFeed,
+    Landing,
+    LandingItems,
+    LandingList,
+    PersonalTopArtists,
+    PromotionPreview,
+    Skeleton,
+    SpecialHeader,
+    TagResult,
+    TopByGenre,
+)
 from yandex_music._client_async import log
 from yandex_music._client_base import ClientBase, is_dict
 
@@ -78,11 +96,9 @@ class LandingMixin(ClientBase):
             :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
         """
         url = f'{self.base_url}/landing3'
-        params: Dict[str, Any] = {'blocks': blocks, 'eitherUserId': '10254713668400548221'}
+        params: Dict[str, Any] = {'blocks': blocks}
 
         result = await self._request.get(url, params, *args, **kwargs)
-        # TODO(MarshalX): что тут делает константа с чьим-то User ID
-        #  https://github.com/MarshalX/yandex-music-api/issues/553
 
         return Landing.de_json(result, self)
 
@@ -221,6 +237,494 @@ class LandingMixin(ClientBase):
 
         return TagResult.de_json(result, self)
 
+    @log
+    async def landing_block_entities(
+        self,
+        block_id: str,
+        page: int = 0,
+        page_size: int = 20,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[LandingItems]:
+        """Получение содержимого блока лендинга.
+
+        Note:
+            Уникальные идентификаторы блоков находятся в скелетоне лендинга. Не все блоки поддерживают этот запрос.
+
+        Args:
+            block_id (:obj:`str`): Уникальный идентификатор блока.
+            page (:obj:`int`, optional): Номер страницы.
+            page_size (:obj:`int`, optional): Количество элементов на странице.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.LandingItems` | :obj:`None`: Содержимое блока или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/landing/block/{block_id}/entities'
+
+        params: Dict[str, Any] = {'page': page, 'pageSize': page_size}
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return LandingItems.de_json(result, self)
+
+    @log
+    async def landing_skeleton(
+        self,
+        skeleton_id: str = 'main',
+        show_wizard: Optional[bool] = None,
+        locations: Optional[str] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[Skeleton]:
+        """Получение скелетона страницы.
+
+        Note:
+            Известные значения `skeleton_id`: `main`, `main_nologin`, `web_main`, `web_collection`, `non_music`, `kids`,
+            `concerts`, `concert_page`, `artist_web`, `Search`.
+
+        Args:
+            skeleton_id (:obj:`str`, optional): Уникальный идентификатор скелетона.
+            show_wizard (:obj:`bool`, optional): Показывать ли блок выбора любимых исполнителей.
+            locations (:obj:`str`, optional): Места показа.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.Skeleton` | :obj:`None`: Скелетон или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/landing/skeleton/{skeleton_id}'
+
+        params: Dict[str, Any] = {}
+        if show_wizard is not None:
+            params['showWizard'] = str(show_wizard).lower()
+        if locations is not None:
+            params['locations'] = locations
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return Skeleton.de_json(result, self)
+
+    @log
+    async def landing_special_header(
+        self,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[SpecialHeader]:
+        """Получение особой шапки лендинга.
+
+        Note:
+            Когда шапки нет, API возвращает пустой объект, а метод :obj:`None`.
+
+            Поля модели могут отличаться от описанных.
+
+        Args:
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.SpecialHeader` | :obj:`None`: Шапка лендинга или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/landing/special-header'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return SpecialHeader.de_json(result, self)
+
+    @log
+    async def infinite_feed(
+        self,
+        batch_number: int = 0,
+        landing_type: Optional[str] = None,
+        supported_blocks: str = 'generic',
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[InfiniteFeed]:
+        """Получение партии бесконечной ленты.
+
+        Args:
+            batch_number (:obj:`int`, optional): Номер партии.
+            landing_type (:obj:`str`, optional): Тип лендинга.
+            supported_blocks (:obj:`str`, optional): Поддерживаемые блоки.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.InfiniteFeed` | :obj:`None`: Партия ленты или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/infinite-feed'
+
+        params: Dict[str, Any] = {'batchNumber': batch_number, 'supportedBlocks': supported_blocks}
+        if landing_type is not None:
+            params['landingType'] = landing_type
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return InfiniteFeed.de_json(result, self)
+
+    @log
+    async def top_by_genre(
+        self,
+        category: str,
+        genre: str,
+        period: str = 'week',
+        page: int = 0,
+        page_size: int = 20,
+        popular_tracks_per_artist: Optional[int] = None,
+        chart_region: Optional[str] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[TopByGenre]:
+        """Получение популярного в жанре.
+
+        Note:
+            Известные значения `category`: `albums`, `artists`, `tracks`.
+
+            Известные значения `period`: `week`, `month`.
+
+        Args:
+            category (:obj:`str`): Категория.
+            genre (:obj:`str`): Уникальный идентификатор жанра.
+            period (:obj:`str`, optional): Период.
+            page (:obj:`int`, optional): Номер страницы.
+            page_size (:obj:`int`, optional): Количество элементов на странице.
+            popular_tracks_per_artist (:obj:`int`, optional): Количество популярных треков на исполнителя.
+            chart_region (:obj:`str`, optional): Регион чарта, например `russia`.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.TopByGenre` | :obj:`None`: Популярное в жанре или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/top/{category}'
+
+        params: Dict[str, Any] = {'genre': genre, 'period': period, 'page': page, 'pageSize': page_size}
+        if popular_tracks_per_artist is not None:
+            params['popularTracksPerArtist'] = popular_tracks_per_artist
+        if chart_region is not None:
+            params['chartRegion'] = chart_region
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return TopByGenre.de_json(result, self)
+
+    @log
+    async def feed_promotion(
+        self,
+        promo_id: str,
+        check_content: Optional[bool] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[FeedPromotion]:
+        """Получение промо из ленты.
+
+        Args:
+            promo_id (:obj:`str`): Уникальный идентификатор промо.
+            check_content (:obj:`bool`, optional): Проверять ли доступность содержимого.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FeedPromotion` | :obj:`None`: Промо или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/feed/promotions/{promo_id}'
+
+        params: Dict[str, Any] = {}
+        if check_content is not None:
+            params['checkContent'] = str(check_content).lower()
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return FeedPromotion.de_json(result, self)
+
+    @log
+    async def feed_wizard_genres(
+        self,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[FeedWizardGenres]:
+        """Получение жанров для выбора любимых исполнителей.
+
+        Args:
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FeedWizardGenres` | :obj:`None`: Жанры или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/feed/wizard2-new/get-genres'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return FeedWizardGenres.de_json(result, self)
+
+    @log
+    async def feed_wizard_artists(
+        self,
+        genre: str,
+        count_of_new_artists: int,
+        showed_artists: Optional[List[Union[str, int]]] = None,
+        liked_artists: Optional[List[Union[str, int]]] = None,
+        unliked_artists: Optional[List[Union[str, int]]] = None,
+        **kwargs: Any,
+    ) -> Optional[FeedWizardArtists]:
+        """Получение исполнителей жанра для выбора любимых.
+
+        Note:
+            Запрос может сохранить переданные отметки.
+
+            Структура ответа может отличаться от описанной.
+
+        Args:
+            genre (:obj:`str`): Уникальный идентификатор жанра.
+            count_of_new_artists (:obj:`int`): Количество новых исполнителей.
+            showed_artists (:obj:`list` из :obj:`str` | :obj:`int`, optional): Уникальные идентификаторы уже показанных
+                исполнителей.
+            liked_artists (:obj:`list` из :obj:`str` | :obj:`int`, optional): Уникальные идентификаторы понравившихся
+                исполнителей.
+            unliked_artists (:obj:`list` из :obj:`str` | :obj:`int`, optional): Уникальные идентификаторы исполнителей
+                со снятой отметкой.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FeedWizardArtists` | :obj:`None`: Исполнители или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/feed/wizard2-new/get-artists-by-genre'
+
+        body: Dict[str, Any] = {
+            'genre': genre,
+            'countOfNewArtists': count_of_new_artists,
+            'showedArtists': showed_artists if showed_artists is not None else [],
+            'likedArtists': liked_artists if liked_artists is not None else [],
+            'unlikedArtists': unliked_artists if unliked_artists is not None else [],
+        }
+
+        result = await self._request.post(url, json=body, **kwargs)
+
+        return FeedWizardArtists.de_json(result, self)
+
+    @log
+    async def feed_wizard_finish(
+        self,
+        genre: str,
+        liked_artists: List[Union[str, int]],
+        unliked_artists: Optional[List[Union[str, int]]] = None,
+        **kwargs: Any,
+    ) -> bool:
+        """Завершение выбора любимых исполнителей.
+
+        Note:
+            Структура ответа может отличаться от описанной.
+
+        Args:
+            genre (:obj:`str`): Уникальный идентификатор жанра.
+            liked_artists (:obj:`list` из :obj:`str` | :obj:`int`): Уникальные идентификаторы понравившихся
+                исполнителей.
+            unliked_artists (:obj:`list` из :obj:`str` | :obj:`int`, optional): Уникальные идентификаторы исполнителей
+                со снятой отметкой.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`bool`: :obj:`True`, если запрос выполнен без исключения. Тело ответа не используется.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/feed/wizard2-new/finish'
+
+        body: Dict[str, Any] = {
+            'genre': genre,
+            'likedArtists': liked_artists,
+            'unlikedArtists': unliked_artists if unliked_artists is not None else [],
+        }
+
+        _ = await self._request.post(url, json=body, **kwargs)
+
+        return True
+
+    @log
+    async def personal_top_artists(
+        self,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[PersonalTopArtists]:
+        """Получение личного топа исполнителей за месяц.
+
+        Note:
+            Структура элементов может отличаться от описанной.
+
+        Args:
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.PersonalTopArtists` | :obj:`None`: Топ исполнителей или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/personal/top/artists/month'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return PersonalTopArtists.de_json(result, self)
+
+    @log
+    async def landing_tag_block_entities(
+        self,
+        metatag_id: str,
+        block_type: str,
+        page: int = 0,
+        page_size: int = 20,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[LandingItems]:
+        """Получение содержимого блока метатега.
+
+        Note:
+            Известные значения для аргумента `block_type`: `meta_tag_new_albums`, `meta_tag_popular_playlists`,
+            `meta_tag_popular_artists`, `micro_genre_albums`, `micro_genre_top_artists`. На неизвестном типе сервер
+            разрывает соединение.
+
+            `page` и `page_size` могут не влиять на ответ.
+
+        Args:
+            metatag_id (:obj:`str`): Тег (например, `rock`) или уникальный идентификатор метатега. Для типов
+                `micro_genre_*` нужен микрожанр.
+            block_type (:obj:`str`): Тип блока.
+            page (:obj:`int`, optional): Номер страницы.
+            page_size (:obj:`int`, optional): Количество элементов на странице.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.LandingItems` | :obj:`None`: Содержимое блока или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/landing-blocks/entities/tag/{metatag_id}/block/{block_type}'
+
+        params: Dict[str, Any] = {'page': page, 'page-size': page_size}
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return LandingItems.de_json(result, self)
+
+    @log
+    async def landing_promo_preview(
+        self,
+        promo_id: str,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[PromotionPreview]:
+        """Получение предпросмотра промо.
+
+        Args:
+            promo_id (:obj:`str`): Уникальный идентификатор промо.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.PromotionPreview` | :obj:`None`: Предпросмотр промо или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/landing/promo/preview'
+
+        params: Dict[str, Any] = {'promoId': promo_id}
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return PromotionPreview.de_json(result, self)
+
+    @log
+    async def feed_wizard_entry_block(
+        self,
+        artist_ids: List[Union[str, int]],
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[FeedWizardEntryBlock]:
+        """Получение приглашения выбрать любимых исполнителей.
+
+        Args:
+            artist_ids (:obj:`list` из :obj:`str` | :obj:`int`): Уникальные идентификаторы исполнителей.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FeedWizardEntryBlock` | :obj:`None`: Приглашение или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/feed/wizard/entry-block'
+
+        params: Dict[str, Any] = {'artist-ids': ','.join(str(artist_id) for artist_id in artist_ids)}
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return FeedWizardEntryBlock.de_json(result, self)
+
+    @log
+    async def feed_playlist_seen(
+        self,
+        playlist_id: str,
+        *args: Any,
+        **kwargs: Any,
+    ) -> bool:
+        """Отметка плейлиста из ленты просмотренным.
+
+        Note:
+            Запрос меняет состояние аккаунта, хотя отправляется методом GET.
+
+            Структура ответа может отличаться от описанной.
+
+        Args:
+            playlist_id (:obj:`str`): Уникальный идентификатор плейлиста.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`bool`: :obj:`True`, если запрос выполнен без исключения. Тело ответа не используется.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/feed/playlists/seen'
+
+        params: Dict[str, Any] = {'playlistId': playlist_id}
+
+        _ = await self._request.get(url, params, *args, **kwargs)
+
+        return True
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`feed_wizard_is_passed`
@@ -229,3 +733,31 @@ class LandingMixin(ClientBase):
     newReleases = new_releases
     #: Псевдоним для :attr:`new_playlists`
     newPlaylists = new_playlists
+    #: Псевдоним для :attr:`landing_block_entities`
+    landingBlockEntities = landing_block_entities
+    #: Псевдоним для :attr:`landing_skeleton`
+    landingSkeleton = landing_skeleton
+    #: Псевдоним для :attr:`landing_special_header`
+    landingSpecialHeader = landing_special_header
+    #: Псевдоним для :attr:`infinite_feed`
+    infiniteFeed = infinite_feed
+    #: Псевдоним для :attr:`top_by_genre`
+    topByGenre = top_by_genre
+    #: Псевдоним для :attr:`feed_promotion`
+    feedPromotion = feed_promotion
+    #: Псевдоним для :attr:`feed_wizard_genres`
+    feedWizardGenres = feed_wizard_genres
+    #: Псевдоним для :attr:`feed_wizard_artists`
+    feedWizardArtists = feed_wizard_artists
+    #: Псевдоним для :attr:`feed_wizard_finish`
+    feedWizardFinish = feed_wizard_finish
+    #: Псевдоним для :attr:`personal_top_artists`
+    personalTopArtists = personal_top_artists
+    #: Псевдоним для :attr:`landing_tag_block_entities`
+    landingTagBlockEntities = landing_tag_block_entities
+    #: Псевдоним для :attr:`landing_promo_preview`
+    landingPromoPreview = landing_promo_preview
+    #: Псевдоним для :attr:`feed_wizard_entry_block`
+    feedWizardEntryBlock = feed_wizard_entry_block
+    #: Псевдоним для :attr:`feed_playlist_seen`
+    feedPlaylistSeen = feed_playlist_seen

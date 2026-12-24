@@ -4,7 +4,7 @@ from yandex_music import YandexMusicModel
 from yandex_music.utils import model
 
 if TYPE_CHECKING:
-    from yandex_music import ClientType
+    from yandex_music import ClientType, Cover, SkeletonBlock, SkeletonShowCondition
     from yandex_music.skeleton.skeleton_source import SkeletonSource
     from yandex_music.skeleton.skeleton_tab import SkeletonTab
     from yandex_music.skeleton.skeleton_view_all_action import SkeletonViewAllAction
@@ -25,6 +25,16 @@ class SkeletonBlockData(YandexMusicModel):
         title (:obj:`str`, optional): Заголовок блока.
         show_policy (:obj:`str`, optional): Политика отображения.
         view_all_action (:obj:`yandex_music.SkeletonViewAllAction`, optional): Действие «Показать все».
+        description (:obj:`str`, optional): Описание блока.
+        cover_style (:obj:`str`, optional): Стиль обложек.
+        anchor_id (:obj:`str`, optional): Уникальный идентификатор якоря.
+        banner_id (:obj:`str`, optional): Уникальный идентификатор баннера.
+        screen_id (:obj:`str`, optional): Уникальный идентификатор экрана.
+        size (:obj:`str`, optional): Размер блока.
+        show_condition (:obj:`yandex_music.SkeletonShowCondition`, optional): Условие показа блока.
+        blocks (:obj:`list` из :obj:`yandex_music.SkeletonBlock`, optional): Вложенные блоки.
+        playlist_type (:obj:`str`, optional): Тип плейлиста.
+        cover (:obj:`yandex_music.Cover`, optional): Обложка блока.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -34,6 +44,16 @@ class SkeletonBlockData(YandexMusicModel):
     title: Optional[str] = None
     show_policy: Optional[str] = None
     view_all_action: Optional['SkeletonViewAllAction'] = None
+    description: Optional[str] = None
+    cover_style: Optional[str] = None
+    anchor_id: Optional[str] = None
+    banner_id: Optional[str] = None
+    screen_id: Optional[str] = None
+    size: Optional[str] = None
+    show_condition: Optional['SkeletonShowCondition'] = None
+    blocks: Optional[List['SkeletonBlock']] = None
+    playlist_type: Optional[str] = None
+    cover: Optional['Cover'] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:
