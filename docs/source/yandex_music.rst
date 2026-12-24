@@ -23,6 +23,7 @@ yandex\_music
    yandex_music.metatag
    yandex_music.music_history
    yandex_music.pin
+   yandex_music.play
    yandex_music.playlist
    yandex_music.presave
    yandex_music.queue
@@ -30,6 +31,7 @@ yandex\_music
    yandex_music.search
    yandex_music.shot
    yandex_music.skeleton
+   yandex_music.stream_progress
    yandex_music.supplement
    yandex_music.track
    yandex_music.utils

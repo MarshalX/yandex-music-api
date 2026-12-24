@@ -2,18 +2,29 @@ from typing import TYPE_CHECKING, Any, List, Optional, Sequence, Union
 
 from yandex_music import (
     DownloadInfo,
+    FileDownloadInfo,
     FileInfo,
+    FileInfoBatch,
+    LyricView,
+    LyricViewsStatus,
+    Play,
     ShotEvent,
     SimilarTracks,
     Supplement,
     Track,
+    TrackAvailability,
     TrackFullInfo,
     TrackLyrics,
+    TracksAvailability,
+    TrackSimilarEntities,
+    TracksV2,
     TrackTrailer,
+    TrackV2,
 )
 from yandex_music._client_async import log
 from yandex_music._client_async._batch import _BatchMixin
-from yandex_music._client_base import is_dict, utc_now_iso
+from yandex_music._client_base import is_dict, to_str_list, utc_now_iso
+from yandex_music.utils.request_body import to_request_body
 from yandex_music.utils.sign_request import DESKTOP_CLIENT, get_file_info_sign, get_sign_request
 
 FILE_INFO_CODECS = ['flac', 'flac-mp4', 'aac-mp4', 'he-aac-mp4', 'aac', 'he-aac', 'mp3']
@@ -346,12 +357,13 @@ class TracksMixin(_BatchMixin):
 
         params = {
             'from': from_,
-            'prevTrackId': prev_track_id,
             'nextTrackId': next_track_id,
             'context': context,
             'contextItem': context_item,
             'types': types,
         }
+        if prev_track_id is not None:
+            params['prevTrackId'] = prev_track_id
 
         result = await self._request.get(url, params, *args, **kwargs)
 
@@ -403,6 +415,330 @@ class TracksMixin(_BatchMixin):
 
         return TrackFullInfo.de_json(result, self)
 
+    @log
+    async def tracks_file_info_batch(
+        self,
+        track_ids: Union[Sequence[Union[str, int]], int, str],
+        quality: str = 'lossless',
+        codecs: Optional[List[str]] = None,
+        transport: str = 'raw',
+        **kwargs: Any,
+    ) -> Optional[FileInfoBatch]:
+        """Получение информации о файлах нескольких треков одним запросом.
+
+        Note:
+            Аргументы работают так же, как в :meth:`tracks_file_info`.
+
+        Args:
+            track_ids (:obj:`str` | :obj:`int` | :obj:`list` из :obj:`str` | :obj:`list` из :obj:`int`): Уникальный
+                идентификатор трека или треков.
+            quality (:obj:`str`, optional): Качество.
+            codecs (:obj:`list` из :obj:`str`, optional): Допустимые кодеки. По умолчанию все известные.
+            transport (:obj:`str`, optional): Способ доставки файлов.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FileInfoBatch` | :obj:`None`: Информация о файлах треков.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/get-file-info/batch'
+
+        if codecs is None:
+            codecs = FILE_INFO_CODECS
+
+        joined_ids = ','.join(to_str_list(track_ids))
+        sign = get_file_info_sign(joined_ids, quality, codecs, transport)
+        params = {
+            'ts': sign.timestamp,
+            'trackIds': joined_ids,
+            'quality': quality,
+            'codecs': ','.join(codecs),
+            'transports': transport,
+            'sign': sign.value,
+        }
+
+        result = await self._request.get(
+            url, params=params, headers={'X-Yandex-Music-Client': DESKTOP_CLIENT}, **kwargs
+        )
+
+        return FileInfoBatch.de_json(result, self)
+
+    @log
+    async def tracks_availability(
+        self, track_ids: Union[Sequence[Union[str, int]], int, str], **kwargs: Any
+    ) -> Optional[TracksAvailability]:
+        """Проверка доступности треков.
+
+        Args:
+            track_ids (:obj:`str` | :obj:`int` | :obj:`list` из :obj:`str` | :obj:`list` из :obj:`int`): Уникальный
+                идентификатор трека или треков.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.TracksAvailability` | :obj:`None`: Доступность треков или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/availability/tracks'
+
+        params = {'trackIds': ','.join(to_str_list(track_ids))}
+
+        result = await self._request.post(url, params=params, **kwargs)
+
+        return TracksAvailability.de_json(result, self)
+
+    @log
+    async def plays(self, plays: Union[Play, Sequence[Play]], client_now: Optional[str] = None, **kwargs: Any) -> bool:
+        """Отправка событий прослушивания.
+
+        Note:
+            Современная замена :meth:`play_audio`. Если у события нет `timestamp`, подставляется `client_now`.
+
+        Args:
+            plays (:obj:`yandex_music.Play` | :obj:`list` из :obj:`yandex_music.Play`): Событие или события.
+            client_now (:obj:`str`, optional): Текущая дата и время клиента в формате ISO 8601.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`bool`: :obj:`True`, если запрос выполнен без исключения. Тело ответа не используется.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/plays'
+
+        if client_now is None or client_now == '':
+            client_now = utc_now_iso()
+
+        events = [plays] if isinstance(plays, Play) else plays
+        body = {'plays': [{'timestamp': client_now, **to_request_body(event)} for event in events]}
+
+        _ = await self._request.post(url, params={'clientNow': client_now}, json=body, **kwargs)
+
+        return True
+
+    @log
+    async def lyric_views(
+        self, views: Union[LyricView, Sequence[LyricView]], **kwargs: Any
+    ) -> Optional[LyricViewsStatus]:
+        """Отправка просмотров текста трека.
+
+        Args:
+            views (:obj:`yandex_music.LyricView` | :obj:`list` из :obj:`yandex_music.LyricView`): Просмотр или список.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.LyricViewsStatus` | :obj:`None`: Результат отправки или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/lyric-views'
+
+        items = [views] if isinstance(views, LyricView) else views
+        body = {'lyricViews': [to_request_body(view) for view in items]}
+
+        result = await self._request.post(url, json=body, **kwargs)
+
+        return LyricViewsStatus.de_json(result, self)
+
+    @log
+    async def tracks_file_info_v2(
+        self,
+        track_id: Union[str, int],
+        quality: str = 'lossless',
+        codecs: Optional[List[str]] = None,
+        transport: str = 'raw',
+        **kwargs: Any,
+    ) -> Optional[FileDownloadInfo]:
+        """Получение информации о файле трека через вторую версию маршрута.
+
+        Note:
+            Аргументы работают так же, как в :meth:`tracks_file_info`.
+
+        Args:
+            track_id (:obj:`str` | :obj:`int`): Уникальный идентификатор трека.
+            quality (:obj:`str`, optional): Качество.
+            codecs (:obj:`list` из :obj:`str`, optional): Допустимые кодеки. По умолчанию все известные.
+            transport (:obj:`str`, optional): Способ доставки файла.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FileDownloadInfo` | :obj:`None`: Информация для загрузки файла.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/resources/v2/file-info'
+
+        if codecs is None:
+            codecs = FILE_INFO_CODECS
+
+        sign = get_file_info_sign(track_id, quality, codecs, transport)
+        params = {
+            'ts': sign.timestamp,
+            'trackId': track_id,
+            'quality': quality,
+            'codecs': ','.join(codecs),
+            'transports': transport,
+            'sign': sign.value,
+        }
+
+        result = await self._request.get(
+            url, params=params, headers={'X-Yandex-Music-Client': DESKTOP_CLIENT}, **kwargs
+        )
+
+        return FileDownloadInfo.de_json(result, self)
+
+    @log
+    async def tracks_file_info_v2_batch(
+        self,
+        track_ids: Union[Sequence[Union[str, int]], int, str],
+        quality: str = 'lossless',
+        codecs: Optional[List[str]] = None,
+        transport: str = 'raw',
+        **kwargs: Any,
+    ) -> Optional[FileInfoBatch]:
+        """Получение информации о файлах нескольких треков через вторую версию маршрута.
+
+        Note:
+            Аргументы работают так же, как в :meth:`tracks_file_info`.
+
+        Args:
+            track_ids (:obj:`str` | :obj:`int` | :obj:`list` из :obj:`str` | :obj:`list` из :obj:`int`): Уникальный
+                идентификатор трека или треков.
+            quality (:obj:`str`, optional): Качество.
+            codecs (:obj:`list` из :obj:`str`, optional): Допустимые кодеки. По умолчанию все известные.
+            transport (:obj:`str`, optional): Способ доставки файлов.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.FileInfoBatch` | :obj:`None`: Информация о файлах треков.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/resources/v2/file-info/batch'
+
+        if codecs is None:
+            codecs = FILE_INFO_CODECS
+
+        joined_ids = ','.join(to_str_list(track_ids))
+        sign = get_file_info_sign(joined_ids, quality, codecs, transport)
+        params = {
+            'ts': sign.timestamp,
+            'trackIds': joined_ids,
+            'quality': quality,
+            'codecs': ','.join(codecs),
+            'transports': transport,
+            'sign': sign.value,
+        }
+
+        result = await self._request.get(
+            url, params=params, headers={'X-Yandex-Music-Client': DESKTOP_CLIENT}, **kwargs
+        )
+
+        return FileInfoBatch.de_json(result, self)
+
+    @log
+    async def tracks_availability_sync(
+        self, tracks: Sequence[TrackAvailability], **kwargs: Any
+    ) -> Optional[TracksAvailability]:
+        """Сверка известной доступности треков с сервером.
+
+        Args:
+            tracks (:obj:`list` из :obj:`yandex_music.TrackAvailability`): Треки и их известная доступность.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.TracksAvailability` | :obj:`None`: Доступность треков или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/availability/tracks/sync'
+
+        body = {'tracks': [to_request_body(track) for track in tracks]}
+
+        result = await self._request.post(url, json=body, **kwargs)
+
+        return TracksAvailability.de_json(result, self)
+
+    @log
+    async def track_v2(self, track_id: Union[str, int], *args: Any, **kwargs: Any) -> Optional[TrackV2]:
+        """Получение трека в сокращённом виде.
+
+        Args:
+            track_id (:obj:`str` | :obj:`int`): Уникальный идентификатор трека.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.TrackV2` | :obj:`None`: Трек или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/tracks/v2/tracks/{track_id}'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return TrackV2.de_json(result, self)
+
+    @log
+    async def tracks_v2(
+        self, track_ids: Union[Sequence[Union[str, int]], int, str], **kwargs: Any
+    ) -> Optional[TracksV2]:
+        """Получение треков в сокращённом виде.
+
+        Note:
+            Ненайденные треки перечислены в поле `errors` ответа.
+
+        Args:
+            track_ids (:obj:`str` | :obj:`int` | :obj:`list` из :obj:`str` | :obj:`list` из :obj:`int`): Уникальный
+                идентификатор трека или треков.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.TracksV2` | :obj:`None`: Треки или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/tracks/v2/tracks/get-batch'
+
+        body = {'trackIds': to_str_list(track_ids)}
+
+        result = await self._request.put(url, json=body, **kwargs)
+
+        return TracksV2.de_json(result, self)
+
+    @log
+    async def tracks_similar_entities(
+        self, track_id: Union[str, int], *args: Any, **kwargs: Any
+    ) -> Optional[TrackSimilarEntities]:
+        """Получение похожих сущностей для трека.
+
+        Args:
+            track_id (:obj:`str` | :obj:`int`): Уникальный идентификатор трека.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.TrackSimilarEntities` | :obj:`None`: Похожие сущности или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/tracks/{track_id}/similar-entities'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return TrackSimilarEntities.de_json(result, self)
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`tracks_download_info`
@@ -423,3 +759,21 @@ class TracksMixin(_BatchMixin):
     tracksTrailer = tracks_trailer
     #: Псевдоним для :attr:`tracks_full_info`
     tracksFullInfo = tracks_full_info
+    #: Псевдоним для :attr:`tracks_file_info_batch`
+    tracksFileInfoBatch = tracks_file_info_batch
+    #: Псевдоним для :attr:`tracks_availability`
+    tracksAvailability = tracks_availability
+    #: Псевдоним для :attr:`lyric_views`
+    lyricViews = lyric_views
+    #: Псевдоним для :attr:`tracks_file_info_v2`
+    tracksFileInfoV2 = tracks_file_info_v2
+    #: Псевдоним для :attr:`tracks_file_info_v2_batch`
+    tracksFileInfoV2Batch = tracks_file_info_v2_batch
+    #: Псевдоним для :attr:`tracks_availability_sync`
+    tracksAvailabilitySync = tracks_availability_sync
+    #: Псевдоним для :attr:`track_v2`
+    trackV2 = track_v2
+    #: Псевдоним для :attr:`tracks_v2`
+    tracksV2 = tracks_v2
+    #: Псевдоним для :attr:`tracks_similar_entities`
+    tracksSimilarEntities = tracks_similar_entities

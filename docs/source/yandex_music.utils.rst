@@ -72,6 +72,12 @@
 
       Основа HTTP-клиентов: общие таймауты, заголовки, обработка ответов
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` RequestBody
+      :link: yandex_music.utils.request_body
+      :link-type: doc
+
+      Сборка тела запроса из моделей
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Response
       :link: yandex_music.utils.response
       :link-type: doc
@@ -112,6 +118,7 @@
    yandex_music.utils.request
    yandex_music.utils.request_async
    yandex_music.utils.request_base
+   yandex_music.utils.request_body
    yandex_music.utils.response
    yandex_music.utils.schema_mismatch
    yandex_music.utils.sign_request

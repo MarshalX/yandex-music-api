@@ -92,6 +92,7 @@ from yandex_music import (
     Fade,
     FileDownloadInfo,
     FileInfo,
+    FileInfoBatch,
     ForeignAgent,
     GeneratedPlaylist,
     GenerativeStream,
@@ -108,6 +109,8 @@ from yandex_music import (
     Lyrics,
     LyricsInfo,
     LyricsMajor,
+    LyricView,
+    LyricViewsStatus,
     MadeFor,
     MadeForUser,
     Major,
@@ -143,6 +146,7 @@ from yandex_music import (
     Pin,
     PinData,
     PinsList,
+    Play,
     PlayContext,
     PlayContextsData,
     PlayCounter,
@@ -190,18 +194,26 @@ from yandex_music import (
     StationResult,
     Stats,
     Status,
+    StreamsProgress,
     Subscription,
     Tag,
     Title,
     Track,
+    TrackAvailability,
     TrackFullInfo,
     TrackId,
     TrackLyrics,
     TrackParameters,
     TrackPosition,
+    TracksAvailability,
     TrackShort,
     TrackShortOld,
+    TrackSimilarEntities,
+    TrackStream,
+    TracksV2,
     TrackTrailer,
+    TrackV2,
+    TrackV2Error,
     TrackWithAds,
     TrailerInfo,
     UpcomingAlbum,
@@ -301,6 +313,8 @@ from . import (
     TestLyrics,
     TestLyricsInfo,
     TestLyricsMajor,
+    TestLyricView,
+    TestLyricViewsStatus,
     TestMadeForUser,
     TestMajor,
     TestMetaData,
@@ -328,6 +342,7 @@ from . import (
     TestPersonalPlaylistsData,
     TestPin,
     TestPinData,
+    TestPlay,
     TestPlayContext,
     TestPlayCounter,
     TestPlaylist,
@@ -370,10 +385,12 @@ from . import (
     TestStationResult,
     TestStats,
     TestStatus,
+    TestStreamsProgress,
     TestSubscription,
     TestTag,
     TestTitle,
     TestTrack,
+    TestTrackAvailability,
     TestTrackFullInfo,
     TestTrackId,
     TestTrackLyrics,
@@ -381,7 +398,10 @@ from . import (
     TestTrackPosition,
     TestTrackShort,
     TestTrackShortOld,
+    TestTrackStream,
     TestTrackTrailer,
+    TestTrackV2,
+    TestTrackV2Error,
     TestTrackWithAds,
     TestTrailerInfo,
     TestUpcomingAlbum,
@@ -2970,4 +2990,174 @@ def upcoming_album(artist_without_tracks: Artist, content_restrictions: ContentR
         artists=[artist_without_tracks],
         content_restrictions=content_restrictions,
         content_warning=TestUpcomingAlbum.content_warning,
+    )
+
+
+@pytest.fixture(scope='session')
+def play() -> Play:
+    return Play(
+        from_=TestPlay.from_,
+        play_id=TestPlay.play_id,
+        track_id=TestPlay.track_id,
+        album_id=TestPlay.album_id,
+        playlist_id=TestPlay.playlist_id,
+        timestamp=TestPlay.timestamp,
+        start_timestamp=TestPlay.start_timestamp,
+        total_played_seconds=TestPlay.total_played_seconds,
+        start_position_seconds=TestPlay.start_position_seconds,
+        end_position_seconds=TestPlay.end_position_seconds,
+        track_length_seconds=TestPlay.track_length_seconds,
+        expected_track_length_seconds=TestPlay.expected_track_length_seconds,
+        add_tracks_to_player_time=TestPlay.add_tracks_to_player_time,
+        change_reason=TestPlay.change_reason,
+        context=TestPlay.context,
+        context_item=TestPlay.context_item,
+        radio_session_id=TestPlay.radio_session_id,
+        batch_id=TestPlay.batch_id,
+        generative_stream_id=TestPlay.generative_stream_id,
+        navigation_id=TestPlay.navigation_id,
+        playback_action_id=TestPlay.playback_action_id,
+        event_id=TestPlay.event_id,
+        block_id=TestPlay.block_id,
+        entity_id=TestPlay.entity_id,
+        alice_session_id=TestPlay.alice_session_id,
+        listen_activity=TestPlay.listen_activity,
+        audio_output_type=TestPlay.audio_output_type,
+        audio_output_name=TestPlay.audio_output_name,
+        audio_auto=TestPlay.audio_auto,
+        max_player_stage=TestPlay.max_player_stage,
+        fade_mode=TestPlay.fade_mode,
+        min_track_volume=TestPlay.min_track_volume,
+        max_track_volume=TestPlay.max_track_volume,
+        meta=TestPlay.meta,
+        from_cache=TestPlay.from_cache,
+        seek=TestPlay.seek,
+        pause=TestPlay.pause,
+        smart_preview=TestPlay.smart_preview,
+        is_repeated=TestPlay.is_repeated,
+        is_restored=TestPlay.is_restored,
+        is_live_playable_index=TestPlay.is_live_playable_index,
+        is_from_pumpkin=TestPlay.is_from_pumpkin,
+        is_from_autoflow=TestPlay.is_from_autoflow,
+        is_from_offline_wave=TestPlay.is_from_offline_wave,
+        utm_campaign=TestPlay.utm_campaign,
+        utm_medium=TestPlay.utm_medium,
+        utm_source=TestPlay.utm_source,
+        utm_term=TestPlay.utm_term,
+        yclid=TestPlay.yclid,
+    )
+
+
+@pytest.fixture(scope='session')
+def track_stream() -> TrackStream:
+    return TrackStream(
+        track_id=TestTrackStream.track_id,
+        position_sec=TestTrackStream.position_sec,
+        track_length_sec=TestTrackStream.track_length_sec,
+        finished=TestTrackStream.finished,
+        timestamp=TestTrackStream.timestamp,
+    )
+
+
+@pytest.fixture(scope='session')
+def streams_progress(track_stream: TrackStream) -> StreamsProgress:
+    return StreamsProgress(
+        last_sync_timestamp=TestStreamsProgress.last_sync_timestamp,
+        track_streams=[track_stream],
+    )
+
+
+@pytest.fixture(scope='session')
+def file_info_batch(file_download_info: FileDownloadInfo) -> FileInfoBatch:
+    return FileInfoBatch(
+        download_infos=[file_download_info],
+        file_infos=[file_download_info],
+    )
+
+
+@pytest.fixture(scope='session')
+def track_availability() -> TrackAvailability:
+    return TrackAvailability(
+        track_id=TestTrackAvailability.track_id,
+        available=TestTrackAvailability.available,
+    )
+
+
+@pytest.fixture(scope='session')
+def tracks_availability(track_availability: TrackAvailability) -> TracksAvailability:
+    return TracksAvailability(
+        availabilities=[track_availability],
+    )
+
+
+@pytest.fixture(scope='session')
+def lyric_view() -> LyricView:
+    return LyricView(
+        id=TestLyricView.id,
+        track_id=TestLyricView.track_id,
+        lyric_id=TestLyricView.lyric_id,
+        external_lyric_id=TestLyricView.external_lyric_id,
+        major_id=TestLyricView.major_id,
+        lyric_format=TestLyricView.lyric_format,
+        album_id=TestLyricView.album_id,
+        playlist_id=TestLyricView.playlist_id,
+        major_label_clicks=TestLyricView.major_label_clicks,
+    )
+
+
+@pytest.fixture(scope='session')
+def lyric_views_status() -> LyricViewsStatus:
+    return LyricViewsStatus(
+        status=TestLyricViewsStatus.status,
+    )
+
+
+@pytest.fixture(scope='session')
+def track_v2(album: Album, artist: Artist, cover: Cover, fade: Fade) -> TrackV2:
+    return TrackV2(
+        id=TestTrackV2.id,
+        real_id=TestTrackV2.real_id,
+        title=TestTrackV2.title,
+        version_title=TestTrackV2.version_title,
+        type=TestTrackV2.type,
+        playable=TestTrackV2.playable,
+        duration_ms=TestTrackV2.duration_ms,
+        album=album,
+        artists=[artist],
+        cover=cover,
+        artist_cutout_cover=cover,
+        fade=fade,
+        lyrics_availability=TestTrackV2.lyrics_availability,
+        available_for_options=TestTrackV2.available_for_options,
+        disclaimers=TestTrackV2.disclaimers,
+        child_content=TestTrackV2.child_content,
+        remember_position=TestTrackV2.remember_position,
+        has_trailer=TestTrackV2.has_trailer,
+        track_source=TestTrackV2.track_source,
+        pub_date=TestTrackV2.pub_date,
+        background_video_id=TestTrackV2.background_video_id,
+        ugc_artist_name=TestTrackV2.ugc_artist_name,
+    )
+
+
+@pytest.fixture(scope='session')
+def track_v2_error() -> TrackV2Error:
+    return TrackV2Error(
+        id=TestTrackV2Error.id,
+        error=TestTrackV2Error.error,
+    )
+
+
+@pytest.fixture(scope='session')
+def tracks_v2(track_v2: TrackV2, track_v2_error: TrackV2Error) -> TracksV2:
+    return TracksV2(
+        tracks=[track_v2],
+        errors=[track_v2_error],
+    )
+
+
+@pytest.fixture(scope='session')
+def track_similar_entities(similar_entity_item: SimilarEntityItem) -> TrackSimilarEntities:
+    return TrackSimilarEntities(
+        items=[similar_entity_item],
     )

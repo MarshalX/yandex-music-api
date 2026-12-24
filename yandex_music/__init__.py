@@ -259,6 +259,23 @@ from .foreign_agent import ForeignAgent
 from .like import Like
 from .pager import Pager
 
+from .play.play import Play
+
+from .stream_progress.track_stream import TrackStream
+from .stream_progress.streams_progress import StreamsProgress
+
+from .track.file_info_batch import FileInfoBatch
+from .track.track_availability import TrackAvailability
+from .track.tracks_availability import TracksAvailability
+from .track.lyric_view import LyricView
+from .track.lyric_views_status import LyricViewsStatus
+
+
+from .track.track_v2 import TrackV2
+from .track.track_v2_error import TrackV2Error
+from .track.tracks_v2 import TracksV2
+from .track.track_similar_entities import TrackSimilarEntities
+
 
 from .cover import Cover
 from .cover_derived_colors import CoverDerivedColors
@@ -372,6 +389,7 @@ __all__ = [
     'Feed',
     'FileDownloadInfo',
     'FileInfo',
+    'FileInfoBatch',
     'ForeignAgent',
     'GeneratedPlaylist',
     'GenerativeStream',
@@ -392,6 +410,8 @@ __all__ = [
     'LicenceTextPart',
     'Like',
     'Link',
+    'LyricView',
+    'LyricViewsStatus',
     'Lyrics',
     'LyricsInfo',
     'LyricsMajor',
@@ -432,6 +452,7 @@ __all__ = [
     'Pin',
     'PinData',
     'PinsList',
+    'Play',
     'PlayContext',
     'PlayContextsData',
     'PlayCounter',
@@ -487,6 +508,7 @@ __all__ = [
     'StationTracksResult',
     'Stats',
     'Status',
+    'StreamsProgress',
     'Subscription',
     'Suggestions',
     'Supplement',
@@ -494,6 +516,7 @@ __all__ = [
     'TagResult',
     'Title',
     'Track',
+    'TrackAvailability',
     'TrackFullInfo',
     'TrackId',
     'TrackLyrics',
@@ -501,9 +524,15 @@ __all__ = [
     'TrackPosition',
     'TrackShort',
     'TrackShortOld',
+    'TrackSimilarEntities',
+    'TrackStream',
     'TrackTrailer',
+    'TrackV2',
+    'TrackV2Error',
     'TrackWithAds',
+    'TracksAvailability',
     'TracksList',
+    'TracksV2',
     'TrailerInfo',
     'UpcomingAlbum',
     'User',

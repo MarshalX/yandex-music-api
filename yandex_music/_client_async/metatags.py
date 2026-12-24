@@ -104,9 +104,10 @@ class MetatagsMixin(ClientBase):
             'concertsCount': concerts_count,
             'tracksSortBy': tracks_sort_by,
             'albumsSortBy': albums_sort_by,
-            'withLikesCount': with_likes_count,
         }
         params = {k: v for k, v in raw_params.items() if v is not None}
+        if with_likes_count is not None:
+            params['withLikesCount'] = str(with_likes_count).lower()
 
         result = await self._request.get(url, params, *args, **kwargs)
 
@@ -239,7 +240,7 @@ class MetatagsMixin(ClientBase):
         if sort_by is not None:
             params['sortBy'] = sort_by
         if with_likes_count is not None:
-            params['withLikesCount'] = with_likes_count
+            params['withLikesCount'] = str(with_likes_count).lower()
 
         result = await self._request.get(url, params, *args, **kwargs)
 

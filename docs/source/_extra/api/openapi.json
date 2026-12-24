@@ -114,6 +114,11 @@
       "description": "Миксин для методов, связанных с плейлистами."
     },
     {
+      "name": "Позиции прослушивания",
+      "x-displayName": "⏱️ Позиции прослушивания",
+      "description": "Миксин для методов, связанных с позициями прослушивания подкастов и книг."
+    },
+    {
       "name": "Поиск",
       "x-displayName": "🔍 Поиск",
       "description": "Миксин для методов поиска."
@@ -492,18 +497,6 @@
             }
           },
           {
-            "name": "prevTrackId",
-            "in": "query",
-            "required": false,
-            "description": "Уникальный идентификатор предыдущего трека.",
-            "schema": {
-              "type": [
-                "string",
-                "integer"
-              ]
-            }
-          },
-          {
             "name": "nextTrackId",
             "in": "query",
             "required": false,
@@ -540,6 +533,18 @@
             "description": "Тип того, что вернуть после трека.",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "prevTrackId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор предыдущего трека.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
             }
           }
         ],
@@ -2162,6 +2167,130 @@
         ]
       }
     },
+    "/availability/tracks": {
+      "post": {
+        "operationId": "tracks_availability",
+        "summary": "Проверка доступности треков.",
+        "description": "Метод библиотеки: [`Client.tracks_availability`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.tracks_availability)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "trackIds",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор трека или треков.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TracksAvailability"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.tracks_availability(track_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_availability(track_ids=...)"
+          }
+        ]
+      }
+    },
+    "/availability/tracks/sync": {
+      "post": {
+        "operationId": "tracks_availability_sync",
+        "summary": "Сверка известной доступности треков с сервером.",
+        "description": "Метод библиотеки: [`Client.tracks_availability_sync`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.tracks_availability_sync)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tracks": {
+                    "type": "string",
+                    "description": "Треки и их известная доступность."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TracksAvailability"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.tracks_availability_sync(tracks=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_availability_sync(tracks=...)"
+          }
+        ]
+      }
+    },
     "/clips": {
       "get": {
         "operationId": "clips",
@@ -3024,6 +3153,110 @@
         ]
       }
     },
+    "/get-file-info/batch": {
+      "get": {
+        "operationId": "tracks_file_info_batch",
+        "summary": "Получение информации о файлах нескольких треков одним запросом.",
+        "description": "Метод библиотеки: [`Client.tracks_file_info_batch`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.tracks_file_info_batch)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "ts",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trackIds",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор трека или треков.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "required": false,
+            "description": "Качество.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codecs",
+            "in": "query",
+            "required": false,
+            "description": "Допустимые кодеки. По умолчанию все известные.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transports",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sign",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/FileInfoBatch"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.tracks_file_info_batch(track_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_file_info_batch(track_ids=...)"
+          }
+        ]
+      }
+    },
     "/labels/{label_id}": {
       "get": {
         "operationId": "label",
@@ -3578,6 +3811,71 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.podcasts()"
+          }
+        ]
+      }
+    },
+    "/lyric-views": {
+      "post": {
+        "operationId": "lyric_views",
+        "summary": "Отправка просмотров текста трека.",
+        "description": "Метод библиотеки: [`Client.lyric_views`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.lyric_views)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lyricViews": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LyricViewsStatus"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.lyric_views(views=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.lyric_views(views=...)"
           }
         ]
       }
@@ -5259,6 +5557,80 @@
         ]
       }
     },
+    "/plays": {
+      "post": {
+        "operationId": "plays",
+        "summary": "Отправка событий прослушивания.",
+        "description": "Метод библиотеки: [`Client.plays`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.plays)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "clientNow",
+            "in": "query",
+            "required": false,
+            "description": "Текущая дата и время клиента в формате ISO 8601.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "plays": {
+                    "type": "string",
+                    "description": "Событие или события."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.plays(plays=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.plays(plays=...)"
+          }
+        ]
+      }
+    },
     "/queues": {
       "post": {
         "operationId": "queue_create",
@@ -5498,6 +5870,217 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.queue_update_position(queue_id=..., current_index=...)"
+          }
+        ]
+      }
+    },
+    "/resources/v2/file-info": {
+      "get": {
+        "operationId": "tracks_file_info_v2",
+        "summary": "Получение информации о файле трека через вторую версию маршрута.",
+        "description": "Метод библиотеки: [`Client.tracks_file_info_v2`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.tracks_file_info_v2)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "ts",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trackId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор трека.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "required": false,
+            "description": "Качество.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codecs",
+            "in": "query",
+            "required": false,
+            "description": "Допустимые кодеки. По умолчанию все известные.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transports",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sign",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/FileDownloadInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.tracks_file_info_v2(track_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_file_info_v2(track_id=...)"
+          }
+        ]
+      }
+    },
+    "/resources/v2/file-info/batch": {
+      "get": {
+        "operationId": "tracks_file_info_v2_batch",
+        "summary": "Получение информации о файлах нескольких треков через вторую версию маршрута.",
+        "description": "Метод библиотеки: [`Client.tracks_file_info_v2_batch`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.tracks_file_info_v2_batch)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "ts",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trackIds",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор трека или треков.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "required": false,
+            "description": "Качество.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codecs",
+            "in": "query",
+            "required": false,
+            "description": "Допустимые кодеки. По умолчанию все известные.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "transports",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sign",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/FileInfoBatch"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.tracks_file_info_v2_batch(track_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_file_info_v2_batch(track_ids=...)"
           }
         ]
       }
@@ -7148,6 +7731,421 @@
         ]
       }
     },
+    "/streams/progress/mark-album-finished": {
+      "post": {
+        "operationId": "streams_progress_mark_album_finished",
+        "summary": "Отметка подкаста или книги дослушанными целиком.",
+        "description": "Метод библиотеки: [`Client.streams_progress_mark_album_finished`](https://ym.marshal.dev/yandex_music._client.streams_progress/#yandex_music._client.streams_progress.StreamsProgressMixin.streams_progress_mark_album_finished)",
+        "tags": [
+          "Позиции прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "albumId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор альбома.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.streams_progress_mark_album_finished(album_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.streams_progress_mark_album_finished(album_id=...)"
+          }
+        ]
+      }
+    },
+    "/streams/progress/mark-album-unfinished": {
+      "post": {
+        "operationId": "streams_progress_mark_album_unfinished",
+        "summary": "Снятие отметки о прослушивании с подкаста или книги целиком.",
+        "description": "Метод библиотеки: [`Client.streams_progress_mark_album_unfinished`](https://ym.marshal.dev/yandex_music._client.streams_progress/#yandex_music._client.streams_progress.StreamsProgressMixin.streams_progress_mark_album_unfinished)",
+        "tags": [
+          "Позиции прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "albumId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор альбома.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.streams_progress_mark_album_unfinished(album_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.streams_progress_mark_album_unfinished(album_id=...)"
+          }
+        ]
+      }
+    },
+    "/streams/progress/mark-finished": {
+      "post": {
+        "operationId": "streams_progress_mark_finished",
+        "summary": "Отметка выпуска подкаста или главы книги дослушанными.",
+        "description": "Метод библиотеки: [`Client.streams_progress_mark_finished`](https://ym.marshal.dev/yandex_music._client.streams_progress/#yandex_music._client.streams_progress.StreamsProgressMixin.streams_progress_mark_finished)",
+        "tags": [
+          "Позиции прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "trackId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор трека.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.streams_progress_mark_finished(track_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.streams_progress_mark_finished(track_id=...)"
+          }
+        ]
+      }
+    },
+    "/streams/progress/mark-unfinished": {
+      "post": {
+        "operationId": "streams_progress_mark_unfinished",
+        "summary": "Снятие отметки о прослушивании с выпуска подкаста или главы книги.",
+        "description": "Метод библиотеки: [`Client.streams_progress_mark_unfinished`](https://ym.marshal.dev/yandex_music._client.streams_progress/#yandex_music._client.streams_progress.StreamsProgressMixin.streams_progress_mark_unfinished)",
+        "tags": [
+          "Позиции прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "trackId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор трека.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.streams_progress_mark_unfinished(track_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.streams_progress_mark_unfinished(track_id=...)"
+          }
+        ]
+      }
+    },
+    "/streams/progress/save-current": {
+      "post": {
+        "operationId": "streams_progress_save_current",
+        "summary": "Сохранение текущей позиции прослушивания выпуска подкаста или главы книги.",
+        "description": "Метод библиотеки: [`Client.streams_progress_save_current`](https://ym.marshal.dev/yandex_music._client.streams_progress/#yandex_music._client.streams_progress.StreamsProgressMixin.streams_progress_save_current)",
+        "tags": [
+          "Позиции прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "trackId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор трека.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "positionSec",
+            "in": "query",
+            "required": false,
+            "description": "Позиция прослушивания в секундах.",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "trackLengthSec",
+            "in": "query",
+            "required": false,
+            "description": "Длительность в секундах.",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "finished",
+            "in": "query",
+            "required": false,
+            "description": "Дослушан ли трек.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "timestamp",
+            "in": "query",
+            "required": false,
+            "description": "Дата и время в формате ISO 8601. По умолчанию текущие.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.streams_progress_save_current(track_id=..., position_sec=..., track_length_sec=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.streams_progress_save_current(track_id=..., position_sec=..., track_length_sec=...)"
+          }
+        ]
+      }
+    },
+    "/streams/progress/sync": {
+      "post": {
+        "operationId": "streams_progress_sync",
+        "summary": "Синхронизация позиций прослушивания подкастов и книг.",
+        "description": "Метод библиотеки: [`Client.streams_progress_sync`](https://ym.marshal.dev/yandex_music._client.streams_progress/#yandex_music._client.streams_progress.StreamsProgressMixin.streams_progress_sync)",
+        "tags": [
+          "Позиции прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "lastSyncTimestamp": {
+                    "type": "string",
+                    "description": "Дата и время прошлой синхронизации в формате ISO 8601. Если не указаны, возвращаются все позиции."
+                  },
+                  "trackStreams": {
+                    "type": "string",
+                    "description": "Изменённые позиции."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/StreamsProgress"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.streams_progress_sync()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.streams_progress_sync()"
+          }
+        ]
+      }
+    },
     "/tags/{tag_id}/playlist-ids": {
       "get": {
         "operationId": "tags",
@@ -7350,6 +8348,133 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks(track_ids=...)"
+          }
+        ]
+      }
+    },
+    "/tracks/v2/tracks/get-batch": {
+      "put": {
+        "operationId": "tracks_v2",
+        "summary": "Получение треков в сокращённом виде.",
+        "description": "Метод библиотеки: [`Client.tracks_v2`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.tracks_v2)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "trackIds": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор трека или треков."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TracksV2"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.tracks_v2(track_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_v2(track_ids=...)"
+          }
+        ]
+      }
+    },
+    "/tracks/v2/tracks/{track_id}": {
+      "get": {
+        "operationId": "track_v2",
+        "summary": "Получение трека в сокращённом виде.",
+        "description": "Метод библиотеки: [`Client.track_v2`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.track_v2)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "track_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор трека.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TrackV2"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.track_v2(track_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.track_v2(track_id=...)"
           }
         ]
       }
@@ -7752,6 +8877,68 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_similar(track_id=...)"
+          }
+        ]
+      }
+    },
+    "/tracks/{track_id}/similar-entities": {
+      "get": {
+        "operationId": "tracks_similar_entities",
+        "summary": "Получение похожих сущностей для трека.",
+        "description": "Метод библиотеки: [`Client.tracks_similar_entities`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.tracks_similar_entities)",
+        "tags": [
+          "Треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "track_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор трека.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TrackSimilarEntities"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.tracks_similar_entities(track_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_similar_entities(track_id=...)"
           }
         ]
       }
@@ -13707,6 +14894,26 @@
           }
         }
       },
+      "FileInfoBatch": {
+        "type": "object",
+        "description": "Класс, представляющий информацию о файлах нескольких треков.",
+        "properties": {
+          "downloadInfos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileDownloadInfo"
+            },
+            "description": "Информация для загрузки файлов из `yandex_music.Client.tracks_file_info_batch`."
+          },
+          "fileInfos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FileDownloadInfo"
+            },
+            "description": "Информация для загрузки файлов из `yandex_music.Client.tracks_file_info_v2_batch`."
+          }
+        }
+      },
       "ForeignAgent": {
         "type": "object",
         "description": "Класс, представляющий информацию о статусе иноагента.",
@@ -14249,6 +15456,16 @@
           "href",
           "type"
         ]
+      },
+      "LyricViewsStatus": {
+        "type": "object",
+        "description": "Класс, представляющий результат отправки просмотров текста.",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Статус обработки."
+          }
+        }
       },
       "Lyrics": {
         "type": "object",
@@ -16619,6 +17836,10 @@
           "agent": {
             "$ref": "#/components/schemas/WaveAgent",
             "description": "Агент волны."
+          },
+          "artist": {
+            "$ref": "#/components/schemas/Artist",
+            "description": "Исполнитель, которому посвящена волна."
           }
         }
       },
@@ -17058,6 +18279,23 @@
           "account",
           "permissions"
         ]
+      },
+      "StreamsProgress": {
+        "type": "object",
+        "description": "Класс, представляющий позиции прослушивания, изменённые после последней синхронизации.",
+        "properties": {
+          "lastSyncTimestamp": {
+            "type": "string",
+            "description": "Дата и время синхронизации для следующего запроса."
+          },
+          "trackStreams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackStream"
+            },
+            "description": "Позиции прослушивания."
+          }
+        }
       },
       "Subscription": {
         "type": "object",
@@ -17508,6 +18746,20 @@
           "id"
         ]
       },
+      "TrackAvailability": {
+        "type": "object",
+        "description": "Класс, представляющий доступность трека.",
+        "properties": {
+          "trackId": {
+            "type": "string",
+            "description": "Уникальный идентификатор трека."
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Доступен ли трек."
+          }
+        }
+      },
       "TrackFullInfo": {
         "type": "object",
         "description": "Класс, представляющий полную информацию о треке.",
@@ -17715,6 +18967,45 @@
           "timestamp"
         ]
       },
+      "TrackSimilarEntities": {
+        "type": "object",
+        "description": "Класс, представляющий похожие сущности для трека.",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SimilarEntityItem"
+            },
+            "description": "Похожие сущности."
+          }
+        }
+      },
+      "TrackStream": {
+        "type": "object",
+        "description": "Класс, представляющий позицию прослушивания трека, выпуска подкаста или главы книги.",
+        "properties": {
+          "trackId": {
+            "type": "string",
+            "description": "Уникальный идентификатор трека."
+          },
+          "positionSec": {
+            "type": "number",
+            "description": "Позиция прослушивания в секундах."
+          },
+          "trackLengthSec": {
+            "type": "number",
+            "description": "Длительность в секундах."
+          },
+          "finished": {
+            "type": "boolean",
+            "description": "Дослушан ли трек."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Дата и время последнего изменения в формате ISO 8601."
+          }
+        }
+      },
       "TrackTrailer": {
         "type": "object",
         "description": "Класс, представляющий трейлер трека.",
@@ -17726,6 +19017,126 @@
           "track": {
             "$ref": "#/components/schemas/Track",
             "description": "Трек."
+          }
+        }
+      },
+      "TrackV2": {
+        "type": "object",
+        "description": "Класс, представляющий трек в сокращённом виде.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор."
+          },
+          "realId": {
+            "type": "string",
+            "description": "Уникальный идентификатор трека, которым заменён исходный."
+          },
+          "title": {
+            "type": "string",
+            "description": "Название."
+          },
+          "versionTitle": {
+            "type": "string",
+            "description": "Дополнение к названию."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип трека."
+          },
+          "playable": {
+            "type": "boolean",
+            "description": "Доступен ли для прослушивания."
+          },
+          "durationMs": {
+            "type": "integer",
+            "description": "Длительность в миллисекундах."
+          },
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "artistCutoutCover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Изображение исполнителя с вырезанным фоном."
+          },
+          "fade": {
+            "$ref": "#/components/schemas/Fade",
+            "description": "Точки плавного перехода."
+          },
+          "lyricsAvailability": {
+            "type": "string",
+            "description": "Доступность текста."
+          },
+          "availableForOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Возможные опции для трека."
+          },
+          "disclaimers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Дисклеймеры."
+          },
+          "childContent": {
+            "type": "boolean",
+            "description": "Детский ли контент."
+          },
+          "rememberPosition": {
+            "type": "boolean",
+            "description": "Запоминать ли позицию прослушивания."
+          },
+          "hasTrailer": {
+            "type": "boolean",
+            "description": "Есть ли трейлер."
+          },
+          "trackSource": {
+            "type": "string",
+            "description": "Источник трека."
+          },
+          "pubDate": {
+            "type": "string",
+            "description": "Дата публикации выпуска подкаста."
+          },
+          "backgroundVideoId": {
+            "type": "string",
+            "description": "Уникальный идентификатор фонового видео."
+          },
+          "ugcArtistName": {
+            "type": "string",
+            "description": "Имя исполнителя собственного трека."
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "TrackV2Error": {
+        "type": "object",
+        "description": "Класс, представляющий ошибку получения трека.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор трека."
+          },
+          "error": {
+            "type": "string",
+            "description": "Причина ошибки, например `not-found`."
           }
         }
       },
@@ -17746,6 +19157,19 @@
           "type",
           "track"
         ]
+      },
+      "TracksAvailability": {
+        "type": "object",
+        "description": "Класс, представляющий доступность треков.",
+        "properties": {
+          "availabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackAvailability"
+            },
+            "description": "Доступность каждого трека."
+          }
+        }
       },
       "TracksList": {
         "type": "object",
@@ -17776,6 +19200,26 @@
           "revision",
           "tracks"
         ]
+      },
+      "TracksV2": {
+        "type": "object",
+        "description": "Класс, представляющий треки в сокращённом виде.",
+        "properties": {
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackV2"
+            },
+            "description": "Найденные треки."
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackV2Error"
+            },
+            "description": "Ошибки по остальным трекам."
+          }
+        }
       },
       "TrailerInfo": {
         "type": "object",
