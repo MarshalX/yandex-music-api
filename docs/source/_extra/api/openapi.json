@@ -373,6 +373,16 @@
             "$ref": "#/components/parameters/Accept-Language"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -4099,6 +4109,21 @@
             "$ref": "#/components/parameters/Accept-Language"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "items": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5543,6 +5568,29 @@
             "$ref": "#/components/parameters/Accept-Language"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supportedTypes": {
+                    "type": "string",
+                    "description": "Типы элементов, которые поддерживает клиент."
+                  },
+                  "child": {
+                    "type": "string",
+                    "description": "Детский режим."
+                  },
+                  "allowExplicit": {
+                    "type": "string",
+                    "description": "Разрешить ли контент с ненормативной лексикой."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5593,6 +5641,33 @@
             "$ref": "#/components/parameters/Accept-Language"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "supportedTypes": {
+                    "type": "string",
+                    "description": "Типы элементов, которые поддерживает клиент."
+                  },
+                  "queue": {
+                    "type": "string",
+                    "description": "Уже полученные элементы."
+                  },
+                  "child": {
+                    "type": "string",
+                    "description": "Детский режим."
+                  },
+                  "allowExplicit": {
+                    "type": "string",
+                    "description": "Разрешить ли контент с ненормативной лексикой."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5652,6 +5727,21 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "queue": {
+                    "type": "string",
+                    "description": "Уже полученные элементы."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5702,6 +5792,53 @@
             "$ref": "#/components/parameters/Accept-Language"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "queue": {
+                    "type": "string",
+                    "description": "Уже проигранные треки, чтобы не получить их повторно."
+                  },
+                  "trackToStartFrom": {
+                    "type": "string",
+                    "description": "Трек, с которого начать сессию."
+                  },
+                  "includeTracksInResponse": {
+                    "type": "string",
+                    "description": "Возвращать ли треки в ответе. По умолчанию на стороне API да."
+                  },
+                  "includeWaveModel": {
+                    "type": "string",
+                    "description": "Возвращать ли модель волны (`RotorSession.wave`)."
+                  },
+                  "interactive": {
+                    "type": "string",
+                    "description": "Интерактивная ли сессия."
+                  },
+                  "incognito": {
+                    "type": "string",
+                    "description": "Не учитывать прослушивания в рекомендациях."
+                  },
+                  "child": {
+                    "type": "string",
+                    "description": "Детский режим."
+                  },
+                  "allowExplicit": {
+                    "type": "string",
+                    "description": "Разрешить ли контент с ненормативной лексикой."
+                  },
+                  "seeds": {
+                    "type": "string",
+                    "description": "Сиды сессии."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5761,6 +5898,49 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "queue": {
+                    "type": "string",
+                    "description": "Уже проигранные треки, чтобы не получить их повторно."
+                  },
+                  "trackToStartFrom": {
+                    "type": "string",
+                    "description": "Трек, с которого начать сессию."
+                  },
+                  "includeTracksInResponse": {
+                    "type": "string",
+                    "description": "Возвращать ли треки в ответе."
+                  },
+                  "includeWaveModel": {
+                    "type": "string",
+                    "description": "Возвращать ли модель волны."
+                  },
+                  "interactive": {
+                    "type": "string",
+                    "description": "Интерактивная ли сессия."
+                  },
+                  "incognito": {
+                    "type": "string",
+                    "description": "Не учитывать прослушивания в рекомендациях."
+                  },
+                  "child": {
+                    "type": "string",
+                    "description": "Детский режим."
+                  },
+                  "allowExplicit": {
+                    "type": "string",
+                    "description": "Разрешить ли контент с ненормативной лексикой."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5820,6 +6000,29 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "description": "Событие."
+                  },
+                  "batchId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор партии треков."
+                  },
+                  "from": {
+                    "type": "string",
+                    "description": "Откуда начато воспроизведение."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5885,6 +6088,21 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "feedbacks": {
+                    "type": "string",
+                    "description": "Обратная связь."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5944,6 +6162,25 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "queue": {
+                    "type": "string",
+                    "description": "Уже полученные треки (`id` или `id:album_id`), чтобы не получить их повторно."
+                  },
+                  "feedbacks": {
+                    "type": "string",
+                    "description": "Обратная связь, отправляемая вместе с запросом."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -5994,6 +6231,21 @@
             "$ref": "#/components/parameters/Accept-Language"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sessions": {
+                    "type": "string",
+                    "description": "Обратная связь по сессиям."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -6071,6 +6323,37 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "description": "Тип отправляемого отзыва."
+                  },
+                  "timestamp": {
+                    "type": "string",
+                    "description": "Время события: строка в формате ISO 8601 или Unix-время в миллисекундах числом. По умолчанию текущее."
+                  },
+                  "trackId": {
+                    "type": "string",
+                    "description": "Уникальной идентификатор трека."
+                  },
+                  "from": {
+                    "type": "string",
+                    "description": "Откуда начато воспроизведение радио."
+                  },
+                  "totalPlayedSeconds": {
+                    "type": "string",
+                    "description": "Сколько было проиграно секунд трека перед действием."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",
@@ -6199,6 +6482,33 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "moodEnergy": {
+                    "type": "string",
+                    "description": "Настроение."
+                  },
+                  "diversity": {
+                    "type": "string",
+                    "description": "Треки."
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "Тип."
+                  },
+                  "language": {
+                    "type": "string",
+                    "description": "Язык."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Успешный ответ.",

@@ -14,9 +14,11 @@ import contextlib
 import dataclasses
 import inspect
 import json
+import os
 import re
 import sys
 import typing
+from enum import Enum
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
@@ -28,44 +30,67 @@ import yandex_music
 from yandex_music import ClientAsync, YandexMusicModel
 from yandex_music._client_base import ClientBase
 from yandex_music.utils.request_async import Request
-from yandex_music.utils.request_base import HEADERS
+from yandex_music.utils.request_base import HEADERS, TimeoutType
 
 OUTPUT = Path(__file__).parent / 'source' / '_extra' / 'api' / 'openapi.json'
 BASE_URL = 'https://api.music.yandex.net'
 DOCS_URL = 'https://ym.marshal.dev'
 GITHUB_URL = 'https://github.com/MarshalX/yandex-music-api'
 AUTHOR_URL = 'https://github.com/MarshalX'
-SKIPPED_METHODS = {'init', 'request', 'device_auth'}
+SKIPPED_METHODS = {'init', 'request', 'device_auth', 'ugc_upload_file'}
+PATH_ARGUMENTS = {('skeleton_block', 'source')}
 NUMERIC_TOKEN_BASE = 900000
 
 JSONSchema = Dict[str, Any]
-NAMESPACE: Dict[str, Any] = {**vars(yandex_music), 'ClientBase': ClientBase}
+NAMESPACE: Dict[str, Any] = {
+    **vars(yandex_music),
+    'ClientBase': ClientBase,
+    'TimeoutType': TimeoutType,
+    'os': os,
+}
 PRIMITIVES = {str: 'string', bool: 'boolean', int: 'integer', float: 'number'}
 ARRAY_ORIGINS = (list, tuple, collections.abc.Sequence)
+TYPED_PLACEHOLDERS: Dict[object, Any] = {bool: True, bytes: b''}
 INSTALL_COMMENT = '# pip install yandex-music\n'
 TAG_ICONS = {
     'AccountMixin': '👤',
     'AlbumsMixin': '💿',
     'ArtistsMixin': '🎤',
+    'ChildrenLandingMixin': '🧸',
     'ClipsMixin': '🎬',
     'ConcertsMixin': '🎫',
     'CreditsMixin': '👥',
     'DeviceAuthMixin': '🔑',
     'DisclaimersMixin': '🚫',
+    'DynamicPagesMixin': '📱',
+    'InformersMixin': '💬',
     'LabelsMixin': '🏢',
     'LandingMixin': '🏠',
+    'LibraryMixin': '📚',
     'LikesMixin': '👍',
     'MetatagsMixin': '🔖',
     'MusicHistoryMixin': '🕘',
+    'NonMusicMixin': '🎧',
     'PinsMixin': '📌',
     'PlaylistsMixin': '🎶',
     'PresavesMixin': '⏳',
+    'PromoMixin': '📣',
     'QueueMixin': '📋',
     'RadioMixin': '📻',
+    'RadioRegionsMixin': '🗺️',
+    'RecapMixin': '📊',
     'RotorSessionsMixin': '📡',
     'SearchMixin': '🔍',
+    'SearchPlaylistMixin': '🔎',
+    'StreamsProgressMixin': '⏱️',
+    'TrackFiltersMixin': '🎚️',
     'TracksMixin': '🎵',
+    'UgcMixin': '📤',
     'WaveMixin': '🌊',
+    'WaveRoomsMixin': '🛋️',
+    'WheelMixin': '🎡',
+    'WizardMixin': '🪄',
+    'WordsMixin': '📝',
 }
 
 DESCRIPTION = f"""\
@@ -120,6 +145,7 @@ class Call:
     url: str
     params: Dict[str, Any]
     body: Dict[str, Any]
+    is_json: bool
 
 
 @dataclasses.dataclass
@@ -148,13 +174,15 @@ class RecordingRequest(Request):
     @override
     async def _request_wrapper(self, *args: Any, **kwargs: Any) -> bytes:
         params = kwargs.get('params')
-        body = kwargs.get('data', kwargs.get('json'))
+        json_body = kwargs.get('json')
+        body = json_body if json_body is not None else kwargs.get('data')
         self.calls.append(
             Call(
                 method=str(args[0]).lower(),
                 url=str(args[1]),
                 params=params if isinstance(params, dict) else {},
                 body=body if isinstance(body, dict) else {},
+                is_json=json_body is not None,
             )
         )
         raise CapturedError
@@ -169,6 +197,11 @@ class Placeholder(str):
         """Заглушка для аргументов-моделей, которые сериализуются в теле запроса."""
         return {}
 
+    def __getattr__(self, name: str) -> None:
+        """Незаполненное поле аргумента-модели."""
+        if name.startswith('_'):
+            raise AttributeError(name)
+
 
 def camel_case(name: str) -> str:
     """Перевод имени из snake_case в camelCase."""
@@ -179,7 +212,7 @@ def camel_case(name: str) -> str:
 def is_sequence(type_: Any) -> bool:
     """Является ли аннотация списком или кортежем."""
     origin: object = typing.get_origin(type_)
-    return origin in (list, tuple)
+    return origin in ARRAY_ORIGINS
 
 
 def placeholder_for(token: str, type_: Any) -> Any:
@@ -188,15 +221,16 @@ def placeholder_for(token: str, type_: Any) -> Any:
     args = typing.get_args(type_)
     if origin is typing.Union:
         options = [arg for arg in args if arg is not type(None)]
-        option = next((arg for arg in options if is_sequence(arg)), options[0])
+        option = next((arg for arg in options if is_sequence(arg) or arg is bytes), options[0])
         return placeholder_for(token, option)
-    if origin is list:
+    if origin in (list, collections.abc.Sequence):
         return [placeholder_for(token, args[0] if len(args) > 0 else str)]
     if origin is tuple:
         return tuple(placeholder_for(token, arg) for arg in args)
-    if type_ is bool:
-        return True
-    return Placeholder(token)
+    if origin is dict:
+        keys = args[0] if inspect.isclass(args[0]) and issubclass(args[0], Enum) else ()
+        return {key: placeholder_for(token, args[1]) for key in keys}
+    return TYPED_PLACEHOLDERS.get(type_, Placeholder(token))
 
 
 def strip_roles(text: str) -> str:
@@ -383,6 +417,9 @@ class SpecBuilder:
         ]
         tokens = {name: str(NUMERIC_TOKEN_BASE + i) if numeric else f'{{{name}}}' for i, name in enumerate(arguments)}
         kwargs = {name: placeholder_for(tokens[name], method.hints.get(name, str)) for name in arguments}
+        for name in arguments:
+            if (method.name, name) in PATH_ARGUMENTS:
+                kwargs[name] = f'/{tokens[name]}'
 
         self.request.calls.clear()
         with contextlib.suppress(CapturedError):
@@ -417,8 +454,9 @@ class SpecBuilder:
         properties = {
             key: {'type': 'string', 'description': method.arg_docs.get(method.python_name(key), '')}
             for key in call.body
+            if not key.startswith('{')
         }
-        media_type = 'application/x-www-form-urlencoded' if call.method == 'post' else 'application/json'
+        media_type = 'application/json' if call.is_json else 'application/x-www-form-urlencoded'
         return {'content': {media_type: {'schema': {'type': 'object', 'properties': properties}}}}
 
     def response(self, method: Method) -> JSONSchema:
