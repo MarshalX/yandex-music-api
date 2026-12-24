@@ -48,6 +48,24 @@
 
       Класс, представляющий трек в чарте
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` InfiniteFeed
+      :link: yandex_music.landing.infinite_feed
+      :link-type: doc
+
+      Класс, представляющий партию бесконечной ленты
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` InfiniteFeedEntity
+      :link: yandex_music.landing.infinite_feed_entity
+      :link-type: doc
+
+      Класс, представляющий содержимое ряда бесконечной ленты
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` InfiniteFeedRow
+      :link: yandex_music.landing.infinite_feed_row
+      :link-type: doc
+
+      Класс, представляющий ряд бесконечной ленты
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Landing
       :link: yandex_music.landing.landing
       :link-type: doc
@@ -120,6 +138,42 @@
 
       Класс, представляющий продвижение (рекламу)
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` PromotionPreview
+      :link: yandex_music.landing.promotion_preview
+      :link-type: doc
+
+      Класс, представляющий предпросмотр промо
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SpecialHeader
+      :link: yandex_music.landing.special_header
+      :link-type: doc
+
+      Класс, представляющий особую шапку лендинга
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SpecialHeaderButton
+      :link: yandex_music.landing.special_header_button
+      :link-type: doc
+
+      Класс, представляющий кнопку особой шапки лендинга
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SpecialHeaderDoodle
+      :link: yandex_music.landing.special_header_doodle
+      :link-type: doc
+
+      Класс, представляющий рисунок особой шапки лендинга
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SpecialHeaderTheme
+      :link: yandex_music.landing.special_header_theme
+      :link-type: doc
+
+      Класс, представляющий оформление особой шапки лендинга
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` TopByGenre
+      :link: yandex_music.landing.top_by_genre
+      :link-type: doc
+
+      Класс, представляющий популярное в жанре
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` TrackId
       :link: yandex_music.landing.track_id
       :link-type: doc
@@ -144,6 +198,9 @@
    yandex_music.landing.chart_info_menu
    yandex_music.landing.chart_info_menu_item
    yandex_music.landing.chart_item
+   yandex_music.landing.infinite_feed
+   yandex_music.landing.infinite_feed_entity
+   yandex_music.landing.infinite_feed_row
    yandex_music.landing.landing
    yandex_music.landing.landing_item
    yandex_music.landing.landing_item_data
@@ -156,5 +213,11 @@
    yandex_music.landing.play_context
    yandex_music.landing.play_contexts_data
    yandex_music.landing.promotion
+   yandex_music.landing.promotion_preview
+   yandex_music.landing.special_header
+   yandex_music.landing.special_header_button
+   yandex_music.landing.special_header_doodle
+   yandex_music.landing.special_header_theme
+   yandex_music.landing.top_by_genre
    yandex_music.landing.track_id
    yandex_music.landing.track_short_old

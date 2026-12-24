@@ -156,6 +156,18 @@
 
       Класс, представляющий ссылку на официальную страницу исполнителя
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` PersonalTopArtist
+      :link: yandex_music.artist.personal_top_artist
+      :link-type: doc
+
+      Класс, представляющий исполнителя в личном топе
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` PersonalTopArtists
+      :link: yandex_music.artist.personal_top_artists
+      :link-type: doc
+
+      Класс, представляющий личный топ исполнителей
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Ratings
       :link: yandex_music.artist.ratings
       :link-type: doc
@@ -210,6 +222,8 @@
    yandex_music.artist.counts
    yandex_music.artist.description
    yandex_music.artist.link
+   yandex_music.artist.personal_top_artist
+   yandex_music.artist.personal_top_artists
    yandex_music.artist.ratings
    yandex_music.artist.stats
    yandex_music.artist.upcoming_album

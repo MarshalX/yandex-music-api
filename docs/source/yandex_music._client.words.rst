@@ -1,0 +1,5 @@
+Карточки со словами
+===================
+
+.. automodule:: yandex_music._client.words
+   :members:

@@ -1,6 +1,6 @@
 from typing import Dict
 
-from yandex_music import Client, JSONType, SkeletonBlockData, SkeletonSource, SkeletonViewAllAction
+from yandex_music import Client, Cover, JSONType, SkeletonBlockData, SkeletonSource, SkeletonViewAllAction
 
 
 class TestSkeletonBlockData:
@@ -37,6 +37,15 @@ class TestSkeletonBlockData:
         assert obj.source == skeleton_source
         assert obj.title == self.title
         assert obj.show_policy == self.show_policy
+
+    def test_de_json_playlist_block(self, client: Client, cover: Cover) -> None:
+        json_dict: Dict[str, JSONType] = {'playlistType': 'fake-type', 'cover': cover.to_dict()}
+
+        result = SkeletonBlockData.de_json(json_dict, client)
+
+        assert result is not None
+        assert result.playlist_type == 'fake-type'
+        assert result.cover == cover
 
     def test_equality(self, skeleton_source: SkeletonSource) -> None:
         a = SkeletonBlockData(source=skeleton_source, title='A')

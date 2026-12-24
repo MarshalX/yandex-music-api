@@ -238,6 +238,8 @@ from .wave.wave_settings_block import WaveSettingsBlock
 from .wave.wave_settings import WaveSettings
 from .wave.wave_colors import WaveColors
 
+from .wizard.wizard_genre import WizardGenre
+
 
 from .music_history.music_history_item_id import MusicHistoryItemId
 from .music_history.music_history_context_full_model import MusicHistoryContextFullModel
@@ -343,13 +345,81 @@ from .catalogue.catalogue_block_entity import CatalogueBlockEntity
 
 from .playlist.playlist_personal_data import PlaylistPersonalData
 
+from .skeleton.skeleton_show_condition import SkeletonShowCondition
+from .skeleton.skeleton import Skeleton
 
 from .landing.landing_item_data import LandingItemData
 from .landing.landing_item import LandingItem
 from .landing.landing_items_web_meta import LandingItemsWebMeta
 from .landing.landing_items_web import LandingItemsWeb
 from .landing.landing_items import LandingItems
+from .landing.special_header_theme import SpecialHeaderTheme
+from .landing.special_header_button import SpecialHeaderButton
+from .landing.special_header_doodle import SpecialHeaderDoodle
+from .landing.special_header import SpecialHeader
+from .landing.infinite_feed_entity import InfiniteFeedEntity
+from .landing.infinite_feed_row import InfiniteFeedRow
+from .landing.infinite_feed import InfiniteFeed
+from .landing.top_by_genre import TopByGenre
 
+from .track.track_filter import TrackFilter
+from .track.track_filters import TrackFilters
+
+from .feed.feed_promotion_playlist import FeedPromotionPlaylist
+from .feed.feed_promotion import FeedPromotion
+from .feed.feed_wizard_genres import FeedWizardGenres
+from .feed.feed_wizard_artists import FeedWizardArtists
+
+from .artist.personal_top_artist import PersonalTopArtist
+from .artist.personal_top_artists import PersonalTopArtists
+
+from .wheel.wheel_resume_from import WheelResumeFrom
+from .wheel.wheel_item_data import WheelItemData
+from .wheel.wheel_item import WheelItem
+from .wheel.wheel import Wheel
+from .wheel.wheel_context_data import WheelContextData
+from .wheel.wheel_context import WheelContext
+from .wheel.wheel_feedback_item import WheelFeedbackItem
+from .wheel.wheel_feedback import WheelFeedback
+
+from .recap.recap_logos import RecapLogos
+from .recap.recap_background import RecapBackground
+from .recap.recap_meta import RecapMeta
+from .recap.recap_button_data import RecapButtonData
+from .recap.recap_button import RecapButton
+from .recap.recap_disclaimer import RecapDisclaimer
+from .recap.recap_margin import RecapMargin
+from .recap.recap_font_size import RecapFontSize
+from .recap.recap_text_style import RecapTextStyle
+from .recap.recap_size import RecapSize
+from .recap.recap_image import RecapImage
+from .recap.recap_block import RecapBlock
+from .recap.recap_layout import RecapLayout
+from .recap.recap_stats_item import RecapStatsItem
+from .recap.recap_text import RecapText
+from .recap.recap_rectangle import RecapRectangle
+from .recap.recap_collage_image import RecapCollageImage
+from .recap.recap_content_data import RecapContentData
+from .recap.recap_content import RecapContent
+from .recap.recap_animation import RecapAnimation
+from .recap.recap_video import RecapVideo
+from .recap.recap_user_action import RecapUserAction
+from .recap.recap_user_actions import RecapUserActions
+from .recap.recap_backward_entry import RecapBackwardEntry
+from .recap.recap_state import RecapState
+from .recap.recap_slide import RecapSlide
+from .recap.recap_slides import RecapSlides
+
+from .promo.promo_album import PromoAlbum
+
+from .words.words_card_action import WordsCardAction
+from .words.words_card_source import WordsCardSource
+from .words.words_analytic_payload import WordsAnalyticPayload
+from .words.words_card import WordsCard
+from .words.words_card_entry import WordsCardEntry
+from .words.track_words_cards import TrackWordsCards
+from .words.words_viewed_big_card import WordsViewedBigCard
+from .words.words_card_feedback import WordsCardFeedback
 
 from .catalogue.bookshelf_block import BookshelfBlock
 from .catalogue.bookshelf_overview import BookshelfOverview
@@ -360,6 +430,38 @@ from .catalogue.continue_listen import ContinueListen
 from .catalogue.non_music_about_artist import NonMusicAboutArtist
 from .catalogue.non_music_about import NonMusicAbout
 from .catalogue.non_music_episode_about import NonMusicEpisodeAbout
+
+from .feed.feed_wizard_entry_block import FeedWizardEntryBlock
+
+from .landing.promotion_preview import PromotionPreview
+
+from .promo.promo_impression import PromoImpression
+from .promo.promo_utm import PromoUtm
+from .promo.promo_playback_params import PromoPlaybackParams
+from .promo.promo_banner_reporting import PromoBannerReporting
+from .promo.promo_banner import PromoBanner
+from .promo.promo_banners_reporting import PromoBannersReporting
+from .promo.promo_banners import PromoBanners
+from .promo.promo_card_wave import PromoCardWave
+from .promo.promo_card_button import PromoCardButton
+from .promo.promo_card import PromoCard
+from .promo.promo_cards import PromoCards
+
+from .informer.player_informer_track import PlayerInformerTrack
+from .informer.player_informer_image import PlayerInformerImage
+from .informer.player_informer_data import PlayerInformerData
+from .informer.player_informer_concert import PlayerInformerConcert
+from .informer.player_informer_donation import PlayerInformerDonation
+from .informer.player_informer import PlayerInformer
+from .informer.player_informer_analytics import PlayerInformerAnalytics
+from .informer.player_informer_entry import PlayerInformerEntry
+from .informer.player_informers import PlayerInformers
+
+from .words.words_big_card import WordsBigCard
+from .words.words_big_card_context import WordsBigCardContext
+
+from .words.words_action_payload_data import WordsActionPayloadData
+from .words.words_action_payload import WordsActionPayload
 
 
 from .client import Client
@@ -502,6 +604,11 @@ __all__ = [
     'ExperimentsDetails',
     'Fade',
     'Feed',
+    'FeedPromotion',
+    'FeedPromotionPlaylist',
+    'FeedWizardArtists',
+    'FeedWizardEntryBlock',
+    'FeedWizardGenres',
     'FileDownloadInfo',
     'FileInfo',
     'FileInfoBatch',
@@ -515,6 +622,9 @@ __all__ = [
     'Icon',
     'Id',
     'Images',
+    'InfiniteFeed',
+    'InfiniteFeedEntity',
+    'InfiniteFeedRow',
     'InvocationInfo',
     'JSONType',
     'Label',
@@ -578,6 +688,8 @@ __all__ = [
     'PermissionAlerts',
     'Permissions',
     'PersonalPlaylistsData',
+    'PersonalTopArtist',
+    'PersonalTopArtists',
     'Pin',
     'PinData',
     'PinsList',
@@ -585,6 +697,15 @@ __all__ = [
     'PlayContext',
     'PlayContextsData',
     'PlayCounter',
+    'PlayerInformer',
+    'PlayerInformerAnalytics',
+    'PlayerInformerConcert',
+    'PlayerInformerData',
+    'PlayerInformerDonation',
+    'PlayerInformerEntry',
+    'PlayerInformerImage',
+    'PlayerInformerTrack',
+    'PlayerInformers',
     'Playlist',
     'PlaylistAbsence',
     'PlaylistAvailability',
@@ -599,12 +720,52 @@ __all__ = [
     'Presaves',
     'Price',
     'Product',
+    'PromoAlbum',
+    'PromoBanner',
+    'PromoBannerReporting',
+    'PromoBanners',
+    'PromoBannersReporting',
+    'PromoCard',
+    'PromoCardButton',
+    'PromoCardWave',
+    'PromoCards',
     'PromoCodeStatus',
+    'PromoImpression',
+    'PromoPlaybackParams',
+    'PromoUtm',
     'Promotion',
+    'PromotionPreview',
     'Q2vSuggestionFeedback',
     'Queue',
     'QueueItem',
     'Ratings',
+    'RecapAnimation',
+    'RecapBackground',
+    'RecapBackwardEntry',
+    'RecapBlock',
+    'RecapButton',
+    'RecapButtonData',
+    'RecapCollageImage',
+    'RecapContent',
+    'RecapContentData',
+    'RecapDisclaimer',
+    'RecapFontSize',
+    'RecapImage',
+    'RecapLayout',
+    'RecapLogos',
+    'RecapMargin',
+    'RecapMeta',
+    'RecapRectangle',
+    'RecapSize',
+    'RecapSlide',
+    'RecapSlides',
+    'RecapState',
+    'RecapStatsItem',
+    'RecapText',
+    'RecapTextStyle',
+    'RecapUserAction',
+    'RecapUserActions',
+    'RecapVideo',
     'RenewableRemainder',
     'Restrictions',
     'RotorSeed',
@@ -638,12 +799,18 @@ __all__ = [
     'SimilarEntityData',
     'SimilarEntityItem',
     'SimilarTracks',
+    'Skeleton',
     'SkeletonBlock',
     'SkeletonBlockData',
+    'SkeletonShowCondition',
     'SkeletonSource',
     'SkeletonTab',
     'SkeletonViewAllAction',
     'SmartPreviewParams',
+    'SpecialHeader',
+    'SpecialHeaderButton',
+    'SpecialHeaderDoodle',
+    'SpecialHeaderTheme',
     'Station',
     'StationData',
     'StationResult',
@@ -657,8 +824,11 @@ __all__ = [
     'Tag',
     'TagResult',
     'Title',
+    'TopByGenre',
     'Track',
     'TrackAvailability',
+    'TrackFilter',
+    'TrackFilters',
     'TrackFullInfo',
     'TrackId',
     'TrackLyrics',
@@ -672,6 +842,7 @@ __all__ = [
     'TrackV2',
     'TrackV2Error',
     'TrackWithAds',
+    'TrackWordsCards',
     'TracksAvailability',
     'TracksList',
     'TracksV2',
@@ -691,6 +862,26 @@ __all__ = [
     'WaveDefaultStation',
     'WaveSettings',
     'WaveSettingsBlock',
+    'Wheel',
+    'WheelContext',
+    'WheelContextData',
+    'WheelFeedback',
+    'WheelFeedbackItem',
+    'WheelItem',
+    'WheelItemData',
+    'WheelResumeFrom',
+    'WizardGenre',
+    'WordsActionPayload',
+    'WordsActionPayloadData',
+    'WordsAnalyticPayload',
+    'WordsBigCard',
+    'WordsBigCardContext',
+    'WordsCard',
+    'WordsCardAction',
+    'WordsCardEntry',
+    'WordsCardFeedback',
+    'WordsCardSource',
+    'WordsViewedBigCard',
     'YandexMusicModel',
     'YandexMusicObject',
     '__copyright__',

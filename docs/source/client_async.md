@@ -110,6 +110,12 @@ await full_track.download()
 
       ``albums_disclaimer``, ``artists_disclaimer``, ``clips_disclaimer``, ``tracks_disclaimer``
 
+   .. grid-item-card:: Информеры плеера
+      :link: yandex_music._client_async.informers
+      :link-type: doc
+
+      ``player_informers``
+
    .. grid-item-card:: Лейблы
       :link: yandex_music._client_async.labels
       :link-type: doc
@@ -120,7 +126,7 @@ await full_track.download()
       :link: yandex_music._client_async.landing
       :link-type: doc
 
-      ``chart``, ``feed``, ``feed_wizard_is_passed``, ``genres``, ``landing``, ``new_playlists``, ``new_releases``, ``podcasts``, ``tags``
+      ``chart``, ``feed``, ``feed_playlist_seen``, ``feed_promotion``, ``feed_wizard_artists``, ``feed_wizard_entry_block``, ``feed_wizard_finish``, ``feed_wizard_genres``, ``feed_wizard_is_passed``, ``genres``, ``infinite_feed``, ``landing``, ``landing_block_entities``, ``landing_promo_preview``, ``landing_skeleton``, ``landing_special_header``, ``landing_tag_block_entities``, ``new_playlists``, ``new_releases``, ``personal_top_artists``, ``podcasts``, ``tags``, ``top_by_genre``
 
    .. grid-item-card:: Коллекция
       :link: yandex_music._client_async.library
@@ -170,6 +176,12 @@ await full_track.download()
 
       ``users_presaves``, ``users_presaves_add``, ``users_presaves_remove``
 
+   .. grid-item-card:: Продвижение альбомов
+      :link: yandex_music._client_async.promo
+      :link-type: doc
+
+      ``promo_album``, ``promo_block_banners``, ``promo_cards``, ``promo_feedback``
+
    .. grid-item-card:: Очередь
       :link: yandex_music._client_async.queue
       :link-type: doc
@@ -181,6 +193,12 @@ await full_track.download()
       :link-type: doc
 
       ``rotor_account_status``, ``rotor_station_feedback``, ``rotor_station_feedback_radio_started``, ``rotor_station_feedback_skip``, ``rotor_station_feedback_track_finished``, ``rotor_station_feedback_track_started``, ``rotor_station_info``, ``rotor_station_settings2``, ``rotor_station_stream``, ``rotor_station_stream_feedback``, ``rotor_station_tracks``, ``rotor_stations_dashboard``, ``rotor_stations_list``
+
+   .. grid-item-card:: Итоги прослушивания
+      :link: yandex_music._client_async.recap
+      :link-type: doc
+
+      ``recap_artist``, ``recap_kids``, ``recap_podcast``, ``recap_special``, ``recap_user``
 
    .. grid-item-card:: Сессии радио
       :link: yandex_music._client_async.rotor_sessions
@@ -200,6 +218,12 @@ await full_track.download()
 
       ``streams_progress_mark_album_finished``, ``streams_progress_mark_album_unfinished``, ``streams_progress_mark_finished``, ``streams_progress_mark_unfinished``, ``streams_progress_save_current``, ``streams_progress_sync``
 
+   .. grid-item-card:: Фильтры треков
+      :link: yandex_music._client_async.track_filters
+      :link-type: doc
+
+      ``track_filter``, ``track_filters``
+
    .. grid-item-card:: Треки
       :link: yandex_music._client_async.tracks
       :link-type: doc
@@ -218,6 +242,18 @@ await full_track.download()
 
       ``rotor_wave_last``, ``rotor_wave_last_reset``, ``rotor_wave_settings``
 
+   .. grid-item-card:: Колесо рекомендаций
+      :link: yandex_music._client_async.wheel
+      :link-type: doc
+
+      ``wheel``, ``wheel_feedbacks``
+
+   .. grid-item-card:: Карточки со словами
+      :link: yandex_music._client_async.words
+      :link-type: doc
+
+      ``words_big_cards``, ``words_cards``, ``words_cards_feedback``
+
 ```
 
 ```{eval-rst}
@@ -234,6 +270,7 @@ await full_track.download()
    yandex_music._client_async.credits
    yandex_music._client_async.device_auth
    yandex_music._client_async.disclaimers
+   yandex_music._client_async.informers
    yandex_music._client_async.labels
    yandex_music._client_async.landing
    yandex_music._client_async.library
@@ -244,12 +281,17 @@ await full_track.download()
    yandex_music._client_async.pins
    yandex_music._client_async.playlists
    yandex_music._client_async.presaves
+   yandex_music._client_async.promo
    yandex_music._client_async.queue
    yandex_music._client_async.radio
+   yandex_music._client_async.recap
    yandex_music._client_async.rotor_sessions
    yandex_music._client_async.search
    yandex_music._client_async.streams_progress
+   yandex_music._client_async.track_filters
    yandex_music._client_async.tracks
    yandex_music._client_async.ugc
    yandex_music._client_async.wave
+   yandex_music._client_async.wheel
+   yandex_music._client_async.words
 ```

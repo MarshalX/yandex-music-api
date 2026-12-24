@@ -86,6 +86,12 @@ client = Client().init()
 
       ``albums_disclaimer``, ``artists_disclaimer``, ``clips_disclaimer``, ``tracks_disclaimer``
 
+   .. grid-item-card:: Информеры плеера
+      :link: yandex_music._client.informers
+      :link-type: doc
+
+      ``player_informers``
+
    .. grid-item-card:: Лейблы
       :link: yandex_music._client.labels
       :link-type: doc
@@ -96,7 +102,7 @@ client = Client().init()
       :link: yandex_music._client.landing
       :link-type: doc
 
-      ``chart``, ``feed``, ``feed_wizard_is_passed``, ``genres``, ``landing``, ``new_playlists``, ``new_releases``, ``podcasts``, ``tags``
+      ``chart``, ``feed``, ``feed_playlist_seen``, ``feed_promotion``, ``feed_wizard_artists``, ``feed_wizard_entry_block``, ``feed_wizard_finish``, ``feed_wizard_genres``, ``feed_wizard_is_passed``, ``genres``, ``infinite_feed``, ``landing``, ``landing_block_entities``, ``landing_promo_preview``, ``landing_skeleton``, ``landing_special_header``, ``landing_tag_block_entities``, ``new_playlists``, ``new_releases``, ``personal_top_artists``, ``podcasts``, ``tags``, ``top_by_genre``
 
    .. grid-item-card:: Коллекция
       :link: yandex_music._client.library
@@ -146,6 +152,12 @@ client = Client().init()
 
       ``users_presaves``, ``users_presaves_add``, ``users_presaves_remove``
 
+   .. grid-item-card:: Продвижение альбомов
+      :link: yandex_music._client.promo
+      :link-type: doc
+
+      ``promo_album``, ``promo_block_banners``, ``promo_cards``, ``promo_feedback``
+
    .. grid-item-card:: Очередь
       :link: yandex_music._client.queue
       :link-type: doc
@@ -157,6 +169,12 @@ client = Client().init()
       :link-type: doc
 
       ``rotor_account_status``, ``rotor_station_feedback``, ``rotor_station_feedback_radio_started``, ``rotor_station_feedback_skip``, ``rotor_station_feedback_track_finished``, ``rotor_station_feedback_track_started``, ``rotor_station_info``, ``rotor_station_settings2``, ``rotor_station_stream``, ``rotor_station_stream_feedback``, ``rotor_station_tracks``, ``rotor_stations_dashboard``, ``rotor_stations_list``
+
+   .. grid-item-card:: Итоги прослушивания
+      :link: yandex_music._client.recap
+      :link-type: doc
+
+      ``recap_artist``, ``recap_kids``, ``recap_podcast``, ``recap_special``, ``recap_user``
 
    .. grid-item-card:: Сессии радио
       :link: yandex_music._client.rotor_sessions
@@ -176,6 +194,12 @@ client = Client().init()
 
       ``streams_progress_mark_album_finished``, ``streams_progress_mark_album_unfinished``, ``streams_progress_mark_finished``, ``streams_progress_mark_unfinished``, ``streams_progress_save_current``, ``streams_progress_sync``
 
+   .. grid-item-card:: Фильтры треков
+      :link: yandex_music._client.track_filters
+      :link-type: doc
+
+      ``track_filter``, ``track_filters``
+
    .. grid-item-card:: Треки
       :link: yandex_music._client.tracks
       :link-type: doc
@@ -194,6 +218,18 @@ client = Client().init()
 
       ``rotor_wave_last``, ``rotor_wave_last_reset``, ``rotor_wave_settings``
 
+   .. grid-item-card:: Колесо рекомендаций
+      :link: yandex_music._client.wheel
+      :link-type: doc
+
+      ``wheel``, ``wheel_feedbacks``
+
+   .. grid-item-card:: Карточки со словами
+      :link: yandex_music._client.words
+      :link-type: doc
+
+      ``words_big_cards``, ``words_cards``, ``words_cards_feedback``
+
 ```
 
 ```{eval-rst}
@@ -210,6 +246,7 @@ client = Client().init()
    yandex_music._client.credits
    yandex_music._client.device_auth
    yandex_music._client.disclaimers
+   yandex_music._client.informers
    yandex_music._client.labels
    yandex_music._client.landing
    yandex_music._client.library
@@ -220,12 +257,17 @@ client = Client().init()
    yandex_music._client.pins
    yandex_music._client.playlists
    yandex_music._client.presaves
+   yandex_music._client.promo
    yandex_music._client.queue
    yandex_music._client.radio
+   yandex_music._client.recap
    yandex_music._client.rotor_sessions
    yandex_music._client.search
    yandex_music._client.streams_progress
+   yandex_music._client.track_filters
    yandex_music._client.tracks
    yandex_music._client.ugc
    yandex_music._client.wave
+   yandex_music._client.wheel
+   yandex_music._client.words
 ```

@@ -15,6 +15,7 @@ from yandex_music._client.concerts import ConcertsMixin
 from yandex_music._client.credits import CreditsMixin
 from yandex_music._client.device_auth import DeviceAuthMixin
 from yandex_music._client.disclaimers import DisclaimersMixin
+from yandex_music._client.informers import InformersMixin
 from yandex_music._client.labels import LabelsMixin
 from yandex_music._client.landing import LandingMixin
 from yandex_music._client.library import LibraryMixin
@@ -25,14 +26,19 @@ from yandex_music._client.non_music import NonMusicMixin
 from yandex_music._client.pins import PinsMixin
 from yandex_music._client.playlists import PlaylistsMixin
 from yandex_music._client.presaves import PresavesMixin
+from yandex_music._client.promo import PromoMixin
 from yandex_music._client.queue import QueueMixin
 from yandex_music._client.radio import RadioMixin
+from yandex_music._client.recap import RecapMixin
 from yandex_music._client.rotor_sessions import RotorSessionsMixin
 from yandex_music._client.search import SearchMixin
 from yandex_music._client.streams_progress import StreamsProgressMixin
+from yandex_music._client.track_filters import TrackFiltersMixin
 from yandex_music._client.tracks import TracksMixin
 from yandex_music._client.ugc import UgcMixin
 from yandex_music._client.wave import WaveMixin
+from yandex_music._client.wheel import WheelMixin
+from yandex_music._client.words import WordsMixin
 from yandex_music.utils.json_backend import JsonBackend
 from yandex_music.utils.request import Request
 from yandex_music.utils.schema_mismatch import SchemaMismatchHandler
@@ -48,6 +54,7 @@ class Client(
     CreditsMixin,
     DeviceAuthMixin,
     DisclaimersMixin,
+    InformersMixin,
     LabelsMixin,
     LandingMixin,
     LibraryMixin,
@@ -68,6 +75,11 @@ class Client(
     QueueMixin,
     NonMusicMixin,
     ChildrenLandingMixin,
+    TrackFiltersMixin,
+    WheelMixin,
+    RecapMixin,
+    PromoMixin,
+    WordsMixin,
     YandexMusicObject,
 ):
     """Класс, представляющий клиент Yandex Music.

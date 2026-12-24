@@ -6,6 +6,12 @@
 .. grid:: 2
    :gutter: 2
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Skeleton
+      :link: yandex_music.skeleton.skeleton
+      :link-type: doc
+
+      Класс, представляющий скелетон страницы
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SkeletonBlock
       :link: yandex_music.skeleton.skeleton_block
       :link-type: doc
@@ -17,6 +23,12 @@
       :link-type: doc
 
       Класс, представляющий данные блока скелетона
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SkeletonShowCondition
+      :link: yandex_music.skeleton.skeleton_show_condition
+      :link-type: doc
+
+      Класс, представляющий условие показа блока скелетона
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` SkeletonSource
       :link: yandex_music.skeleton.skeleton_source
@@ -41,8 +53,10 @@
    :hidden:
    :maxdepth: 1
 
+   yandex_music.skeleton.skeleton
    yandex_music.skeleton.skeleton_block
    yandex_music.skeleton.skeleton_block_data
+   yandex_music.skeleton.skeleton_show_condition
    yandex_music.skeleton.skeleton_source
    yandex_music.skeleton.skeleton_tab
    yandex_music.skeleton.skeleton_view_all_action

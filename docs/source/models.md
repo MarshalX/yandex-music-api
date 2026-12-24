@@ -331,6 +331,7 @@
    yandex_music.experiment
    yandex_music.feed
    yandex_music.genre
+   yandex_music.informer
    yandex_music.label
    yandex_music.landing
    yandex_music.library
@@ -340,7 +341,9 @@
    yandex_music.play
    yandex_music.playlist
    yandex_music.presave
+   yandex_music.promo
    yandex_music.queue
+   yandex_music.recap
    yandex_music.rotor
    yandex_music.search
    yandex_music.shot
@@ -350,6 +353,9 @@
    yandex_music.track
    yandex_music.ugc
    yandex_music.wave
+   yandex_music.wheel
+   yandex_music.wizard
+   yandex_music.words
    yandex_music.content_restrictions
    yandex_music.cover
    yandex_music.cover_derived_colors

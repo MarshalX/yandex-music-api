@@ -79,14 +79,34 @@
       "description": "Миксин для методов, связанных с закреплёнными элементами."
     },
     {
+      "name": "Информеры плеера",
+      "x-displayName": "💬 Информеры плеера",
+      "description": "Миксин для методов, связанных с информерами плеера."
+    },
+    {
       "name": "История прослушивания",
       "x-displayName": "🕘 История прослушивания",
       "description": "Миксин для методов, связанных с историей прослушивания."
     },
     {
+      "name": "Итоги прослушивания",
+      "x-displayName": "📊 Итоги прослушивания",
+      "description": "Миксин для методов, связанных с итогами прослушивания."
+    },
+    {
+      "name": "Карточки со словами",
+      "x-displayName": "📝 Карточки со словами",
+      "description": "Миксин для методов, связанных с карточками со словами о треках."
+    },
+    {
       "name": "Книги и подкасты",
       "x-displayName": "🎧 Книги и подкасты",
       "description": "Миксин для методов, связанных с аудиокнигами и подкастами."
+    },
+    {
+      "name": "Колесо рекомендаций",
+      "x-displayName": "🎡 Колесо рекомендаций",
+      "description": "Миксин для методов, связанных с колесом рекомендаций."
     },
     {
       "name": "Коллекция",
@@ -144,6 +164,11 @@
       "description": "Миксин для методов, связанных с предсохранениями альбомов."
     },
     {
+      "name": "Продвижение альбомов",
+      "x-displayName": "📣 Продвижение альбомов",
+      "description": "Миксин для методов, связанных с рекламным продвижением альбомов."
+    },
+    {
       "name": "Радио",
       "x-displayName": "📻 Радио",
       "description": "Миксин для методов, связанных с радио (rotor)."
@@ -162,6 +187,11 @@
       "name": "Треки",
       "x-displayName": "🎵 Треки",
       "description": "Миксин для методов, связанных с треками."
+    },
+    {
+      "name": "Фильтры треков",
+      "x-displayName": "🎚️ Фильтры треков",
+      "description": "Миксин для методов, связанных с фильтрами треков."
     }
   ],
   "paths": {
@@ -3560,6 +3590,192 @@
         ]
       }
     },
+    "/feed/playlists/seen": {
+      "get": {
+        "operationId": "feed_playlist_seen",
+        "summary": "Отметка плейлиста из ленты просмотренным.",
+        "description": "Метод библиотеки: [`Client.feed_playlist_seen`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.feed_playlist_seen)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "playlistId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор плейлиста.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.feed_playlist_seen(playlist_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.feed_playlist_seen(playlist_id=...)"
+          }
+        ]
+      }
+    },
+    "/feed/promotions/{promo_id}": {
+      "get": {
+        "operationId": "feed_promotion",
+        "summary": "Получение промо из ленты.",
+        "description": "Метод библиотеки: [`Client.feed_promotion`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.feed_promotion)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "promo_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор промо.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "checkContent",
+            "in": "query",
+            "required": false,
+            "description": "Проверять ли доступность содержимого.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/FeedPromotion"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.feed_promotion(promo_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.feed_promotion(promo_id=...)"
+          }
+        ]
+      }
+    },
+    "/feed/wizard/entry-block": {
+      "get": {
+        "operationId": "feed_wizard_entry_block",
+        "summary": "Получение приглашения выбрать любимых исполнителей.",
+        "description": "Метод библиотеки: [`Client.feed_wizard_entry_block`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.feed_wizard_entry_block)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "artist-ids",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/FeedWizardEntryBlock"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.feed_wizard_entry_block(artist_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.feed_wizard_entry_block(artist_ids=...)"
+          }
+        ]
+      }
+    },
     "/feed/wizard/is-passed": {
       "get": {
         "operationId": "feed_wizard_is_passed",
@@ -3606,6 +3822,334 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.feed_wizard_is_passed()"
+          }
+        ]
+      }
+    },
+    "/feed/wizard2-new/finish": {
+      "post": {
+        "operationId": "feed_wizard_finish",
+        "summary": "Завершение выбора любимых исполнителей.",
+        "description": "Метод библиотеки: [`Client.feed_wizard_finish`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.feed_wizard_finish)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "genre": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор жанра."
+                  },
+                  "likedArtists": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы понравившихся исполнителей."
+                  },
+                  "unlikedArtists": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы исполнителей со снятой отметкой."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.feed_wizard_finish(genre=..., liked_artists=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.feed_wizard_finish(genre=..., liked_artists=...)"
+          }
+        ]
+      }
+    },
+    "/feed/wizard2-new/get-artists-by-genre": {
+      "post": {
+        "operationId": "feed_wizard_artists",
+        "summary": "Получение исполнителей жанра для выбора любимых.",
+        "description": "Метод библиотеки: [`Client.feed_wizard_artists`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.feed_wizard_artists)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "genre": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор жанра."
+                  },
+                  "countOfNewArtists": {
+                    "type": "string",
+                    "description": "Количество новых исполнителей."
+                  },
+                  "showedArtists": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы уже показанных исполнителей."
+                  },
+                  "likedArtists": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы понравившихся исполнителей."
+                  },
+                  "unlikedArtists": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы исполнителей со снятой отметкой."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/FeedWizardArtists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.feed_wizard_artists(genre=..., count_of_new_artists=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.feed_wizard_artists(genre=..., count_of_new_artists=...)"
+          }
+        ]
+      }
+    },
+    "/feed/wizard2-new/get-genres": {
+      "get": {
+        "operationId": "feed_wizard_genres",
+        "summary": "Получение жанров для выбора любимых исполнителей.",
+        "description": "Метод библиотеки: [`Client.feed_wizard_genres`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.feed_wizard_genres)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/FeedWizardGenres"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.feed_wizard_genres()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.feed_wizard_genres()"
+          }
+        ]
+      }
+    },
+    "/filters/tracks": {
+      "post": {
+        "operationId": "track_filters",
+        "summary": "Получение фильтров, подходящих к набору треков.",
+        "description": "Метод библиотеки: [`Client.track_filters`](https://ym.marshal.dev/yandex_music._client.track_filters/#yandex_music._client.track_filters.TrackFiltersMixin.track_filters)",
+        "tags": [
+          "Фильтры треков"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "trackIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы треков."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TrackFilters"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.track_filters(track_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.track_filters(track_ids=...)"
+          }
+        ]
+      }
+    },
+    "/filters/{filter_id}": {
+      "get": {
+        "operationId": "track_filter",
+        "summary": "Получение названия фильтра треков.",
+        "description": "Метод библиотеки: [`Client.track_filter`](https://ym.marshal.dev/yandex_music._client.track_filters/#yandex_music._client.track_filters.TrackFiltersMixin.track_filter)",
+        "tags": [
+          "Фильтры треков"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "filter_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор фильтра.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TrackFilter"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.track_filter(filter_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.track_filter(filter_id=...)"
           }
         ]
       }
@@ -3870,6 +4414,83 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_file_info_batch(track_ids=...)"
+          }
+        ]
+      }
+    },
+    "/infinite-feed": {
+      "get": {
+        "operationId": "infinite_feed",
+        "summary": "Получение партии бесконечной ленты.",
+        "description": "Метод библиотеки: [`Client.infinite_feed`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.infinite_feed)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "batchNumber",
+            "in": "query",
+            "required": false,
+            "description": "Номер партии.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "supportedBlocks",
+            "in": "query",
+            "required": false,
+            "description": "Поддерживаемые блоки.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "landingType",
+            "in": "query",
+            "required": false,
+            "description": "Тип лендинга.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/InfiniteFeed"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.infinite_feed()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.infinite_feed()"
           }
         ]
       }
@@ -4318,6 +4939,92 @@
         ]
       }
     },
+    "/landing-blocks/entities/tag/{metatag_id}/block/{block_type}": {
+      "get": {
+        "operationId": "landing_tag_block_entities",
+        "summary": "Получение содержимого блока метатега.",
+        "description": "Метод библиотеки: [`Client.landing_tag_block_entities`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.landing_tag_block_entities)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "metatag_id",
+            "in": "path",
+            "required": true,
+            "description": "Тег (например, `rock`) или уникальный идентификатор метатега. Для типов `micro_genre_*` нужен микрожанр.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "block_type",
+            "in": "path",
+            "required": true,
+            "description": "Тип блока.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "page-size",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LandingItems"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.landing_tag_block_entities(metatag_id=..., block_type=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.landing_tag_block_entities(metatag_id=..., block_type=...)"
+          }
+        ]
+      }
+    },
     "/landing-blocks/non-music/continue-listen": {
       "get": {
         "operationId": "non_music_continue_listen",
@@ -4377,6 +5084,260 @@
         ]
       }
     },
+    "/landing/block/{block_id}/entities": {
+      "get": {
+        "operationId": "landing_block_entities",
+        "summary": "Получение содержимого блока лендинга.",
+        "description": "Метод библиотеки: [`Client.landing_block_entities`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.landing_block_entities)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "block_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор блока.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/LandingItems"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.landing_block_entities(block_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.landing_block_entities(block_id=...)"
+          }
+        ]
+      }
+    },
+    "/landing/promo/preview": {
+      "get": {
+        "operationId": "landing_promo_preview",
+        "summary": "Получение предпросмотра промо.",
+        "description": "Метод библиотеки: [`Client.landing_promo_preview`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.landing_promo_preview)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "promoId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор промо.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PromotionPreview"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.landing_promo_preview(promo_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.landing_promo_preview(promo_id=...)"
+          }
+        ]
+      }
+    },
+    "/landing/skeleton/main": {
+      "get": {
+        "operationId": "landing_skeleton",
+        "summary": "Получение скелетона страницы.",
+        "description": "Метод библиотеки: [`Client.landing_skeleton`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.landing_skeleton)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "showWizard",
+            "in": "query",
+            "required": false,
+            "description": "Показывать ли блок выбора любимых исполнителей.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "locations",
+            "in": "query",
+            "required": false,
+            "description": "Места показа.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Skeleton"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.landing_skeleton()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.landing_skeleton()"
+          }
+        ]
+      }
+    },
+    "/landing/special-header": {
+      "get": {
+        "operationId": "landing_special_header",
+        "summary": "Получение особой шапки лендинга.",
+        "description": "Метод библиотеки: [`Client.landing_special_header`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.landing_special_header)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/SpecialHeader"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.landing_special_header()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.landing_special_header()"
+          }
+        ]
+      }
+    },
     "/landing3": {
       "get": {
         "operationId": "landing",
@@ -4397,15 +5358,6 @@
             "in": "query",
             "required": false,
             "description": "Блок или список блоков необходимых для выдачи.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "eitherUserId",
-            "in": "query",
-            "required": false,
-            "description": "",
             "schema": {
               "type": "string"
             }
@@ -6289,6 +7241,56 @@
         ]
       }
     },
+    "/personal/top/artists/month": {
+      "get": {
+        "operationId": "personal_top_artists",
+        "summary": "Получение личного топа исполнителей за месяц.",
+        "description": "Метод библиотеки: [`Client.personal_top_artists`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.personal_top_artists)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PersonalTopArtists"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.personal_top_artists()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.personal_top_artists()"
+          }
+        ]
+      }
+    },
     "/pin/album": {
       "put": {
         "operationId": "pin_album",
@@ -6968,6 +7970,80 @@
         ]
       }
     },
+    "/player-informers": {
+      "post": {
+        "operationId": "player_informers",
+        "summary": "Получение информеров плеера.",
+        "description": "Метод библиотеки: [`Client.player_informers`](https://ym.marshal.dev/yandex_music._client.informers/#yandex_music._client.informers.InformersMixin.player_informers)",
+        "tags": [
+          "Информеры плеера"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "locations",
+            "in": "query",
+            "required": false,
+            "description": "Места показа.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "tracks": {
+                    "type": "string",
+                    "description": "Треки."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PlayerInformers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.player_informers(tracks=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.player_informers(tracks=...)"
+          }
+        ]
+      }
+    },
     "/playlist/{playlist_uuid}": {
       "get": {
         "operationId": "playlist",
@@ -7414,6 +8490,222 @@
         ]
       }
     },
+    "/promo/albums/{album_id}": {
+      "get": {
+        "operationId": "promo_album",
+        "summary": "Получение сведений о продвижении альбома.",
+        "description": "Метод библиотеки: [`Client.promo_album`](https://ym.marshal.dev/yandex_music._client.promo/#yandex_music._client.promo.PromoMixin.promo_album)",
+        "tags": [
+          "Продвижение альбомов"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "album_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор альбома.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          },
+          {
+            "name": "campaignId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор кампании.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PromoAlbum"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.promo_album(album_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.promo_album(album_id=...)"
+          }
+        ]
+      }
+    },
+    "/promo/block/banners": {
+      "get": {
+        "operationId": "promo_block_banners",
+        "summary": "Получение рекламных баннеров альбомов.",
+        "description": "Метод библиотеки: [`Client.promo_block_banners`](https://ym.marshal.dev/yandex_music._client.promo/#yandex_music._client.promo.PromoMixin.promo_block_banners)",
+        "tags": [
+          "Продвижение альбомов"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "deduplicateNewReleases",
+            "in": "query",
+            "required": false,
+            "description": "Исключать ли новинки, показанные в других блоках.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "impId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор показа.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PromoBanners"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.promo_block_banners()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.promo_block_banners()"
+          }
+        ]
+      }
+    },
+    "/promo/feedback": {
+      "post": {
+        "operationId": "promo_feedback",
+        "summary": "Отправка реакции на рекламное продвижение.",
+        "description": "Метод библиотеки: [`Client.promo_feedback`](https://ym.marshal.dev/yandex_music._client.promo/#yandex_music._client.promo.PromoMixin.promo_feedback)",
+        "tags": [
+          "Продвижение альбомов"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reaction": {
+                    "type": "string",
+                    "description": "Реакция."
+                  },
+                  "yclid": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор рекламного клика."
+                  },
+                  "campaignId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор кампании."
+                  },
+                  "trackId": {
+                    "type": "string",
+                    "description": "Уникальный идентификатор трека."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.promo_feedback(reaction=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.promo_feedback(reaction=...)"
+          }
+        ]
+      }
+    },
     "/queues": {
       "post": {
         "operationId": "queue_create",
@@ -7657,6 +8949,289 @@
         ]
       }
     },
+    "/recap-slides/artist/{artist_id}": {
+      "get": {
+        "operationId": "recap_artist",
+        "summary": "Получение итогов исполнителя.",
+        "description": "Метод библиотеки: [`Client.recap_artist`](https://ym.marshal.dev/yandex_music._client.recap/#yandex_music._client.recap.RecapMixin.recap_artist)",
+        "tags": [
+          "Итоги прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "artist_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор исполнителя.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RecapSlides"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.recap_artist(artist_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.recap_artist(artist_id=...)"
+          }
+        ]
+      }
+    },
+    "/recap-slides/kids": {
+      "get": {
+        "operationId": "recap_kids",
+        "summary": "Получение детских итогов.",
+        "description": "Метод библиотеки: [`Client.recap_kids`](https://ym.marshal.dev/yandex_music._client.recap/#yandex_music._client.recap.RecapMixin.recap_kids)",
+        "tags": [
+          "Итоги прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RecapSlides"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.recap_kids()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.recap_kids()"
+          }
+        ]
+      }
+    },
+    "/recap-slides/podcast/{podcast_id}": {
+      "get": {
+        "operationId": "recap_podcast",
+        "summary": "Получение итогов подкаста.",
+        "description": "Метод библиотеки: [`Client.recap_podcast`](https://ym.marshal.dev/yandex_music._client.recap/#yandex_music._client.recap.RecapMixin.recap_podcast)",
+        "tags": [
+          "Итоги прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "podcast_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор альбома подкаста.",
+            "schema": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RecapSlides"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.recap_podcast(podcast_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.recap_podcast(podcast_id=...)"
+          }
+        ]
+      }
+    },
+    "/recap-slides/special/{campaign_id}": {
+      "get": {
+        "operationId": "recap_special",
+        "summary": "Получение итогов особой кампании.",
+        "description": "Метод библиотеки: [`Client.recap_special`](https://ym.marshal.dev/yandex_music._client.recap/#yandex_music._client.recap.RecapMixin.recap_special)",
+        "tags": [
+          "Итоги прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "campaign_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор кампании.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RecapSlides"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.recap_special(campaign_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.recap_special(campaign_id=...)"
+          }
+        ]
+      }
+    },
+    "/recap-slides/user": {
+      "get": {
+        "operationId": "recap_user",
+        "summary": "Получение итогов пользователя.",
+        "description": "Метод библиотеки: [`Client.recap_user`](https://ym.marshal.dev/yandex_music._client.recap/#yandex_music._client.recap.RecapMixin.recap_user)",
+        "tags": [
+          "Итоги прослушивания"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RecapSlides"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.recap_user()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.recap_user()"
+          }
+        ]
+      }
+    },
     "/resources/v2/file-info": {
       "get": {
         "operationId": "tracks_file_info_v2",
@@ -7864,6 +9439,65 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_file_info_v2_batch(track_ids=...)"
+          }
+        ]
+      }
+    },
+    "/rewind/cards/promo/{cards_id}": {
+      "get": {
+        "operationId": "promo_cards",
+        "summary": "Получение набора промо карточек.",
+        "description": "Метод библиотеки: [`Client.promo_cards`](https://ym.marshal.dev/yandex_music._client.promo/#yandex_music._client.promo.PromoMixin.promo_cards)",
+        "tags": [
+          "Продвижение альбомов"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "cards_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор набора.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/PromoCards"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.promo_cards(cards_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.promo_cards(cards_id=...)"
           }
         ]
       }
@@ -10317,6 +11951,119 @@
           }
         ],
         "security": []
+      }
+    },
+    "/top/{category}": {
+      "get": {
+        "operationId": "top_by_genre",
+        "summary": "Получение популярного в жанре.",
+        "description": "Метод библиотеки: [`Client.top_by_genre`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.top_by_genre)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "category",
+            "in": "path",
+            "required": true,
+            "description": "Категория.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "genre",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор жанра.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "description": "Период.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "Номер страницы.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "popularTracksPerArtist",
+            "in": "query",
+            "required": false,
+            "description": "Количество популярных треков на исполнителя.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "chartRegion",
+            "in": "query",
+            "required": false,
+            "description": "Регион чарта, например `russia`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/TopByGenre"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.top_by_genre(category=..., genre=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.top_by_genre(category=..., genre=...)"
+          }
+        ]
       }
     },
     "/tracks": {
@@ -14616,6 +16363,374 @@
           }
         ]
       }
+    },
+    "/wheel/feedbacks": {
+      "post": {
+        "operationId": "wheel_feedbacks",
+        "summary": "Отправка обратной связи по колесу.",
+        "description": "Метод библиотеки: [`Client.wheel_feedbacks`](https://ym.marshal.dev/yandex_music._client.wheel/#yandex_music._client.wheel.WheelMixin.wheel_feedbacks)",
+        "tags": [
+          "Колесо рекомендаций"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "feedbacks": {
+                    "type": "string",
+                    "description": "Обратная связь."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wheel_feedbacks(feedbacks=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wheel_feedbacks(feedbacks=...)"
+          }
+        ]
+      }
+    },
+    "/wheel/new": {
+      "post": {
+        "operationId": "wheel",
+        "summary": "Получение нового колеса рекомендаций.",
+        "description": "Метод библиотеки: [`Client.wheel`](https://ym.marshal.dev/yandex_music._client.wheel/#yandex_music._client.wheel.WheelMixin.wheel)",
+        "tags": [
+          "Колесо рекомендаций"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "context": {
+                    "type": "string",
+                    "description": "Контекст воспроизведения. По умолчанию пустой."
+                  },
+                  "feedbacks": {
+                    "type": "string",
+                    "description": "Обратная связь по прошлым колёсам."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/Wheel"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wheel()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wheel()"
+          }
+        ]
+      }
+    },
+    "/words/big-cards": {
+      "post": {
+        "operationId": "words_big_cards",
+        "summary": "Получение больших карточек со словами.",
+        "description": "Метод библиотеки: [`Client.words_big_cards`](https://ym.marshal.dev/yandex_music._client.words/#yandex_music._client.words.WordsMixin.words_big_cards)",
+        "tags": [
+          "Карточки со словами"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bigCardIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы больших карточек."
+                  },
+                  "bigCardContexts": {
+                    "type": "string",
+                    "description": "Места показа карточек."
+                  },
+                  "actionProvider": {
+                    "type": "string",
+                    "description": "Источник действий."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WordsBigCard"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.words_big_cards(big_card_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.words_big_cards(big_card_ids=...)"
+          }
+        ]
+      }
+    },
+    "/words/cards": {
+      "post": {
+        "operationId": "words_cards",
+        "summary": "Получение карточек со словами для треков.",
+        "description": "Метод библиотеки: [`Client.words_cards`](https://ym.marshal.dev/yandex_music._client.words/#yandex_music._client.words.WordsMixin.words_cards)",
+        "tags": [
+          "Карточки со словами"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "locations",
+            "in": "query",
+            "required": false,
+            "description": "Места показа.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "trackIds": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы треков."
+                  },
+                  "viewedCards": {
+                    "type": "string",
+                    "description": "Уникальные идентификаторы просмотренных карточек."
+                  },
+                  "viewedBigCards": {
+                    "type": "string",
+                    "description": "Просмотренные большие карточки."
+                  },
+                  "actionProvider": {
+                    "type": "string",
+                    "description": "Источник действий."
+                  },
+                  "waveContext": {
+                    "type": "string",
+                    "description": ""
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TrackWordsCards"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.words_cards(track_ids=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.words_cards(track_ids=...)"
+          }
+        ]
+      }
+    },
+    "/words/cards/feedback": {
+      "put": {
+        "operationId": "words_cards_feedback",
+        "summary": "Отправка оценок карточек со словами.",
+        "description": "Метод библиотеки: [`Client.words_cards_feedback`](https://ym.marshal.dev/yandex_music._client.words/#yandex_music._client.words.WordsMixin.words_cards_feedback)",
+        "tags": [
+          "Карточки со словами"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "feedback": {
+                    "type": "string",
+                    "description": "Оценки карточек."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.words_cards_feedback(feedback=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.words_cards_feedback(feedback=...)"
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -18580,6 +20695,184 @@
           "days"
         ]
       },
+      "FeedPromotion": {
+        "type": "object",
+        "description": "Класс, представляющий промо из ленты.",
+        "properties": {
+          "promoId": {
+            "type": "string",
+            "description": "Уникальный идентификатор промо."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "heading": {
+            "type": "string",
+            "description": "Надпись над заголовком."
+          },
+          "category": {
+            "type": "string",
+            "description": "Категория."
+          },
+          "titleUrl": {
+            "type": "string",
+            "description": "Ссылка заголовка."
+          },
+          "subtitleUrl": {
+            "type": "string",
+            "description": "Ссылка подзаголовка."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание."
+          },
+          "background": {
+            "type": "string",
+            "description": "Цвет фона."
+          },
+          "imagePosition": {
+            "type": "string",
+            "description": "Положение изображения."
+          },
+          "promotionType": {
+            "type": "string",
+            "description": "Тип промо."
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Дата начала."
+          },
+          "pager": {
+            "$ref": "#/components/schemas/Pager",
+            "description": "Пагинатор."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          },
+          "albums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Album"
+            },
+            "description": "Альбомы."
+          },
+          "playlists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeedPromotionPlaylist"
+            },
+            "description": "Плейлисты."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": {}
+                },
+                {
+                  "type": "array",
+                  "items": {}
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                }
+              ]
+            },
+            "description": "Теги. Тип элемента неизвестен: API возвращает пустой список."
+          }
+        }
+      },
+      "FeedPromotionPlaylist": {
+        "type": "object",
+        "description": "Класс, представляющий плейлист в промо.",
+        "properties": {
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          }
+        }
+      },
+      "FeedWizardArtists": {
+        "type": "object",
+        "description": "Класс, представляющий исполнителей жанра для выбора любимых.",
+        "properties": {
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          },
+          "likedArtists": {
+            "type": "array",
+            "items": {
+              "type": [
+                "string",
+                "integer"
+              ]
+            },
+            "description": "Уникальные идентификаторы выбранных исполнителей."
+          }
+        }
+      },
+      "FeedWizardEntryBlock": {
+        "type": "object",
+        "description": "Класс, представляющий приглашение выбрать любимых исполнителей.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          },
+          "needToPassWizard": {
+            "type": "boolean",
+            "description": "Нужно ли пройти выбор исполнителей."
+          }
+        }
+      },
+      "FeedWizardGenres": {
+        "type": "object",
+        "description": "Класс, представляющий жанры для выбора любимых исполнителей.",
+        "properties": {
+          "genres": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WizardGenre"
+            },
+            "description": "Жанры."
+          }
+        }
+      },
       "FileDownloadInfo": {
         "type": "object",
         "description": "Класс, представляющий информацию о файле трека для загрузки.",
@@ -18935,6 +21228,78 @@
         "type": "object",
         "description": "Класс, представляющий изображение жанра.",
         "properties": {}
+      },
+      "InfiniteFeed": {
+        "type": "object",
+        "description": "Класс, представляющий партию бесконечной ленты.",
+        "properties": {
+          "batchNumber": {
+            "type": "integer",
+            "description": "Номер партии."
+          },
+          "hasNextBatch": {
+            "type": "boolean",
+            "description": "Есть ли следующая партия."
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InfiniteFeedRow"
+            },
+            "description": "Ряды."
+          },
+          "pumpkin": {
+            "type": "boolean",
+            "description": "Используется ли запасной ответ."
+          }
+        }
+      },
+      "InfiniteFeedEntity": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое ряда бесконечной ленты.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип содержимого."
+          },
+          "autoPlaylistType": {
+            "type": "string",
+            "description": "Тип умного плейлиста."
+          },
+          "data": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          }
+        }
+      },
+      "InfiniteFeedRow": {
+        "type": "object",
+        "description": "Класс, представляющий ряд бесконечной ленты.",
+        "properties": {
+          "rowId": {
+            "type": "string",
+            "description": "Уникальный идентификатор ряда."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип ряда."
+          },
+          "typeForFrom": {
+            "type": "string",
+            "description": "Откуда начато воспроизведение."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "entities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InfiniteFeedEntity"
+            },
+            "description": "Содержимое."
+          }
+        }
       },
       "InvocationInfo": {
         "type": "object",
@@ -20506,6 +22871,37 @@
           "isWizardPassed"
         ]
       },
+      "PersonalTopArtist": {
+        "type": "object",
+        "description": "Класс, представляющий исполнителя в личном топе.",
+        "properties": {
+          "artist": {
+            "$ref": "#/components/schemas/Artist",
+            "description": "Исполнитель."
+          },
+          "listenTimeSeconds": {
+            "type": "integer",
+            "description": "Время прослушивания в секундах."
+          },
+          "top": {
+            "$ref": "#/components/schemas/ChartPosition",
+            "description": "Позиция в топе."
+          }
+        }
+      },
+      "PersonalTopArtists": {
+        "type": "object",
+        "description": "Класс, представляющий личный топ исполнителей.",
+        "properties": {
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonalTopArtist"
+            },
+            "description": "Исполнители."
+          }
+        }
+      },
       "Pin": {
         "type": "object",
         "description": "Класс, представляющий закреплённый элемент.",
@@ -20643,6 +23039,137 @@
           "description",
           "updated"
         ]
+      },
+      "PlayerInformer": {
+        "type": "object",
+        "description": "Класс, представляющий информер плеера.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип информера."
+          },
+          "informerData": {
+            "$ref": "#/components/schemas/PlayerInformerData",
+            "description": "Данные обычного информера."
+          },
+          "concertData": {
+            "$ref": "#/components/schemas/PlayerInformerConcert",
+            "description": "Данные информера о концерте."
+          },
+          "donationData": {
+            "$ref": "#/components/schemas/PlayerInformerDonation",
+            "description": "Данные информера о сборе."
+          }
+        }
+      },
+      "PlayerInformerAnalytics": {
+        "type": "object",
+        "description": "Класс, представляющий данные информера для аналитики.",
+        "properties": {
+          "segment": {
+            "type": "string",
+            "description": "Сегмент."
+          }
+        }
+      },
+      "PlayerInformerConcert": {
+        "type": "object",
+        "description": "Класс, представляющий данные информера о концерте.",
+        "properties": {
+          "concert": {
+            "$ref": "#/components/schemas/Concert",
+            "description": "Концерт."
+          }
+        }
+      },
+      "PlayerInformerData": {
+        "type": "object",
+        "description": "Класс, представляющий данные обычного информера плеера.",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "linkUrl": {
+            "type": "string",
+            "description": "Ссылка."
+          },
+          "image": {
+            "$ref": "#/components/schemas/PlayerInformerImage",
+            "description": "Изображение."
+          }
+        }
+      },
+      "PlayerInformerDonation": {
+        "type": "object",
+        "description": "Класс, представляющий данные информера о сборе.",
+        "properties": {
+          "artistId": {
+            "type": "integer",
+            "description": "Уникальный идентификатор исполнителя."
+          },
+          "tipUrl": {
+            "type": "string",
+            "description": "Ссылка на сбор."
+          },
+          "goal": {
+            "$ref": "#/components/schemas/ArtistDonationGoal",
+            "description": "Цель сбора."
+          }
+        }
+      },
+      "PlayerInformerEntry": {
+        "type": "object",
+        "description": "Класс, представляющий информер для трека из запроса.",
+        "properties": {
+          "indexInBatch": {
+            "type": "integer",
+            "description": "Номер трека в запросе."
+          },
+          "artistId": {
+            "type": "string",
+            "description": "Уникальный идентификатор исполнителя."
+          },
+          "informer": {
+            "$ref": "#/components/schemas/PlayerInformer",
+            "description": "Информер."
+          },
+          "error": {
+            "type": "string",
+            "description": "Ошибка."
+          },
+          "analyticsPayload": {
+            "$ref": "#/components/schemas/PlayerInformerAnalytics",
+            "description": "Данные для аналитики."
+          }
+        }
+      },
+      "PlayerInformerImage": {
+        "type": "object",
+        "description": "Класс, представляющий изображение информера плеера.",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "isTintable": {
+            "type": "boolean",
+            "description": "Можно ли перекрашивать изображение."
+          }
+        }
+      },
+      "PlayerInformers": {
+        "type": "object",
+        "description": "Класс, представляющий информеры плеера.",
+        "properties": {
+          "informers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlayerInformerEntry"
+            },
+            "description": "Информеры."
+          }
+        }
       },
       "Playlist": {
         "type": "object",
@@ -21327,6 +23854,181 @@
           "plus"
         ]
       },
+      "PromoAlbum": {
+        "type": "object",
+        "description": "Класс, представляющий рекламное продвижение альбома.",
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "Активно ли продвижение."
+          }
+        }
+      },
+      "PromoBanner": {
+        "type": "object",
+        "description": "Класс, представляющий рекламный баннер альбома.",
+        "properties": {
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "coverContentMode": {
+            "type": "string",
+            "description": "Способ отображения обложки."
+          },
+          "advertiserArtistId": {
+            "type": "string",
+            "description": "Уникальный идентификатор исполнителя рекламодателя."
+          },
+          "playbackParams": {
+            "$ref": "#/components/schemas/PromoPlaybackParams",
+            "description": "Параметры воспроизведения."
+          },
+          "reporting": {
+            "$ref": "#/components/schemas/PromoBannerReporting",
+            "description": "Учёт нажатий."
+          },
+          "adImpressions": {
+            "$ref": "#/components/schemas/PromoImpression",
+            "description": "Учёт показа баннера."
+          }
+        }
+      },
+      "PromoBannerReporting": {
+        "type": "object",
+        "description": "Класс, представляющий учёт нажатий на рекламный баннер.",
+        "properties": {
+          "clickUrl": {
+            "type": "string",
+            "description": "Ссылка для учёта нажатия."
+          }
+        }
+      },
+      "PromoBanners": {
+        "type": "object",
+        "description": "Класс, представляющий рекламные баннеры альбомов.",
+        "properties": {
+          "albumBanners": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PromoBanner"
+            },
+            "description": "Баннеры."
+          },
+          "reporting": {
+            "$ref": "#/components/schemas/PromoBannersReporting",
+            "description": "Учёт показов."
+          }
+        }
+      },
+      "PromoBannersReporting": {
+        "type": "object",
+        "description": "Класс, представляющий учёт показов блока рекламных баннеров.",
+        "properties": {
+          "blockRender": {
+            "$ref": "#/components/schemas/PromoImpression",
+            "description": "Учёт отрисовки блока."
+          },
+          "blockImpression": {
+            "$ref": "#/components/schemas/PromoImpression",
+            "description": "Учёт показа блока."
+          },
+          "adImpressions": {
+            "$ref": "#/components/schemas/PromoImpression",
+            "description": "Учёт показа рекламы."
+          }
+        }
+      },
+      "PromoCard": {
+        "type": "object",
+        "description": "Класс, представляющий промо карточку.",
+        "properties": {
+          "coverType": {
+            "type": "string",
+            "description": "Форма обложки."
+          },
+          "backgroundImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "backgroundImageDescription": {
+            "type": "string",
+            "description": "Описание фонового изображения."
+          },
+          "buttonAccentColor": {
+            "type": "string",
+            "description": "Цвет кнопки."
+          },
+          "customWave": {
+            "$ref": "#/components/schemas/PromoCardWave",
+            "description": "Волна."
+          },
+          "actionButton": {
+            "$ref": "#/components/schemas/PromoCardButton",
+            "description": "Кнопка."
+          }
+        }
+      },
+      "PromoCardButton": {
+        "type": "object",
+        "description": "Класс, представляющий кнопку промо карточки.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "coverUrl": {
+            "type": "string",
+            "description": "Ссылка на обложку."
+          },
+          "deeplink": {
+            "type": "string",
+            "description": "Ссылка для мобильного приложения."
+          }
+        }
+      },
+      "PromoCardWave": {
+        "type": "object",
+        "description": "Класс, представляющий волну промо карточки.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "station": {
+            "type": "string",
+            "description": "Уникальный идентификатор станции."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          }
+        }
+      },
+      "PromoCards": {
+        "type": "object",
+        "description": "Класс, представляющий набор промо карточек.",
+        "properties": {
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PromoCard"
+            },
+            "description": "Карточки."
+          }
+        }
+      },
       "PromoCodeStatus": {
         "type": "object",
         "description": "Класс, представляющий статус активации промо-кода.",
@@ -21349,6 +24051,64 @@
           "statusDesc",
           "accountStatus"
         ]
+      },
+      "PromoImpression": {
+        "type": "object",
+        "description": "Класс, представляющий учёт показа рекламы.",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Ссылка для учёта."
+          },
+          "timeMs": {
+            "type": "integer",
+            "description": "Время показа в миллисекундах."
+          }
+        }
+      },
+      "PromoPlaybackParams": {
+        "type": "object",
+        "description": "Класс, представляющий параметры воспроизведения рекламируемого альбома.",
+        "properties": {
+          "yclid": {
+            "type": "string",
+            "description": "Уникальный идентификатор рекламного клика."
+          },
+          "utm": {
+            "$ref": "#/components/schemas/PromoUtm",
+            "description": "Рекламные метки."
+          }
+        }
+      },
+      "PromoUtm": {
+        "type": "object",
+        "description": "Класс, представляющий рекламные метки.",
+        "properties": {
+          "utmSource": {
+            "type": "string",
+            "description": "Источник."
+          },
+          "utmMedium": {
+            "type": "string",
+            "description": "Канал."
+          },
+          "utmCampaign": {
+            "type": "string",
+            "description": "Кампания."
+          },
+          "utmGroup": {
+            "type": "string",
+            "description": "Группа."
+          },
+          "utmContent": {
+            "type": "string",
+            "description": "Содержание."
+          },
+          "utmTerm": {
+            "type": "string",
+            "description": "Ключевое слово."
+          }
+        }
       },
       "Promotion": {
         "type": "object",
@@ -21402,6 +24162,16 @@
           "gradient",
           "image"
         ]
+      },
+      "PromotionPreview": {
+        "type": "object",
+        "description": "Класс, представляющий предпросмотр промо.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Promotion",
+            "description": "Промо."
+          }
+        }
       },
       "Queue": {
         "type": "object",
@@ -21507,6 +24277,689 @@
         "required": [
           "month"
         ]
+      },
+      "RecapAnimation": {
+        "type": "object",
+        "description": "Класс, представляющий анимацию слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип анимации."
+          },
+          "delayMs": {
+            "type": "integer",
+            "description": "Задержка в миллисекундах."
+          },
+          "durationMs": {
+            "type": "integer",
+            "description": "Длительность в миллисекундах."
+          }
+        }
+      },
+      "RecapBackground": {
+        "type": "object",
+        "description": "Класс, представляющий фон слайда итогов.",
+        "properties": {
+          "bgImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "videoUrl": {
+            "type": "string",
+            "description": "Ссылка на видео."
+          },
+          "videoId": {
+            "type": "string",
+            "description": "Уникальный идентификатор видео."
+          },
+          "firstFrameThumbHash": {
+            "type": "string",
+            "description": "Хеш миниатюры первого кадра."
+          },
+          "firstFrameVideoUrl": {
+            "type": "string",
+            "description": "Ссылка на первый кадр видео."
+          },
+          "lastFrameVideoUrl": {
+            "type": "string",
+            "description": "Ссылка на последний кадр видео."
+          },
+          "withSound": {
+            "type": "boolean",
+            "description": "Есть ли звук."
+          },
+          "withPersonalColor": {
+            "type": "boolean",
+            "description": "Используется ли персональный цвет."
+          },
+          "videoLoopEnabled": {
+            "type": "boolean",
+            "description": "Зациклено ли видео."
+          }
+        }
+      },
+      "RecapBackwardEntry": {
+        "type": "object",
+        "description": "Класс, представляющий возврат к состоянию слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип возврата."
+          },
+          "animation": {
+            "$ref": "#/components/schemas/RecapAnimation",
+            "description": "Анимация."
+          },
+          "video": {
+            "$ref": "#/components/schemas/RecapVideo",
+            "description": "Управление видео."
+          }
+        }
+      },
+      "RecapBlock": {
+        "type": "object",
+        "description": "Класс, представляющий блок слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип блока."
+          },
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "maxLines": {
+            "type": "integer",
+            "description": "Наибольшее количество строк."
+          },
+          "textStyle": {
+            "$ref": "#/components/schemas/RecapTextStyle",
+            "description": "Стиль текста."
+          },
+          "value": {
+            "type": "integer",
+            "description": "Значение счётчика."
+          },
+          "image": {
+            "$ref": "#/components/schemas/RecapImage",
+            "description": "Изображение."
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecapImage"
+            },
+            "description": "Изображения."
+          },
+          "size": {
+            "$ref": "#/components/schemas/RecapSize",
+            "description": "Размер."
+          },
+          "scaleType": {
+            "type": "string",
+            "description": "Тип масштабирования."
+          },
+          "horizontalAlignment": {
+            "type": "string",
+            "description": "Горизонтальное выравнивание."
+          },
+          "margin": {
+            "$ref": "#/components/schemas/RecapMargin",
+            "description": "Отступы."
+          }
+        }
+      },
+      "RecapButton": {
+        "type": "object",
+        "description": "Класс, представляющий кнопку слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип кнопки."
+          },
+          "data": {
+            "$ref": "#/components/schemas/RecapButtonData",
+            "description": "Данные кнопки."
+          }
+        }
+      },
+      "RecapButtonData": {
+        "type": "object",
+        "description": "Класс, представляющий данные кнопки слайда итогов.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "message": {
+            "type": "string",
+            "description": "Сообщение для отправки."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "Цвет фона."
+          },
+          "titleColor": {
+            "type": "string",
+            "description": "Цвет текста кнопки."
+          },
+          "buttonColor": {
+            "type": "string",
+            "description": "Цвет кнопки."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "Цвет текста."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          }
+        }
+      },
+      "RecapCollageImage": {
+        "type": "object",
+        "description": "Класс, представляющий изображение коллажа.",
+        "properties": {
+          "rectangle": {
+            "$ref": "#/components/schemas/RecapRectangle",
+            "description": "Положение."
+          },
+          "image": {
+            "$ref": "#/components/schemas/RecapImage",
+            "description": "Изображение."
+          }
+        }
+      },
+      "RecapContent": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип содержимого."
+          },
+          "data": {
+            "$ref": "#/components/schemas/RecapContentData",
+            "description": "Данные содержимого."
+          },
+          "disclaimer": {
+            "$ref": "#/components/schemas/RecapDisclaimer",
+            "description": "Предупреждение."
+          }
+        }
+      },
+      "RecapContentData": {
+        "type": "object",
+        "description": "Класс, представляющий данные содержимого слайда итогов.",
+        "properties": {
+          "verticalAlignment": {
+            "type": "string",
+            "description": "Вертикальное выравнивание."
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecapBlock"
+            },
+            "description": "Блоки."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "image": {
+            "$ref": "#/components/schemas/RecapImage",
+            "description": "Изображение."
+          },
+          "overlayImage": {
+            "type": "string",
+            "description": "Ссылка на изображение поверх основного."
+          },
+          "header": {
+            "type": "string",
+            "description": "Заголовок статистики."
+          },
+          "layout": {
+            "$ref": "#/components/schemas/RecapLayout",
+            "description": "Раскладка."
+          },
+          "showOrder": {
+            "type": "boolean",
+            "description": "Показывать ли порядковые номера."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecapStatsItem"
+            },
+            "description": "Строки статистики."
+          },
+          "texts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecapText"
+            },
+            "description": "Тексты коллажа."
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecapCollageImage"
+            },
+            "description": "Изображения коллажа."
+          }
+        }
+      },
+      "RecapDisclaimer": {
+        "type": "object",
+        "description": "Класс, представляющий предупреждение на слайде итогов.",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "Цвет текста."
+          }
+        }
+      },
+      "RecapFontSize": {
+        "type": "object",
+        "description": "Класс, представляющий размер шрифта на слайде итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип размера."
+          },
+          "value": {
+            "type": "number",
+            "description": "Размер."
+          },
+          "min": {
+            "type": "number",
+            "description": "Наименьший размер."
+          },
+          "max": {
+            "type": "number",
+            "description": "Наибольший размер."
+          }
+        }
+      },
+      "RecapImage": {
+        "type": "object",
+        "description": "Класс, представляющий изображение на слайде итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип изображения."
+          },
+          "cover": {
+            "type": "string",
+            "description": "Ссылка на обложку."
+          },
+          "coverMask": {
+            "type": "string",
+            "description": "Ссылка на маску обложки."
+          },
+          "coverBackground": {
+            "type": "string",
+            "description": "Ссылка на фон обложки."
+          },
+          "shape": {
+            "type": "string",
+            "description": "Форма."
+          }
+        }
+      },
+      "RecapLayout": {
+        "type": "object",
+        "description": "Класс, представляющий раскладку слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип раскладки."
+          }
+        }
+      },
+      "RecapLogos": {
+        "type": "object",
+        "description": "Класс, представляющий логотипы итогов.",
+        "properties": {
+          "card": {
+            "type": "string",
+            "description": "Ссылка на логотип карточки."
+          },
+          "portrait": {
+            "type": "string",
+            "description": "Ссылка на вертикальный логотип."
+          },
+          "landscape": {
+            "type": "string",
+            "description": "Ссылка на горизонтальный логотип."
+          }
+        }
+      },
+      "RecapMargin": {
+        "type": "object",
+        "description": "Класс, представляющий отступы блока слайда итогов.",
+        "properties": {
+          "left": {
+            "type": "number",
+            "description": "Отступ слева."
+          },
+          "right": {
+            "type": "number",
+            "description": "Отступ справа."
+          },
+          "top": {
+            "type": "number",
+            "description": "Отступ сверху."
+          },
+          "bottom": {
+            "type": "number",
+            "description": "Отступ снизу."
+          }
+        }
+      },
+      "RecapMeta": {
+        "type": "object",
+        "description": "Класс, представляющий метаданные слайда итогов.",
+        "properties": {
+          "color": {
+            "type": "string",
+            "description": "Цвет."
+          },
+          "animationDelay": {
+            "type": "number",
+            "description": "Задержка анимации."
+          }
+        }
+      },
+      "RecapRectangle": {
+        "type": "object",
+        "description": "Класс, представляющий положение изображения в коллаже.",
+        "properties": {
+          "x": {
+            "type": "number",
+            "description": "Координата X."
+          },
+          "y": {
+            "type": "number",
+            "description": "Координата Y."
+          },
+          "z": {
+            "type": "number",
+            "description": "Координата Z."
+          },
+          "width": {
+            "type": "number",
+            "description": "Ширина."
+          },
+          "height": {
+            "type": "number",
+            "description": "Высота."
+          }
+        }
+      },
+      "RecapSize": {
+        "type": "object",
+        "description": "Класс, представляющий размер блока слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип размера."
+          },
+          "width": {
+            "type": "number",
+            "description": "Ширина."
+          },
+          "height": {
+            "type": "number",
+            "description": "Высота."
+          }
+        }
+      },
+      "RecapSlide": {
+        "type": "object",
+        "description": "Класс, представляющий слайд итогов.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор слайда."
+          },
+          "background": {
+            "$ref": "#/components/schemas/RecapBackground",
+            "description": "Фон."
+          },
+          "promoLogo": {
+            "type": "string",
+            "description": "Ссылка на логотип промо."
+          },
+          "button": {
+            "$ref": "#/components/schemas/RecapButton",
+            "description": "Кнопка."
+          },
+          "content": {
+            "$ref": "#/components/schemas/RecapContent",
+            "description": "Содержимое."
+          },
+          "trailer": {
+            "$ref": "#/components/schemas/TrailerInfo",
+            "description": "Трейлер с треками."
+          },
+          "stopTrailerOnEnter": {
+            "type": "boolean",
+            "description": "Останавливать ли трейлер при открытии слайда."
+          },
+          "meta": {
+            "$ref": "#/components/schemas/RecapMeta",
+            "description": "Метаданные."
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecapState"
+            },
+            "description": "Состояния."
+          }
+        }
+      },
+      "RecapSlides": {
+        "type": "object",
+        "description": "Класс, представляющий итоги прослушивания в виде слайдов.",
+        "properties": {
+          "logo": {
+            "type": "string",
+            "description": "Ссылка на логотип."
+          },
+          "logos": {
+            "$ref": "#/components/schemas/RecapLogos",
+            "description": "Логотипы."
+          },
+          "isStories": {
+            "type": "boolean",
+            "description": "Показываются ли слайды как истории."
+          },
+          "slides": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecapSlide"
+            },
+            "description": "Слайды."
+          }
+        }
+      },
+      "RecapState": {
+        "type": "object",
+        "description": "Класс, представляющий состояние слайда итогов.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор состояния."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип состояния."
+          },
+          "advance": {
+            "type": "string",
+            "description": "Способ перехода к следующему состоянию."
+          },
+          "progressPercent": {
+            "type": "number",
+            "description": "Прогресс в процентах."
+          },
+          "buttonHidden": {
+            "type": "boolean",
+            "description": "Скрыта ли кнопка."
+          },
+          "animation": {
+            "$ref": "#/components/schemas/RecapAnimation",
+            "description": "Анимация."
+          },
+          "video": {
+            "$ref": "#/components/schemas/RecapVideo",
+            "description": "Управление видео."
+          },
+          "background": {
+            "$ref": "#/components/schemas/RecapBackground",
+            "description": "Фон."
+          },
+          "backwardEntry": {
+            "$ref": "#/components/schemas/RecapBackwardEntry",
+            "description": "Возврат к состоянию."
+          },
+          "userActionsDuringTransition": {
+            "$ref": "#/components/schemas/RecapUserActions",
+            "description": "Действия при нажатиях во время перехода."
+          }
+        }
+      },
+      "RecapStatsItem": {
+        "type": "object",
+        "description": "Класс, представляющий строку статистики на слайде итогов.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "image": {
+            "$ref": "#/components/schemas/RecapImage",
+            "description": "Изображение."
+          }
+        }
+      },
+      "RecapText": {
+        "type": "object",
+        "description": "Класс, представляющий текст коллажа на слайде итогов.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "size": {
+            "type": "string",
+            "description": "Размер."
+          }
+        }
+      },
+      "RecapTextStyle": {
+        "type": "object",
+        "description": "Класс, представляющий стиль текста на слайде итогов.",
+        "properties": {
+          "font": {
+            "type": "string",
+            "description": "Шрифт."
+          },
+          "fontSize": {
+            "$ref": "#/components/schemas/RecapFontSize",
+            "description": "Размер шрифта."
+          },
+          "lineHeightMultiplier": {
+            "type": "number",
+            "description": "Множитель высоты строки."
+          },
+          "textAlign": {
+            "type": "string",
+            "description": "Выравнивание текста."
+          },
+          "color": {
+            "type": "string",
+            "description": "Цвет."
+          }
+        }
+      },
+      "RecapUserAction": {
+        "type": "object",
+        "description": "Класс, представляющий действие при нажатии во время перехода.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип действия."
+          }
+        }
+      },
+      "RecapUserActions": {
+        "type": "object",
+        "description": "Класс, представляющий действия при нажатиях во время перехода.",
+        "properties": {
+          "forward": {
+            "$ref": "#/components/schemas/RecapUserAction",
+            "description": "Действие при нажатии вперёд."
+          },
+          "backward": {
+            "$ref": "#/components/schemas/RecapUserAction",
+            "description": "Действие при нажатии назад."
+          }
+        }
+      },
+      "RecapVideo": {
+        "type": "object",
+        "description": "Класс, представляющий управление видео слайда итогов.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип действия."
+          },
+          "fromMs": {
+            "type": "integer",
+            "description": "Начало отрезка в миллисекундах."
+          },
+          "toMs": {
+            "type": "integer",
+            "description": "Конец отрезка в миллисекундах."
+          },
+          "positionMs": {
+            "type": "integer",
+            "description": "Позиция в миллисекундах."
+          },
+          "startImageUrl": {
+            "type": "string",
+            "description": "Ссылка на начальное изображение."
+          },
+          "endImageUrl": {
+            "type": "string",
+            "description": "Ссылка на конечное изображение."
+          }
+        }
       },
       "RenewableRemainder": {
         "type": "object",
@@ -22431,6 +25884,27 @@
           "similarTracks"
         ]
       },
+      "Skeleton": {
+        "type": "object",
+        "description": "Класс, представляющий скелетон страницы.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор скелетона."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonBlock"
+            },
+            "description": "Блоки."
+          }
+        }
+      },
       "SkeletonBlock": {
         "type": "object",
         "description": "Класс, представляющий блок скелетона.",
@@ -22479,6 +25953,63 @@
           "viewAllAction": {
             "$ref": "#/components/schemas/SkeletonViewAllAction",
             "description": "Действие «Показать все»."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание блока."
+          },
+          "coverStyle": {
+            "type": "string",
+            "description": "Стиль обложек."
+          },
+          "anchorId": {
+            "type": "string",
+            "description": "Уникальный идентификатор якоря."
+          },
+          "bannerId": {
+            "type": "string",
+            "description": "Уникальный идентификатор баннера."
+          },
+          "screenId": {
+            "type": "string",
+            "description": "Уникальный идентификатор экрана."
+          },
+          "size": {
+            "type": "string",
+            "description": "Размер блока."
+          },
+          "showCondition": {
+            "$ref": "#/components/schemas/SkeletonShowCondition",
+            "description": "Условие показа блока."
+          },
+          "blocks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonBlock"
+            },
+            "description": "Вложенные блоки."
+          },
+          "playlistType": {
+            "type": "string",
+            "description": "Тип плейлиста."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка блока."
+          }
+        }
+      },
+      "SkeletonShowCondition": {
+        "type": "object",
+        "description": "Класс, представляющий условие показа блока скелетона.",
+        "properties": {
+          "condition": {
+            "type": "string",
+            "description": "Условие."
+          },
+          "meta": {
+            "type": "string",
+            "description": "Данные для проверки условия."
           }
         }
       },
@@ -22546,6 +26077,90 @@
           "fade": {
             "$ref": "#/components/schemas/Fade",
             "description": "Параметры затухания превью."
+          }
+        }
+      },
+      "SpecialHeader": {
+        "type": "object",
+        "description": "Класс, представляющий особую шапку лендинга.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "lightTheme": {
+            "$ref": "#/components/schemas/SpecialHeaderTheme",
+            "description": "Оформление для светлой темы."
+          },
+          "darkTheme": {
+            "$ref": "#/components/schemas/SpecialHeaderTheme",
+            "description": "Оформление для тёмной темы."
+          },
+          "button": {
+            "$ref": "#/components/schemas/SpecialHeaderButton",
+            "description": "Кнопка."
+          },
+          "doodle": {
+            "$ref": "#/components/schemas/SpecialHeaderDoodle",
+            "description": "Рисунок."
+          }
+        }
+      },
+      "SpecialHeaderButton": {
+        "type": "object",
+        "description": "Класс, представляющий кнопку особой шапки лендинга.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          }
+        }
+      },
+      "SpecialHeaderDoodle": {
+        "type": "object",
+        "description": "Класс, представляющий рисунок особой шапки лендинга.",
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          }
+        }
+      },
+      "SpecialHeaderTheme": {
+        "type": "object",
+        "description": "Класс, представляющий оформление особой шапки лендинга.",
+        "properties": {
+          "bgImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "animationUrl": {
+            "type": "string",
+            "description": "Ссылка на анимацию."
+          },
+          "buttonColor": {
+            "type": "string",
+            "description": "Цвет кнопки."
+          },
+          "buttonTitleColor": {
+            "type": "string",
+            "description": "Цвет текста кнопки."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "Цвет текста."
+          },
+          "titleColor": {
+            "type": "string",
+            "description": "Цвет заголовка."
+          },
+          "doodleImageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение рисунка."
           }
         }
       },
@@ -23029,6 +26644,41 @@
           "title"
         ]
       },
+      "TopByGenre": {
+        "type": "object",
+        "description": "Класс, представляющий популярное в жанре.",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "Уникальный идентификатор жанра."
+          },
+          "pager": {
+            "$ref": "#/components/schemas/Pager",
+            "description": "Пагинатор."
+          },
+          "albums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Album"
+            },
+            "description": "Альбомы."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MetatagArtistEntry"
+            },
+            "description": "Исполнители с популярными треками."
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "description": "Треки."
+          }
+        }
+      },
       "Track": {
         "type": "object",
         "description": "Класс, представляющий трек.",
@@ -23311,6 +26961,40 @@
           "available": {
             "type": "boolean",
             "description": "Доступен ли трек."
+          }
+        }
+      },
+      "TrackFilter": {
+        "type": "object",
+        "description": "Класс, представляющий фильтр треков.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор фильтра."
+          },
+          "name": {
+            "type": "string",
+            "description": "Название."
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Уникальные идентификаторы подходящих треков."
+          }
+        }
+      },
+      "TrackFilters": {
+        "type": "object",
+        "description": "Класс, представляющий фильтры для набора треков.",
+        "properties": {
+          "filters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackFilter"
+            },
+            "description": "Фильтры."
           }
         }
       },
@@ -23711,6 +27395,27 @@
           "type",
           "track"
         ]
+      },
+      "TrackWordsCards": {
+        "type": "object",
+        "description": "Класс, представляющий карточки трека.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор трека."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип."
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WordsCardEntry"
+            },
+            "description": "Карточки."
+          }
+        }
       },
       "TracksAvailability": {
         "type": "object",
@@ -24294,6 +27999,305 @@
               "$ref": "#/components/schemas/Station"
             },
             "description": "Станции-контексты блока (например, занятия)."
+          }
+        }
+      },
+      "Wheel": {
+        "type": "object",
+        "description": "Класс, представляющий колесо рекомендаций.",
+        "properties": {
+          "wheelId": {
+            "type": "string",
+            "description": "Уникальный идентификатор колеса."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WheelItem"
+            },
+            "description": "Элементы."
+          }
+        }
+      },
+      "WheelItem": {
+        "type": "object",
+        "description": "Класс, представляющий элемент колеса.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор элемента."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип элемента."
+          },
+          "style": {
+            "type": "string",
+            "description": "Стиль отображения."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание."
+          },
+          "data": {
+            "$ref": "#/components/schemas/WheelItemData",
+            "description": "Данные элемента."
+          }
+        }
+      },
+      "WheelItemData": {
+        "type": "object",
+        "description": "Класс, представляющий данные элемента колеса.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор промо."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "description": {
+            "type": "string",
+            "description": "Описание."
+          },
+          "wave": {
+            "$ref": "#/components/schemas/Wave",
+            "description": "Волна."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Агент волны."
+          },
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители альбома."
+          },
+          "resumeFrom": {
+            "$ref": "#/components/schemas/WheelResumeFrom",
+            "description": "Место продолжения прослушивания."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "color": {
+            "type": "string",
+            "description": "Цвет."
+          }
+        }
+      },
+      "WheelResumeFrom": {
+        "type": "object",
+        "description": "Класс, представляющий место продолжения прослушивания.",
+        "properties": {
+          "trackId": {
+            "type": "string",
+            "description": "Уникальный идентификатор трека."
+          },
+          "startPositionSec": {
+            "type": "number",
+            "description": "Позиция в секундах."
+          }
+        }
+      },
+      "WizardGenre": {
+        "type": "object",
+        "description": "Класс, представляющий жанр в выборе исполнителей.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор жанра."
+          },
+          "title": {
+            "type": "string",
+            "description": "Название."
+          }
+        }
+      },
+      "WordsActionPayload": {
+        "type": "object",
+        "description": "Класс, представляющий дополнительное действие ссылки карточки со словами.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип действия."
+          },
+          "data": {
+            "$ref": "#/components/schemas/WordsActionPayloadData",
+            "description": "Данные действия."
+          }
+        }
+      },
+      "WordsActionPayloadData": {
+        "type": "object",
+        "description": "Класс, представляющий данные действия карточки со словами.",
+        "properties": {
+          "replicaText": {
+            "type": "string",
+            "description": "Текст реплики."
+          }
+        }
+      },
+      "WordsAnalyticPayload": {
+        "type": "object",
+        "description": "Класс, представляющий данные карточки для аналитики.",
+        "properties": {
+          "objectType": {
+            "type": "string",
+            "description": "Тип объекта."
+          },
+          "objectId": {
+            "type": "string",
+            "description": "Уникальный идентификатор объекта."
+          }
+        }
+      },
+      "WordsBigCard": {
+        "type": "object",
+        "description": "Класс, представляющий большую карточку со словами.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор большой карточки."
+          },
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WordsCardSource"
+            },
+            "description": "Ссылки карточки."
+          }
+        }
+      },
+      "WordsCard": {
+        "type": "object",
+        "description": "Класс, представляющий карточку со словами о треке.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор карточки."
+          },
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Теги."
+          },
+          "action": {
+            "$ref": "#/components/schemas/WordsCardAction",
+            "description": "Действие."
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WordsCardSource"
+            },
+            "description": "Ссылки карточки."
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WordsCardSource"
+            },
+            "description": "Источники."
+          },
+          "bigCardIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Уникальные идентификаторы больших карточек."
+          },
+          "analyticPayload": {
+            "$ref": "#/components/schemas/WordsAnalyticPayload",
+            "description": "Данные для аналитики."
+          }
+        }
+      },
+      "WordsCardAction": {
+        "type": "object",
+        "description": "Класс, представляющий действие карточки со словами.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "link": {
+            "type": "string",
+            "description": "Ссылка."
+          },
+          "weblink": {
+            "type": "string",
+            "description": "Ссылка для веб-версии."
+          },
+          "deeplink": {
+            "type": "string",
+            "description": "Ссылка для мобильного приложения."
+          },
+          "viewBrowser": {
+            "type": "boolean",
+            "description": "Открывать ли ссылку в браузере."
+          }
+        }
+      },
+      "WordsCardEntry": {
+        "type": "object",
+        "description": "Класс, представляющий карточку с оценкой.",
+        "properties": {
+          "card": {
+            "$ref": "#/components/schemas/WordsCard",
+            "description": "Карточка."
+          },
+          "feedbackState": {
+            "type": "string",
+            "description": "Оценка пользователя."
+          }
+        }
+      },
+      "WordsCardSource": {
+        "type": "object",
+        "description": "Класс, представляющий источник карточки со словами.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Название."
+          },
+          "url": {
+            "type": "string",
+            "description": "Ссылка."
+          },
+          "faviconUrl": {
+            "type": "string",
+            "description": "Ссылка на значок сайта."
+          },
+          "viewBrowser": {
+            "type": "boolean",
+            "description": "Открывать ли ссылку в браузере."
+          },
+          "payload": {
+            "$ref": "#/components/schemas/WordsActionPayload",
+            "description": "Дополнительное действие."
           }
         }
       }

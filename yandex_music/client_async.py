@@ -11,6 +11,7 @@ from yandex_music._client_async.concerts import ConcertsMixin
 from yandex_music._client_async.credits import CreditsMixin
 from yandex_music._client_async.device_auth import DeviceAuthMixin
 from yandex_music._client_async.disclaimers import DisclaimersMixin
+from yandex_music._client_async.informers import InformersMixin
 from yandex_music._client_async.labels import LabelsMixin
 from yandex_music._client_async.landing import LandingMixin
 from yandex_music._client_async.library import LibraryMixin
@@ -21,14 +22,19 @@ from yandex_music._client_async.non_music import NonMusicMixin
 from yandex_music._client_async.pins import PinsMixin
 from yandex_music._client_async.playlists import PlaylistsMixin
 from yandex_music._client_async.presaves import PresavesMixin
+from yandex_music._client_async.promo import PromoMixin
 from yandex_music._client_async.queue import QueueMixin
 from yandex_music._client_async.radio import RadioMixin
+from yandex_music._client_async.recap import RecapMixin
 from yandex_music._client_async.rotor_sessions import RotorSessionsMixin
 from yandex_music._client_async.search import SearchMixin
 from yandex_music._client_async.streams_progress import StreamsProgressMixin
+from yandex_music._client_async.track_filters import TrackFiltersMixin
 from yandex_music._client_async.tracks import TracksMixin
 from yandex_music._client_async.ugc import UgcMixin
 from yandex_music._client_async.wave import WaveMixin
+from yandex_music._client_async.wheel import WheelMixin
+from yandex_music._client_async.words import WordsMixin
 from yandex_music.utils.json_backend import JsonBackend
 from yandex_music.utils.request_async import Request
 from yandex_music.utils.schema_mismatch import SchemaMismatchHandler
@@ -44,6 +50,7 @@ class ClientAsync(
     CreditsMixin,
     DeviceAuthMixin,
     DisclaimersMixin,
+    InformersMixin,
     LabelsMixin,
     LandingMixin,
     LibraryMixin,
@@ -64,6 +71,11 @@ class ClientAsync(
     QueueMixin,
     NonMusicMixin,
     ChildrenLandingMixin,
+    TrackFiltersMixin,
+    WheelMixin,
+    RecapMixin,
+    PromoMixin,
+    WordsMixin,
     YandexMusicObject,
 ):
     """Класс, представляющий клиент Yandex Music.
