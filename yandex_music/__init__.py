@@ -12,6 +12,8 @@ from .experiment.experiment_detail import ExperimentDetail
 from .experiment.experiments_details import ExperimentsDetails
 
 from .account.status import Status
+from .account.account_about import AccountAbout
+from .account.family_invite_info import FamilyInviteInfo
 from .account.account import Account
 from .account.plus import Plus
 from .account.alert_button import AlertButton
@@ -27,10 +29,17 @@ from .account.auto_renewable import AutoRenewable
 from .account.renewable_remainder import RenewableRemainder
 from .account.passport_phone import PassportPhone
 from .account.permissions import Permissions
+from .account.masterhub import Masterhub
+from .account.masterhub_subscription import MasterhubSubscription
 
 from .album.album_action_button import AlbumActionButton
 from .album.album_trailer_status import AlbumTrailerStatus
 from .album.album import Album
+from .album.album_related_content_block import AlbumRelatedContentBlock
+from .album.album_related_content import AlbumRelatedContent
+from .album.external_streaming_service import ExternalStreamingService
+from .album.external_streaming_link import ExternalStreamingLink
+from .album.external_streaming_links import ExternalStreamingLinks
 from .album.album_similar_entities import AlbumSimilarEntities
 from .album.album_trailer import AlbumTrailer
 from .album.track_position import TrackPosition
@@ -47,6 +56,14 @@ from .artist.artist_donation_data import ArtistDonationData
 from .artist.artist_donation_goal import ArtistDonationGoal
 from .artist.artist_donation_item import ArtistDonationItem
 from .artist.artist_donations import ArtistDonations
+from .artist.artist_familiar_wave import ArtistFamiliarWave
+from .artist.artist_familiar_collection import ArtistFamiliarCollection
+from .artist.artist_familiar_you import ArtistFamiliarYou
+from .artist.artist_player_info import ArtistPlayerInfo
+from .artist.artists_player_info import ArtistsPlayerInfo
+from .artist.similar_artist_data import SimilarArtistData
+from .artist.similar_artist_item import SimilarArtistItem
+from .artist.similar_artists_block import SimilarArtistsBlock
 from .artist.artist_deprecation import ArtistDeprecation
 from .artist.artist_donation_info import ArtistDonationInfo
 from .artist.artist_extra_action import ArtistExtraAction
@@ -89,6 +106,9 @@ from .concert.concert_tab_config import ConcertTabConfig
 from .concert.concert_feed_item_data import ConcertFeedItemData
 from .concert.concert_feed_item import ConcertFeedItem
 from .concert.concert_feed import ConcertFeed
+from .concert.concert_details import ConcertDetails
+from .concert.artist_with_concerts import ArtistWithConcerts
+from .concert.artists_with_concerts import ArtistsWithConcerts
 from .concert.concert_info import ConcertInfo
 from .concert.concert_skeleton import ConcertSkeleton
 
@@ -122,6 +142,7 @@ from .playlist.tag_result import TagResult
 from .playlist.playlist_absence import PlaylistAbsence
 from .playlist.playlist_availability import PlaylistAvailability
 from .playlist.playlist import Playlist
+from .playlist.playlist_search_tracks import PlaylistSearchTracks
 from .playlist.playlist_recommendation import PlaylistRecommendations
 from .playlist.playlist_similar_entities import PlaylistSimilarEntities
 from .playlist.playlist_trailer import PlaylistTrailer
@@ -258,6 +279,8 @@ from .credits import Credits
 from .device_auth.device_code import DeviceCode
 from .device_auth.token import OAuthToken
 from .disclaimer import Disclaimer
+from .disclaimer_details import DisclaimerDetails
+from .disclaimer_info import DisclaimerInfo
 from .foreign_agent import ForeignAgent
 from .like import Like
 from .pager import Pager
@@ -470,12 +493,15 @@ from .client_async import ClientAsync
 __all__ = [
     'R128',
     'Account',
+    'AccountAbout',
     'AdParams',
     'Album',
     'AlbumActionButton',
     'AlbumChart',
     'AlbumChartItem',
     'AlbumEvent',
+    'AlbumRelatedContent',
+    'AlbumRelatedContentBlock',
     'AlbumSimilarEntities',
     'AlbumTrailer',
     'AlbumTrailerStatus',
@@ -496,14 +522,21 @@ __all__ = [
     'ArtistDonations',
     'ArtistEvent',
     'ArtistExtraAction',
+    'ArtistFamiliarCollection',
+    'ArtistFamiliarWave',
+    'ArtistFamiliarYou',
     'ArtistInfo',
     'ArtistLink',
     'ArtistLinks',
+    'ArtistPlayerInfo',
     'ArtistSimilar',
     'ArtistSkeleton',
     'ArtistTracks',
     'ArtistTrailer',
     'ArtistTrailerStatus',
+    'ArtistWithConcerts',
+    'ArtistsPlayerInfo',
+    'ArtistsWithConcerts',
     'AutoRenewable',
     'Best',
     'Block',
@@ -560,6 +593,7 @@ __all__ = [
     'Concert',
     'ConcertCashback',
     'ConcertDescription',
+    'ConcertDetails',
     'ConcertEventInfo',
     'ConcertFeed',
     'ConcertFeedItem',
@@ -592,6 +626,8 @@ __all__ = [
     'Description',
     'DeviceCode',
     'Disclaimer',
+    'DisclaimerDetails',
+    'DisclaimerInfo',
     'DiscreteScale',
     'DownloadInfo',
     'EditorialAlbums',
@@ -602,7 +638,11 @@ __all__ = [
     'ExperimentDetailValue',
     'Experiments',
     'ExperimentsDetails',
+    'ExternalStreamingLink',
+    'ExternalStreamingLinks',
+    'ExternalStreamingService',
     'Fade',
+    'FamilyInviteInfo',
     'Feed',
     'FeedPromotion',
     'FeedPromotionPlaylist',
@@ -652,6 +692,8 @@ __all__ = [
     'MadeForUser',
     'Major',
     'MapTypeToDeJson',
+    'Masterhub',
+    'MasterhubSubscription',
     'MetaData',
     'Metatag',
     'MetatagAlbums',
@@ -712,6 +754,7 @@ __all__ = [
     'PlaylistId',
     'PlaylistPersonalData',
     'PlaylistRecommendations',
+    'PlaylistSearchTracks',
     'PlaylistSimilarEntities',
     'PlaylistTrailer',
     'PlaylistsList',
@@ -796,6 +839,9 @@ __all__ = [
     'ShotData',
     'ShotEvent',
     'ShotType',
+    'SimilarArtistData',
+    'SimilarArtistItem',
+    'SimilarArtistsBlock',
     'SimilarEntityData',
     'SimilarEntityItem',
     'SimilarTracks',

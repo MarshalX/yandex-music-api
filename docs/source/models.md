@@ -362,6 +362,8 @@
    yandex_music.credit
    yandex_music.credits
    yandex_music.disclaimer
+   yandex_music.disclaimer_details
+   yandex_music.disclaimer_info
    yandex_music.download_info
    yandex_music.experiments
    yandex_music.foreign_agent

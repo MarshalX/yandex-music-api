@@ -1,6 +1,13 @@
 from typing import TYPE_CHECKING, Any, List, Optional, Union
 
-from yandex_music import Album, AlbumSimilarEntities, AlbumTrailer
+from yandex_music import (
+    Album,
+    AlbumRelatedContent,
+    AlbumSimilarEntities,
+    AlbumTrailer,
+    ArtistDonations,
+    ExternalStreamingLinks,
+)
 from yandex_music._client_async import log
 from yandex_music._client_async._batch import _BatchMixin
 
@@ -99,6 +106,86 @@ class AlbumsMixin(_BatchMixin):
 
         return AlbumTrailer.de_json(result, self)
 
+    @log
+    async def albums_related_content(
+        self,
+        album_id: Union[str, int],
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[AlbumRelatedContent]:
+        """Получение связанных с альбомом материалов.
+
+        Note:
+            Данные есть у подкастов и аудиокниг. Для музыкальных альбомов ответ обычно пустой.
+
+        Args:
+            album_id (:obj:`str` | :obj:`int`): Уникальный идентификатор альбома.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.AlbumRelatedContent` | :obj:`None`: Связанные материалы или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/albums/{album_id}/related-content'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return AlbumRelatedContent.de_json(result, self)
+
+    @log
+    async def albums_external_streaming_links(
+        self,
+        album_id: Union[str, int],
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[ExternalStreamingLinks]:
+        """Получение ссылок на альбом во внешних стриминговых сервисах.
+
+        Note:
+            Если у альбома нет таких ссылок, API может ответить кодом 404. В этом случае возникает
+            исключение :class:`yandex_music.exceptions.NotFoundError`.
+
+        Args:
+            album_id (:obj:`str` | :obj:`int`): Уникальный идентификатор альбома.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.ExternalStreamingLinks` | :obj:`None`: Ссылки на альбом или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/albums/{album_id}/external-streaming-links'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return ExternalStreamingLinks.de_json(result, self)
+
+    @log
+    async def albums_donation(self, album_id: Union[str, int], *args: Any, **kwargs: Any) -> Optional[ArtistDonations]:
+        """Получение донатов артистам альбома.
+
+        Args:
+            album_id (:obj:`str` | :obj:`int`): Уникальный идентификатор альбома.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.ArtistDonations` | :obj:`None`: Донаты артистам альбома или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        url = f'{self.base_url}/donation/albums/{album_id}'
+
+        result = await self._request.get(url, *args, **kwargs)
+
+        return ArtistDonations.de_json(result, self)
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`albums_with_tracks`
@@ -107,3 +194,9 @@ class AlbumsMixin(_BatchMixin):
     albumsSimilarEntities = albums_similar_entities
     #: Псевдоним для :attr:`albums_trailer`
     albumsTrailer = albums_trailer
+    #: Псевдоним для :attr:`albums_related_content`
+    albumsRelatedContent = albums_related_content
+    #: Псевдоним для :attr:`albums_external_streaming_links`
+    albumsExternalStreamingLinks = albums_external_streaming_links
+    #: Псевдоним для :attr:`albums_donation`
+    albumsDonation = albums_donation

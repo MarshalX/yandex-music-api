@@ -12,6 +12,18 @@
 
       Класс, представляющий список концертов артиста
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistWithConcerts
+      :link: yandex_music.concert.artist_with_concerts
+      :link-type: doc
+
+      Класс, представляющий ближайшие концерты артиста
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ArtistsWithConcerts
+      :link: yandex_music.concert.artists_with_concerts
+      :link-type: doc
+
+      Класс, представляющий ближайшие концерты нескольких артистов
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Concert
       :link: yandex_music.concert.concert
       :link-type: doc
@@ -29,6 +41,12 @@
       :link-type: doc
 
       Класс, представляющий описание концерта
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ConcertDetails
+      :link: yandex_music.concert.concert_details
+      :link-type: doc
+
+      Класс, представляющий подборку концертов
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ConcertEventInfo
       :link: yandex_music.concert.concert_event_info
@@ -108,9 +126,12 @@
    :maxdepth: 1
 
    yandex_music.concert.artist_concerts
+   yandex_music.concert.artist_with_concerts
+   yandex_music.concert.artists_with_concerts
    yandex_music.concert.concert
    yandex_music.concert.concert_cashback
    yandex_music.concert.concert_description
+   yandex_music.concert.concert_details
    yandex_music.concert.concert_event_info
    yandex_music.concert.concert_feed
    yandex_music.concert.concert_feed_item

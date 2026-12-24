@@ -1,6 +1,6 @@
 from typing import Dict, Optional
 
-from yandex_music import Account, Alert, Client, JSONType, Permissions, Plus, Status, Subscription
+from yandex_music import Account, Alert, Client, JSONType, Masterhub, Permissions, Plus, Status, Subscription
 
 
 class TestStatus:
@@ -103,6 +103,17 @@ class TestStatus:
         assert status.pretrial_active == self.pretrial_active
         assert status.userhash == self.userhash
         assert status.has_options == self.has_options
+
+    def test_masterhub(self, client: Client, account: Account, permissions: Permissions, masterhub: Masterhub) -> None:
+        json_dict: Dict[str, JSONType] = {
+            'account': account.to_dict(),
+            'permissions': permissions.to_dict(),
+            'masterhub': masterhub.to_dict(),
+        }
+        status = Status.de_json(json_dict, client)
+
+        assert status is not None
+        assert status.masterhub == masterhub
 
     def test_equality(self, account: Account, permissions: Permissions) -> None:
         a = Status(account, permissions)

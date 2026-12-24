@@ -18,6 +18,18 @@
 
       Класс, представляющий кнопку-действие альбома, артиста или плейлиста
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` AlbumRelatedContent
+      :link: yandex_music.album.album_related_content
+      :link-type: doc
+
+      Класс, представляющий связанные с альбомом материалы
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` AlbumRelatedContentBlock
+      :link: yandex_music.album.album_related_content_block
+      :link-type: doc
+
+      Класс, представляющий блок связанных с альбомом материалов
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` AlbumSimilarEntities
       :link: yandex_music.album.album_similar_entities
       :link-type: doc
@@ -42,6 +54,24 @@
 
       Класс, представляющий TODO
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ExternalStreamingLink
+      :link: yandex_music.album.external_streaming_link
+      :link-type: doc
+
+      Класс, представляющий ссылку на альбом во внешнем стриминговом сервисе
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ExternalStreamingLinks
+      :link: yandex_music.album.external_streaming_links
+      :link-type: doc
+
+      Класс, представляющий ссылки на альбом во внешних стриминговых сервисах
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` ExternalStreamingService
+      :link: yandex_music.album.external_streaming_service
+      :link-type: doc
+
+      Класс, представляющий внешний стриминговый сервис
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` TrackPosition
       :link: yandex_music.album.track_position
       :link-type: doc
@@ -55,8 +85,13 @@
 
    yandex_music.album.album
    yandex_music.album.album_action_button
+   yandex_music.album.album_related_content
+   yandex_music.album.album_related_content_block
    yandex_music.album.album_similar_entities
    yandex_music.album.album_trailer
    yandex_music.album.album_trailer_status
    yandex_music.album.deprecation
+   yandex_music.album.external_streaming_link
+   yandex_music.album.external_streaming_links
+   yandex_music.album.external_streaming_service
    yandex_music.album.track_position
