@@ -245,6 +245,7 @@ from .test_track_with_ads import TestTrackWithAds
 from .test_tracks_availability import TestTracksAvailability
 from .test_tracks_v2 import TestTracksV2
 from .test_trailer_info import TestTrailerInfo
+from .test_ugc_upload import TestUgcUpload
 from .test_upcoming_album import TestUpcomingAlbum
 from .test_user import TestUser
 from .test_value import TestValue
@@ -507,6 +508,7 @@ __all__ = [
     'TestTracksAvailability',
     'TestTracksV2',
     'TestTrailerInfo',
+    'TestUgcUpload',
     'TestUpcomingAlbum',
     'TestUser',
     'TestValue',

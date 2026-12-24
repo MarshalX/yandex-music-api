@@ -247,6 +247,7 @@ from yandex_music import (
     TrackV2Error,
     TrackWithAds,
     TrailerInfo,
+    UgcUpload,
     UpcomingAlbum,
     User,
     Value,
@@ -455,6 +456,7 @@ from . import (
     TestTrackV2Error,
     TestTrackWithAds,
     TestTrailerInfo,
+    TestUgcUpload,
     TestUpcomingAlbum,
     TestUser,
     TestValue,
@@ -3533,6 +3535,15 @@ def search_feedback() -> SearchFeedback:
         client_search_context=TestSearchFeedback.client_search_context,
         search_type=TestSearchFeedback.search_type,
         corrected_query=TestSearchFeedback.corrected_query,
+    )
+
+
+@pytest.fixture(scope='session')
+def ugc_upload() -> UgcUpload:
+    return UgcUpload(
+        post_target=TestUgcUpload.post_target,
+        poll_result=TestUgcUpload.poll_result,
+        ugc_track_id=TestUgcUpload.ugc_track_id,
     )
 
 

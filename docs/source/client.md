@@ -170,6 +170,12 @@ client = Client().init()
 
       ``after_track``, ``lyric_views``, ``play_audio``, ``plays``, ``track_supplement``, ``track_v2``, ``tracks``, ``tracks_availability``, ``tracks_availability_sync``, ``tracks_download_info``, ``tracks_file_info``, ``tracks_file_info_batch``, ``tracks_file_info_v2``, ``tracks_file_info_v2_batch``, ``tracks_full_info``, ``tracks_lyrics``, ``tracks_similar``, ``tracks_similar_entities``, ``tracks_trailer``, ``tracks_v2``
 
+   .. grid-item-card:: Собственные треки
+      :link: yandex_music._client.ugc
+      :link-type: doc
+
+      ``ugc_track_change``, ``ugc_upload_file``, ``ugc_upload_url``
+
    .. grid-item-card:: Волна
       :link: yandex_music._client.wave
       :link-type: doc
@@ -206,5 +212,6 @@ client = Client().init()
    yandex_music._client.search
    yandex_music._client.streams_progress
    yandex_music._client.tracks
+   yandex_music._client.ugc
    yandex_music._client.wave
 ```

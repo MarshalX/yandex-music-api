@@ -25,6 +25,7 @@ from yandex_music._client_async.rotor_sessions import RotorSessionsMixin
 from yandex_music._client_async.search import SearchMixin
 from yandex_music._client_async.streams_progress import StreamsProgressMixin
 from yandex_music._client_async.tracks import TracksMixin
+from yandex_music._client_async.ugc import UgcMixin
 from yandex_music._client_async.wave import WaveMixin
 from yandex_music.utils.json_backend import JsonBackend
 from yandex_music.utils.request_async import Request
@@ -48,6 +49,7 @@ class ClientAsync(
     SearchMixin,
     StreamsProgressMixin,
     PlaylistsMixin,
+    UgcMixin,
     RadioMixin,
     RotorSessionsMixin,
     WaveMixin,

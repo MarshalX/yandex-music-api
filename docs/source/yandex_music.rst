@@ -35,6 +35,7 @@ yandex\_music
    yandex_music.stream_progress
    yandex_music.supplement
    yandex_music.track
+   yandex_music.ugc
    yandex_music.utils
    yandex_music.wave
    yandex_music.ynison

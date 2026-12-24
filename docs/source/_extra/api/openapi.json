@@ -144,6 +144,11 @@
       "description": "Миксин для методов, связанных с сессиями радио (rotor session) и комбинированными сессиями (треки и клипы)."
     },
     {
+      "name": "Собственные треки",
+      "x-displayName": "📤 Собственные треки",
+      "description": "Миксин для методов, связанных с загрузкой собственных треков."
+    },
+    {
       "name": "Треки",
       "x-displayName": "🎵 Треки",
       "description": "Миксин для методов, связанных с треками."
@@ -3959,6 +3964,92 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.library_all_ids()"
+          }
+        ]
+      }
+    },
+    "/loader/upload-url": {
+      "post": {
+        "operationId": "ugc_upload_url",
+        "summary": "Получение адреса для загрузки собственного трека в плейлист.",
+        "description": "Метод библиотеки: [`Client.ugc_upload_url`](https://ym.marshal.dev/yandex_music._client.ugc/#yandex_music._client.ugc.UgcMixin.ugc_upload_url)",
+        "tags": [
+          "Собственные треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "uid",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "playlist-id",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "description": "",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "visibility",
+            "in": "query",
+            "required": false,
+            "description": "Видимость трека для других пользователей.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/UgcUpload"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.ugc_upload_url(filename=..., kind=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.ugc_upload_url(filename=..., kind=...)"
           }
         ]
       }
@@ -9467,6 +9558,84 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.tracks_trailer(track_id=...)"
+          }
+        ]
+      }
+    },
+    "/ugc/tracks/{track_id}/change": {
+      "post": {
+        "operationId": "ugc_track_change",
+        "summary": "Изменение исполнителя и названия собственного трека.",
+        "description": "Метод библиотеки: [`Client.ugc_track_change`](https://ym.marshal.dev/yandex_music._client.ugc/#yandex_music._client.ugc.UgcMixin.ugc_track_change)",
+        "tags": [
+          "Собственные треки"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "track_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор трека.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "artist": {
+                    "type": "string",
+                    "description": "Имя исполнителя."
+                  },
+                  "title": {
+                    "type": "string",
+                    "description": "Название трека."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.ugc_track_change(track_id=..., artist=..., title=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.ugc_track_change(track_id=..., artist=..., title=...)"
           }
         ]
       }
@@ -21118,6 +21287,24 @@
               "$ref": "#/components/schemas/Track"
             },
             "description": "Список треков трейлера."
+          }
+        }
+      },
+      "UgcUpload": {
+        "type": "object",
+        "description": "Класс, представляющий адреса для загрузки собственного трека.",
+        "properties": {
+          "postTarget": {
+            "type": "string",
+            "description": "Ссылка для загрузки файла."
+          },
+          "pollResult": {
+            "type": "string",
+            "description": "Ссылка для проверки обработки."
+          },
+          "ugcTrackId": {
+            "type": "string",
+            "description": "Уникальный идентификатор будущего трека."
           }
         }
       },

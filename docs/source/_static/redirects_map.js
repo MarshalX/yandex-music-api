@@ -270,6 +270,7 @@ window.__YM_REDIRECTS__ = {
   "yandex_music.TracksList": "yandex_music.tracks_list#yandex_music.tracks_list.TracksList",
   "yandex_music.TracksV2": "yandex_music.track.tracks_v2#yandex_music.track.tracks_v2.TracksV2",
   "yandex_music.TrailerInfo": "yandex_music.trailer_info#yandex_music.trailer_info.TrailerInfo",
+  "yandex_music.UgcUpload": "yandex_music.ugc.ugc_upload#yandex_music.ugc.ugc_upload.UgcUpload",
   "yandex_music.UpcomingAlbum": "yandex_music.artist.upcoming_album#yandex_music.artist.upcoming_album.UpcomingAlbum",
   "yandex_music.User": "yandex_music.playlist.user#yandex_music.playlist.user.User",
   "yandex_music.UserSettings": "yandex_music.account.user_settings#yandex_music.account.user_settings.UserSettings",
