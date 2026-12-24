@@ -422,17 +422,52 @@ def fix_ynison_rst() -> None:
 
 def fix_utils_request_rst() -> None:
     """Исключить re-export'ы из yandex_music.utils.request.rst — их каноническая локация в request_base."""
-    rst_file = DOCS_SOURCE / 'yandex_music.utils.request.rst'
+    reexports = 'DefaultTimeout, DEFAULT_TIMEOUT, HEADERS, USER_AGENT, TimeoutType, default_timeout, RequestBase'
+    exclude_members('yandex_music.utils.request', reexports)
+
+
+UPLOAD_FILE_TYPE_BLOCK = """
+.. py:data:: UploadFileType
+   :module: yandex_music.utils.upload_file
+
+   Файл для загрузки. Подходит любое из значений:
+
+   - содержимое: :obj:`bytes`, :obj:`bytearray` или :obj:`memoryview`;
+   - путь: :obj:`str` или :obj:`os.PathLike`;
+   - файл, открытый в двоичном режиме.
+"""
+
+
+def fix_upload_file_rst() -> None:
+    """Исключить поля именованных кортежей, описанные в их классах, и добавить описание UploadFileType."""
+    module = 'yandex_music.utils.upload_file'
+    exclude_members(module, 'name, content, content_type, body')
+    append_block(module, UPLOAD_FILE_TYPE_BLOCK)
+
+
+def append_block(module: str, block: str) -> None:
+    """Дописать описание псевдонима типа в конец страницы модуля: autodoc не видит его без docstring."""
+    rst_file = DOCS_SOURCE / f'{module}.rst'
+    if not rst_file.exists():
+        return
+
+    content = rst_file.read_text()
+    if block not in content:
+        _ = rst_file.write_text(content.rstrip('\n') + '\n' + block)
+
+
+def exclude_members(module: str, members: str) -> None:
+    """Исключить перечисленные имена со страницы модуля."""
+    rst_file = DOCS_SOURCE / f'{module}.rst'
     if not rst_file.exists():
         return
 
     content = rst_file.read_text()
     if ':exclude-members:' in content:
         return
-    reexports = 'DefaultTimeout, DEFAULT_TIMEOUT, HEADERS, USER_AGENT, TimeoutType, default_timeout, RequestBase'
     content = content.replace(
         '   :members:\n',
-        f'   :members:\n   :exclude-members: {reexports}\n',
+        f'   :members:\n   :exclude-members: {members}\n',
         1,
     )
     _ = rst_file.write_text(content)
@@ -477,12 +512,17 @@ FIXED_ORPHANS = (
     'yandex_music._client_base.rst',
     'yandex_music.client.rst',
     'yandex_music.client_async.rst',
-    # Приватные внутренности ynison — базовый класс клиентов и websocket-транспорт
-    # не нужны в пользовательских доках. YnisonClient и YnisonClientAsync документированы
-    # на страницах yandex_music.ynison.client и yandex_music.ynison.client_async.
-    'yandex_music.ynison._base.rst',
-    'yandex_music.ynison._transport.rst',
 )
+
+PUBLISHED_PRIVATE_PACKAGES = ('_client', '_client_async')
+
+
+def _is_private_page(rst_stem: str) -> bool:
+    """Проверить, что страница описывает внутренний модуль, которого не должно быть в документации."""
+    parts = rst_stem.split('.')[1:]
+    if len(parts) > 0 and parts[0] in PUBLISHED_PRIVATE_PACKAGES:
+        parts = parts[1:]
+    return any(part.startswith('_') for part in parts)
 
 
 def _rst_module_path_exists(rst_stem: str) -> bool:
@@ -506,8 +546,23 @@ def remove_stale_rst() -> None:
 
     for rst_file in DOCS_SOURCE.glob('yandex_music.*.rst'):
         stem = rst_file.stem
-        if not _rst_module_path_exists(stem):
+        if _is_private_page(stem) or not _rst_module_path_exists(stem):
             rst_file.unlink()
+
+
+def remove_private_toctree_entries() -> None:
+    """Убрать из toctree ссылки на страницы внутренних модулей."""
+    for rst_file in DOCS_SOURCE.glob('yandex_music*.rst'):
+        lines = rst_file.read_text().splitlines(keepends=True)
+        public_lines = [line for line in lines if not _is_private_toctree_entry(line)]
+        if public_lines != lines:
+            _ = rst_file.write_text(''.join(public_lines))
+
+
+def _is_private_toctree_entry(line: str) -> bool:
+    """Проверить, что строка содержит только имя внутреннего модуля."""
+    entry = line.strip()
+    return line.startswith('   yandex_music.') and ' ' not in entry and _is_private_page(entry)
 
 
 def _mixin_method_names(package_name: str, module: str) -> List[str]:
@@ -604,6 +659,7 @@ def generate() -> None:
     sync_modules = get_mixin_modules(YANDEX_MUSIC / '_client')
 
     remove_stale_rst()
+    remove_private_toctree_entries()
 
     update_client_md(DOCS_SOURCE / 'client.md', '_client', sync_modules)
     update_client_md(DOCS_SOURCE / 'client_async.md', '_client_async', async_modules)
@@ -616,6 +672,7 @@ def generate() -> None:
     regenerate_package_indexes()
     build_models_toctree()
     fix_utils_request_rst()
+    fix_upload_file_rst()
     fix_ynison_rst()
     generate_redirects_map()
 
