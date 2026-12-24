@@ -194,6 +194,12 @@ await full_track.download()
 
       ``after_track``, ``lyric_views``, ``play_audio``, ``plays``, ``track_supplement``, ``track_v2``, ``tracks``, ``tracks_availability``, ``tracks_availability_sync``, ``tracks_download_info``, ``tracks_file_info``, ``tracks_file_info_batch``, ``tracks_file_info_v2``, ``tracks_file_info_v2_batch``, ``tracks_full_info``, ``tracks_lyrics``, ``tracks_similar``, ``tracks_similar_entities``, ``tracks_trailer``, ``tracks_v2``
 
+   .. grid-item-card:: Собственные треки
+      :link: yandex_music._client_async.ugc
+      :link-type: doc
+
+      ``ugc_track_change``, ``ugc_upload_file``, ``ugc_upload_url``
+
    .. grid-item-card:: Волна
       :link: yandex_music._client_async.wave
       :link-type: doc
@@ -230,5 +236,6 @@ await full_track.download()
    yandex_music._client_async.search
    yandex_music._client_async.streams_progress
    yandex_music._client_async.tracks
+   yandex_music._client_async.ugc
    yandex_music._client_async.wave
 ```

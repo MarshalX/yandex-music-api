@@ -309,6 +309,7 @@ from .track.track_similar_entities import TrackSimilarEntities
 from .search.q2v_suggestion_feedback import Q2vSuggestionFeedback
 
 
+from .ugc.ugc_upload import UgcUpload
 from .cover import Cover
 from .cover_derived_colors import CoverDerivedColors
 from .invocation_info import InvocationInfo
@@ -597,6 +598,7 @@ __all__ = [
     'TracksList',
     'TracksV2',
     'TrailerInfo',
+    'UgcUpload',
     'UpcomingAlbum',
     'User',
     'UserSettings',

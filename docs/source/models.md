@@ -347,6 +347,7 @@
    yandex_music.stream_progress
    yandex_music.supplement
    yandex_music.track
+   yandex_music.ugc
    yandex_music.wave
    yandex_music.content_restrictions
    yandex_music.cover
