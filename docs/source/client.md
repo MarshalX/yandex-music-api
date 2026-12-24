@@ -152,11 +152,17 @@ client = Client().init()
 
       ``search``, ``search_suggest``
 
+   .. grid-item-card:: Позиции прослушивания
+      :link: yandex_music._client.streams_progress
+      :link-type: doc
+
+      ``streams_progress_mark_album_finished``, ``streams_progress_mark_album_unfinished``, ``streams_progress_mark_finished``, ``streams_progress_mark_unfinished``, ``streams_progress_save_current``, ``streams_progress_sync``
+
    .. grid-item-card:: Треки
       :link: yandex_music._client.tracks
       :link-type: doc
 
-      ``after_track``, ``play_audio``, ``track_supplement``, ``tracks``, ``tracks_download_info``, ``tracks_file_info``, ``tracks_full_info``, ``tracks_lyrics``, ``tracks_similar``, ``tracks_trailer``
+      ``after_track``, ``lyric_views``, ``play_audio``, ``plays``, ``track_supplement``, ``track_v2``, ``tracks``, ``tracks_availability``, ``tracks_availability_sync``, ``tracks_download_info``, ``tracks_file_info``, ``tracks_file_info_batch``, ``tracks_file_info_v2``, ``tracks_file_info_v2_batch``, ``tracks_full_info``, ``tracks_lyrics``, ``tracks_similar``, ``tracks_similar_entities``, ``tracks_trailer``, ``tracks_v2``
 
    .. grid-item-card:: Волна
       :link: yandex_music._client.wave
@@ -191,6 +197,7 @@ client = Client().init()
    yandex_music._client.radio
    yandex_music._client.rotor_sessions
    yandex_music._client.search
+   yandex_music._client.streams_progress
    yandex_music._client.tracks
    yandex_music._client.wave
 ```

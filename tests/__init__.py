@@ -85,6 +85,7 @@ from .test_experiments_details import TestExperimentsDetails
 from .test_fade import TestFade
 from .test_file_download_info import TestFileDownloadInfo
 from .test_file_info import TestFileInfo
+from .test_file_info_batch import TestFileInfoBatch
 from .test_foreign_agent import TestForeignAgent
 from .test_generated_playlist import TestGeneratedPlaylist
 from .test_generative_stream import TestGenerativeStream
@@ -101,6 +102,8 @@ from .test_label_albums import TestLabelAlbums
 from .test_label_artists import TestLabelArtists
 from .test_licence_text_part import TestLicenceTextPart
 from .test_link import TestLink
+from .test_lyric_view import TestLyricView
+from .test_lyric_views_status import TestLyricViewsStatus
 from .test_lyrics import TestLyrics
 from .test_lyrics_info import TestLyricsInfo
 from .test_lyrics_major import TestLyricsMajor
@@ -139,6 +142,7 @@ from .test_personal_playlists_data import TestPersonalPlaylistsData
 from .test_pin import TestPin
 from .test_pin_data import TestPinData
 from .test_pins_list import TestPinsList
+from .test_play import TestPlay
 from .test_play_context import TestPlayContext
 from .test_play_contexts_data import TestPlayContextsData
 from .test_play_counter import TestPlayCounter
@@ -188,11 +192,13 @@ from .test_station_data import TestStationData
 from .test_station_result import TestStationResult
 from .test_stats import TestStats
 from .test_status import TestStatus
+from .test_streams_progress import TestStreamsProgress
 from .test_subscription import TestSubscription
 from .test_suggestions import TestSuggestions
 from .test_tag import TestTag
 from .test_title import TestTitle
 from .test_track import TestTrack
+from .test_track_availability import TestTrackAvailability
 from .test_track_full_info import TestTrackFullInfo
 from .test_track_id import TestTrackId
 from .test_track_lyrics import TestTrackLyrics
@@ -200,8 +206,14 @@ from .test_track_parameters import TestTrackParameters
 from .test_track_position import TestTrackPosition
 from .test_track_short import TestTrackShort
 from .test_track_short_old import TestTrackShortOld
+from .test_track_similar_entities import TestTrackSimilarEntities
+from .test_track_stream import TestTrackStream
 from .test_track_trailer import TestTrackTrailer
+from .test_track_v2 import TestTrackV2
+from .test_track_v2_error import TestTrackV2Error
 from .test_track_with_ads import TestTrackWithAds
+from .test_tracks_availability import TestTracksAvailability
+from .test_tracks_v2 import TestTracksV2
 from .test_trailer_info import TestTrailerInfo
 from .test_upcoming_album import TestUpcomingAlbum
 from .test_user import TestUser
@@ -304,6 +316,7 @@ __all__ = [
     'TestFade',
     'TestFileDownloadInfo',
     'TestFileInfo',
+    'TestFileInfoBatch',
     'TestForeignAgent',
     'TestGeneratedPlaylist',
     'TestGenerativeStream',
@@ -320,6 +333,8 @@ __all__ = [
     'TestLabelArtists',
     'TestLicenceTextPart',
     'TestLink',
+    'TestLyricView',
+    'TestLyricViewsStatus',
     'TestLyrics',
     'TestLyricsInfo',
     'TestLyricsMajor',
@@ -358,6 +373,7 @@ __all__ = [
     'TestPin',
     'TestPinData',
     'TestPinsList',
+    'TestPlay',
     'TestPlayContext',
     'TestPlayContextsData',
     'TestPlayCounter',
@@ -407,11 +423,13 @@ __all__ = [
     'TestStationResult',
     'TestStats',
     'TestStatus',
+    'TestStreamsProgress',
     'TestSubscription',
     'TestSuggestions',
     'TestTag',
     'TestTitle',
     'TestTrack',
+    'TestTrackAvailability',
     'TestTrackFullInfo',
     'TestTrackId',
     'TestTrackLyrics',
@@ -419,8 +437,14 @@ __all__ = [
     'TestTrackPosition',
     'TestTrackShort',
     'TestTrackShortOld',
+    'TestTrackSimilarEntities',
+    'TestTrackStream',
     'TestTrackTrailer',
+    'TestTrackV2',
+    'TestTrackV2Error',
     'TestTrackWithAds',
+    'TestTracksAvailability',
+    'TestTracksV2',
     'TestTrailerInfo',
     'TestUpcomingAlbum',
     'TestUser',

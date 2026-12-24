@@ -26,6 +26,7 @@ from yandex_music._client.queue import QueueMixin
 from yandex_music._client.radio import RadioMixin
 from yandex_music._client.rotor_sessions import RotorSessionsMixin
 from yandex_music._client.search import SearchMixin
+from yandex_music._client.streams_progress import StreamsProgressMixin
 from yandex_music._client.tracks import TracksMixin
 from yandex_music._client.wave import WaveMixin
 from yandex_music.utils.json_backend import JsonBackend
@@ -47,6 +48,7 @@ class Client(
     LandingMixin,
     TracksMixin,
     SearchMixin,
+    StreamsProgressMixin,
     PlaylistsMixin,
     RadioMixin,
     RotorSessionsMixin,
