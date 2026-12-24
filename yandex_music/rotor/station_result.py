@@ -4,7 +4,7 @@ from yandex_music import YandexMusicModel
 from yandex_music.utils import model
 
 if TYPE_CHECKING:
-    from yandex_music import AdParams, ClientType, RotorSettings, Station
+    from yandex_music import AdParams, ClientType, RotorSettings, Station, WaveAgent
 
 
 @model
@@ -25,18 +25,20 @@ class StationResult(YandexMusicModel):
         rup_title (:obj:`str`): Название станции / Моя волна TODO.
         rup_description (:obj:`str`): Описание станции.
         custom_name (:obj:`str`, optional): Название станции TODO.
+        agent (:obj:`yandex_music.WaveAgent`, optional): Агент волны.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
     station: Optional['Station']
-    settings: Optional['RotorSettings']
-    settings2: Optional['RotorSettings']
-    ad_params: Optional['AdParams']
+    settings: Optional['RotorSettings'] = None
+    settings2: Optional['RotorSettings'] = None
+    ad_params: Optional['AdParams'] = None
     explanation: Optional[str] = None
     prerolls: Optional[List[str]] = None
     rup_title: Optional[str] = None
     rup_description: Optional[str] = None
     custom_name: Optional[str] = None
+    agent: Optional['WaveAgent'] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

@@ -12,6 +12,7 @@ if TYPE_CHECKING:
         AlbumTrailerStatus,
         Artist,
         ClientType,
+        ContentRestrictions,
         Cover,
         CoverDerivedColors,
         CustomWave,
@@ -101,6 +102,10 @@ class Album(YandexMusicModel):
         sort_order (:obj:`str`, optional): Порядок сортировки треков (`asc`, `desc`).
         background_video_id (:obj:`str`, optional): Идентификатор фонового видео.
         background_video_url (:obj:`str`, optional): Ссылка на фоновое видео.
+        album_type (:obj:`str`, optional): Тип альбома в блоках лендинга.
+        content_restrictions (:obj:`yandex_music.ContentRestrictions`, optional): Ограничения контента.
+        duration_left (:obj:`int`, optional): Сколько секунд осталось дослушать.
+        block_entity_data_id (:obj:`str`, optional): Уникальный идентификатор данных сущности в блоке каталога.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -166,6 +171,10 @@ class Album(YandexMusicModel):
     sort_order: Optional[str] = None
     background_video_id: Optional[str] = None
     background_video_url: Optional[str] = None
+    album_type: Optional[str] = None
+    content_restrictions: Optional['ContentRestrictions'] = None
+    duration_left: Optional[int] = None
+    block_entity_data_id: Optional[str] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:
