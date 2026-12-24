@@ -240,6 +240,11 @@ from .rotor.generative_stream_info import GenerativeStreamInfo
 from .rotor.generative_stream_data import GenerativeStreamData
 from .rotor.generative_stream import GenerativeStream
 from .rotor.generative_stream_feedback import GenerativeStreamFeedback
+from .rotor.rotor_session_info import RotorSessionInfo
+from .rotor.rotor_cached_track import RotorCachedTrack
+from .rotor.rotor_cache_interval import RotorCacheInterval
+from .rotor.rotor_cache_recommendation import RotorCacheRecommendation
+from .rotor.rotor_offline_recommender import RotorOfflineRecommender
 
 from .supplement.supplement import Supplement
 from .supplement.lyrics import Lyrics
@@ -257,10 +262,25 @@ from .wave.similar_entity_item import SimilarEntityItem
 from .wave.wave_default_station import WaveDefaultStation
 from .wave.wave_settings_block import WaveSettingsBlock
 from .wave.wave_settings import WaveSettings
+from .wave.wave_id import WaveId
+from .wave.wave_batch_item import WaveBatchItem
+from .wave.wave_batch_error import WaveBatchError
+from .wave.wave_batch import WaveBatch
+from .wave.wave_share import WaveShare
+from .wave.wave_share_link import WaveShareLink
 from .wave.wave_colors import WaveColors
+from .wave.wave_button import WaveButton
+from .wave.wave_animations import WaveAnimations
+from .wave.collection_wave_data import CollectionWaveData
+from .wave.collection_wave_item import CollectionWaveItem
+from .wave.collection_waves import CollectionWaves
 
 from .wizard.wizard_genre import WizardGenre
 
+
+from .wave_room.wave_room_member import WaveRoomMember
+from .wave_room.wave_room import WaveRoom
+from .wave_room.wave_room_reference import WaveRoomReference
 
 from .music_history.music_history_item_id import MusicHistoryItemId
 from .music_history.music_history_context_full_model import MusicHistoryContextFullModel
@@ -605,6 +625,9 @@ __all__ = [
     'CollectionSyncSections',
     'CollectionSyncType',
     'CollectionSyncValues',
+    'CollectionWaveData',
+    'CollectionWaveItem',
+    'CollectionWaves',
     'CombinedSession',
     'CombinedSessionItem',
     'CombinedSessionLanding',
@@ -846,8 +869,13 @@ __all__ = [
     'RecapVideo',
     'RenewableRemainder',
     'Restrictions',
+    'RotorCacheInterval',
+    'RotorCacheRecommendation',
+    'RotorCachedTrack',
+    'RotorOfflineRecommender',
     'RotorSeed',
     'RotorSession',
+    'RotorSessionInfo',
     'RotorSessionTracks',
     'RotorSettings',
     'Search',
@@ -942,10 +970,21 @@ __all__ = [
     'Wave',
     'WaveAgent',
     'WaveAgentEntity',
+    'WaveAnimations',
+    'WaveBatch',
+    'WaveBatchError',
+    'WaveBatchItem',
+    'WaveButton',
     'WaveColors',
     'WaveDefaultStation',
+    'WaveId',
+    'WaveRoom',
+    'WaveRoomMember',
+    'WaveRoomReference',
     'WaveSettings',
     'WaveSettingsBlock',
+    'WaveShare',
+    'WaveShareLink',
     'Wheel',
     'WheelContext',
     'WheelContextData',

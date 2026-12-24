@@ -35,6 +35,7 @@ from yandex_music._client_async.track_filters import TrackFiltersMixin
 from yandex_music._client_async.tracks import TracksMixin
 from yandex_music._client_async.ugc import UgcMixin
 from yandex_music._client_async.wave import WaveMixin
+from yandex_music._client_async.wave_rooms import WaveRoomsMixin
 from yandex_music._client_async.wheel import WheelMixin
 from yandex_music._client_async.words import WordsMixin
 from yandex_music.utils.json_backend import JsonBackend
@@ -66,6 +67,7 @@ class ClientAsync(
     RadioMixin,
     RotorSessionsMixin,
     WaveMixin,
+    WaveRoomsMixin,
     ArtistsMixin,
     LikesMixin,
     MetatagsMixin,

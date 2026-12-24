@@ -186,7 +186,7 @@ client = Client().init()
       :link: yandex_music._client.rotor_sessions
       :link-type: doc
 
-      ``rotor_combined_session_landing``, ``rotor_combined_session_new``, ``rotor_combined_session_next``, ``rotor_session_clone``, ``rotor_session_feedback``, ``rotor_session_feedback_radio_started``, ``rotor_session_feedback_skip``, ``rotor_session_feedback_track_finished``, ``rotor_session_feedback_track_started``, ``rotor_session_feedbacks``, ``rotor_session_new``, ``rotor_session_tracks``, ``rotor_sessions_feedbacks``
+      ``rotor_cache_recommendation``, ``rotor_combined_session_landing``, ``rotor_combined_session_new``, ``rotor_combined_session_next``, ``rotor_offline_recommender``, ``rotor_session_clone``, ``rotor_session_feedback``, ``rotor_session_feedback_radio_started``, ``rotor_session_feedback_skip``, ``rotor_session_feedback_track_finished``, ``rotor_session_feedback_track_started``, ``rotor_session_feedbacks``, ``rotor_session_info``, ``rotor_session_new``, ``rotor_session_tracks``, ``rotor_sessions_feedbacks``
 
    .. grid-item-card:: Поиск
       :link: yandex_music._client.search
@@ -228,7 +228,13 @@ client = Client().init()
       :link: yandex_music._client.wave
       :link-type: doc
 
-      ``rotor_wave_last``, ``rotor_wave_last_reset``, ``rotor_wave_settings``
+      ``collection_waves``, ``collection_waves_like``, ``collection_waves_unlike``, ``rotor_wave_last``, ``rotor_wave_last_reset``, ``rotor_wave_settings``, ``wave_animations``, ``wave_button_personal_collection``, ``wave_share``, ``wave_share_create``, ``waves_batch``
+
+   .. grid-item-card:: Комнаты
+      :link: yandex_music._client.wave_rooms
+      :link-type: doc
+
+      ``wave_room``, ``wave_room_create``, ``wave_room_enter``, ``wave_room_exit``, ``wave_room_rename``, ``wave_room_resolve``, ``wave_rooms``
 
    .. grid-item-card:: Колесо рекомендаций
       :link: yandex_music._client.wheel
@@ -282,6 +288,7 @@ client = Client().init()
    yandex_music._client.tracks
    yandex_music._client.ugc
    yandex_music._client.wave
+   yandex_music._client.wave_rooms
    yandex_music._client.wheel
    yandex_music._client.words
 ```

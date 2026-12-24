@@ -210,7 +210,7 @@ await full_track.download()
       :link: yandex_music._client_async.rotor_sessions
       :link-type: doc
 
-      ``rotor_combined_session_landing``, ``rotor_combined_session_new``, ``rotor_combined_session_next``, ``rotor_session_clone``, ``rotor_session_feedback``, ``rotor_session_feedback_radio_started``, ``rotor_session_feedback_skip``, ``rotor_session_feedback_track_finished``, ``rotor_session_feedback_track_started``, ``rotor_session_feedbacks``, ``rotor_session_new``, ``rotor_session_tracks``, ``rotor_sessions_feedbacks``
+      ``rotor_cache_recommendation``, ``rotor_combined_session_landing``, ``rotor_combined_session_new``, ``rotor_combined_session_next``, ``rotor_offline_recommender``, ``rotor_session_clone``, ``rotor_session_feedback``, ``rotor_session_feedback_radio_started``, ``rotor_session_feedback_skip``, ``rotor_session_feedback_track_finished``, ``rotor_session_feedback_track_started``, ``rotor_session_feedbacks``, ``rotor_session_info``, ``rotor_session_new``, ``rotor_session_tracks``, ``rotor_sessions_feedbacks``
 
    .. grid-item-card:: Поиск
       :link: yandex_music._client_async.search
@@ -252,7 +252,13 @@ await full_track.download()
       :link: yandex_music._client_async.wave
       :link-type: doc
 
-      ``rotor_wave_last``, ``rotor_wave_last_reset``, ``rotor_wave_settings``
+      ``collection_waves``, ``collection_waves_like``, ``collection_waves_unlike``, ``rotor_wave_last``, ``rotor_wave_last_reset``, ``rotor_wave_settings``, ``wave_animations``, ``wave_button_personal_collection``, ``wave_share``, ``wave_share_create``, ``waves_batch``
+
+   .. grid-item-card:: Комнаты
+      :link: yandex_music._client_async.wave_rooms
+      :link-type: doc
+
+      ``wave_room``, ``wave_room_create``, ``wave_room_enter``, ``wave_room_exit``, ``wave_room_rename``, ``wave_room_resolve``, ``wave_rooms``
 
    .. grid-item-card:: Колесо рекомендаций
       :link: yandex_music._client_async.wheel
@@ -306,6 +312,7 @@ await full_track.download()
    yandex_music._client_async.tracks
    yandex_music._client_async.ugc
    yandex_music._client_async.wave
+   yandex_music._client_async.wave_rooms
    yandex_music._client_async.wheel
    yandex_music._client_async.words
 ```

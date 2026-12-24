@@ -61,7 +61,7 @@
     {
       "name": "Волна",
       "x-displayName": "🌊 Волна",
-      "description": "Миксин для методов, связанных с волной (последняя волна пользователя и её настройки)."
+      "description": "Миксин для методов, связанных с волной (последняя волна пользователя, её настройки, волны из коллекции и\nссылки на волны)."
     },
     {
       "name": "Детский раздел",
@@ -117,6 +117,11 @@
       "name": "Коллекция",
       "x-displayName": "📚 Коллекция",
       "description": "Миксин для методов, связанных с коллекцией пользователя целиком."
+    },
+    {
+      "name": "Комнаты",
+      "x-displayName": "🛋️ Комнаты",
+      "description": "Миксин для методов, связанных с комнатами для совместного прослушивания волны."
     },
     {
       "name": "Концерты",
@@ -3790,6 +3795,213 @@
         ]
       }
     },
+    "/collection/v1/waves": {
+      "get": {
+        "operationId": "collection_waves",
+        "summary": "Получение волн из коллекции: понравившихся и комнат.",
+        "description": "Метод библиотеки: [`Client.collection_waves`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.collection_waves)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "required": false,
+            "description": "Какие волны вернуть. По умолчанию все.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов на странице.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pageToken",
+            "in": "query",
+            "required": false,
+            "description": "Токен страницы из `yandex_music.CollectionWaves.next_page_token`.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/CollectionWaves"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.collection_waves()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.collection_waves()"
+          }
+        ]
+      }
+    },
+    "/collection/v1/waves/like": {
+      "post": {
+        "operationId": "collection_waves_like",
+        "summary": "Добавление волн в понравившиеся.",
+        "description": "Метод библиотеки: [`Client.collection_waves_like`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.collection_waves_like)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "waves": {
+                    "type": "string",
+                    "description": "Волны, каждая задаётся списком сидов."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.collection_waves_like(waves=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.collection_waves_like(waves=...)"
+          }
+        ]
+      }
+    },
+    "/collection/v1/waves/unlike": {
+      "post": {
+        "operationId": "collection_waves_unlike",
+        "summary": "Удаление волн из понравившихся.",
+        "description": "Метод библиотеки: [`Client.collection_waves_unlike`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.collection_waves_unlike)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "waves": {
+                    "type": "string",
+                    "description": "Волны, каждая задаётся списком сидов."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.collection_waves_unlike(waves=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.collection_waves_unlike(waves=...)"
+          }
+        ]
+      }
+    },
     "/concerts/details/{details_type}/{details_id}": {
       "get": {
         "operationId": "concerts_details",
@@ -4217,6 +4429,106 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.concert_skeleton(concert_id=...)"
+          }
+        ]
+      }
+    },
+    "/custom-wave/animations": {
+      "get": {
+        "operationId": "wave_animations",
+        "summary": "Получение анимаций волны.",
+        "description": "Метод библиотеки: [`Client.wave_animations`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.wave_animations)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveAnimations"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_animations()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_animations()"
+          }
+        ]
+      }
+    },
+    "/custom-wave/wave-button/personal-collection": {
+      "get": {
+        "operationId": "wave_button_personal_collection",
+        "summary": "Получение кнопки запуска волны по коллекции.",
+        "description": "Метод библиотеки: [`Client.wave_button_personal_collection`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.wave_button_personal_collection)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveButton"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_button_personal_collection()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_button_personal_collection()"
           }
         ]
       }
@@ -11608,6 +11920,168 @@
         ]
       }
     },
+    "/rotor/get-cache-recommendation": {
+      "post": {
+        "operationId": "rotor_cache_recommendation",
+        "summary": "Получение рекомендаций для умного кеша: какие треки сохранить на устройстве, а какие удалить.",
+        "description": "Метод библиотеки: [`Client.rotor_cache_recommendation`](https://ym.marshal.dev/yandex_music._client.rotor_sessions/#yandex_music._client.rotor_sessions.RotorSessionsMixin.rotor_cache_recommendation)",
+        "tags": [
+          "Сессии радио"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userCachedTracks": {
+                    "type": "string",
+                    "description": "Треки, сохранённые пользователем."
+                  },
+                  "autoCachedLikedTracks": {
+                    "type": "string",
+                    "description": "Автоматически сохранённые понравившиеся треки."
+                  },
+                  "smartCachedTracks": {
+                    "type": "string",
+                    "description": "Треки умного кеша."
+                  },
+                  "smartCacheStorageTotalSizeMb": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "smartCacheStorageOccupiedSizeMb": {
+                    "type": "string",
+                    "description": ""
+                  },
+                  "totalOccupiedSizeMb": {
+                    "type": "string",
+                    "description": "Размер всех сохранённых треков в мегабайтах."
+                  },
+                  "currentQuality": {
+                    "type": "string",
+                    "description": "Текущее качество звука."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RotorCacheRecommendation"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.rotor_cache_recommendation(user_cached_tracks=..., auto_cached_liked_tracks=..., smart_cached_tracks=..., storage_total_size_mb=..., storage_occupied_size_mb=..., total_occupied_size_mb=..., current_quality=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.rotor_cache_recommendation(user_cached_tracks=..., auto_cached_liked_tracks=..., smart_cached_tracks=..., storage_total_size_mb=..., storage_occupied_size_mb=..., total_occupied_size_mb=..., current_quality=...)"
+          }
+        ]
+      }
+    },
+    "/rotor/get-offline-recommender": {
+      "post": {
+        "operationId": "rotor_offline_recommender",
+        "summary": "Получение данных для офлайн-рекомендаций.",
+        "description": "Метод библиотеки: [`Client.rotor_offline_recommender`](https://ym.marshal.dev/yandex_music._client.rotor_sessions/#yandex_music._client.rotor_sessions.RotorSessionsMixin.rotor_offline_recommender)",
+        "tags": [
+          "Сессии радио"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "autoCachedLikedTracks": {
+                    "type": "string",
+                    "description": "Идентификаторы автоматически сохранённых понравившихся треков."
+                  },
+                  "autoCachedRecommenderTracks": {
+                    "type": "string",
+                    "description": "Идентификаторы автоматически сохранённых рекомендованных треков."
+                  },
+                  "userCachedTracks": {
+                    "type": "string",
+                    "description": "Идентификаторы треков, сохранённых пользователем."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RotorOfflineRecommender"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.rotor_offline_recommender(auto_cached_liked_tracks=..., auto_cached_recommender_tracks=..., user_cached_tracks=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.rotor_offline_recommender(auto_cached_liked_tracks=..., auto_cached_recommender_tracks=..., user_cached_tracks=...)"
+          }
+        ]
+      }
+    },
     "/rotor/session/new": {
       "post": {
         "operationId": "rotor_session_new",
@@ -11701,6 +12175,74 @@
             "lang": "python",
             "label": "yandex-music (async)",
             "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.rotor_session_new(seeds=...)"
+          }
+        ]
+      }
+    },
+    "/rotor/session/{radio_session_id}": {
+      "get": {
+        "operationId": "rotor_session_info",
+        "summary": "Получение сведений о существующей сессии радио.",
+        "description": "Метод библиотеки: [`Client.rotor_session_info`](https://ym.marshal.dev/yandex_music._client.rotor_sessions/#yandex_music._client.rotor_sessions.RotorSessionsMixin.rotor_session_info)",
+        "tags": [
+          "Сессии радио"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "radio_session_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор сессии.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "includeWaveModel",
+            "in": "query",
+            "required": false,
+            "description": "Возвращать ли модель волны (`yandex_music.RotorSessionInfo.wave`).",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/RotorSessionInfo"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.rotor_session_info(radio_session_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.rotor_session_info(radio_session_id=...)"
           }
         ]
       }
@@ -18279,6 +18821,610 @@
         ]
       }
     },
+    "/wave/rooms": {
+      "post": {
+        "operationId": "wave_room_create",
+        "summary": "Создание комнаты.",
+        "description": "Метод библиотеки: [`Client.wave_room_create`](https://ym.marshal.dev/yandex_music._client.wave_rooms/#yandex_music._client.wave_rooms.WaveRoomsMixin.wave_room_create)",
+        "tags": [
+          "Комнаты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveRoom"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_room_create()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_room_create()"
+          }
+        ]
+      },
+      "get": {
+        "operationId": "wave_rooms",
+        "summary": "Получение комнат пользователя.",
+        "description": "Метод библиотеки: [`Client.wave_rooms`](https://ym.marshal.dev/yandex_music._client.wave_rooms/#yandex_music._client.wave_rooms.WaveRoomsMixin.wave_rooms)",
+        "tags": [
+          "Комнаты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/WaveRoom"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_rooms()"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_rooms()"
+          }
+        ]
+      }
+    },
+    "/wave/rooms/resolve": {
+      "put": {
+        "operationId": "wave_room_resolve",
+        "summary": "Поиск комнаты по сидам её волны.",
+        "description": "Метод библиотеки: [`Client.wave_room_resolve`](https://ym.marshal.dev/yandex_music._client.wave_rooms/#yandex_music._client.wave_rooms.WaveRoomsMixin.wave_room_resolve)",
+        "tags": [
+          "Комнаты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "seeds": {
+                    "type": "string",
+                    "description": "Сиды совместной волны, по одному от каждого из двух пользователей."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveRoomReference"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_room_resolve(seeds=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_room_resolve(seeds=...)"
+          }
+        ]
+      }
+    },
+    "/wave/rooms/{room_id}": {
+      "get": {
+        "operationId": "wave_room",
+        "summary": "Получение комнаты.",
+        "description": "Метод библиотеки: [`Client.wave_room`](https://ym.marshal.dev/yandex_music._client.wave_rooms/#yandex_music._client.wave_rooms.WaveRoomsMixin.wave_room)",
+        "tags": [
+          "Комнаты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "room_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор комнаты.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveRoom"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_room(room_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_room(room_id=...)"
+          }
+        ]
+      },
+      "put": {
+        "operationId": "wave_room_rename",
+        "summary": "Переименование комнаты.",
+        "description": "Метод библиотеки: [`Client.wave_room_rename`](https://ym.marshal.dev/yandex_music._client.wave_rooms/#yandex_music._client.wave_rooms.WaveRoomsMixin.wave_room_rename)",
+        "tags": [
+          "Комнаты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "room_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор комнаты.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "Новое название."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveRoom"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_room_rename(room_id=..., name=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_room_rename(room_id=..., name=...)"
+          }
+        ]
+      }
+    },
+    "/wave/rooms/{room_id}/enter": {
+      "put": {
+        "operationId": "wave_room_enter",
+        "summary": "Вход в комнату.",
+        "description": "Метод библиотеки: [`Client.wave_room_enter`](https://ym.marshal.dev/yandex_music._client.wave_rooms/#yandex_music._client.wave_rooms.WaveRoomsMixin.wave_room_enter)",
+        "tags": [
+          "Комнаты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "room_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор комнаты.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveRoom"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_room_enter(room_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_room_enter(room_id=...)"
+          }
+        ]
+      }
+    },
+    "/wave/rooms/{room_id}/exit": {
+      "put": {
+        "operationId": "wave_room_exit",
+        "summary": "Выход из комнаты.",
+        "description": "Метод библиотеки: [`Client.wave_room_exit`](https://ym.marshal.dev/yandex_music._client.wave_rooms/#yandex_music._client.wave_rooms.WaveRoomsMixin.wave_room_exit)",
+        "tags": [
+          "Комнаты"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "room_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор комнаты.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_room_exit(room_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_room_exit(room_id=...)"
+          }
+        ]
+      }
+    },
+    "/wave/v1/shares": {
+      "put": {
+        "operationId": "wave_share_create",
+        "summary": "Создание ссылки, по которой можно поделиться волной.",
+        "description": "Метод библиотеки: [`Client.wave_share_create`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.wave_share_create)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "seeds": {
+                    "type": "string",
+                    "description": "Сиды волны (например, `artist:12345`)."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveShareLink"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_share_create(seeds=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_share_create(seeds=...)"
+          }
+        ]
+      }
+    },
+    "/wave/v1/shares/{share_id}": {
+      "get": {
+        "operationId": "wave_share",
+        "summary": "Получение волны, которой поделились по ссылке.",
+        "description": "Метод библиотеки: [`Client.wave_share`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.wave_share)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "share_id",
+            "in": "path",
+            "required": true,
+            "description": "Уникальный идентификатор ссылки.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveShare"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.wave_share(share_id=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.wave_share(share_id=...)"
+          }
+        ]
+      }
+    },
+    "/wave/v1/waves/get-batch": {
+      "put": {
+        "operationId": "waves_batch",
+        "summary": "Получение нескольких волн по сидам.",
+        "description": "Метод библиотеки: [`Client.waves_batch`](https://ym.marshal.dev/yandex_music._client.wave/#yandex_music._client.wave.WaveMixin.waves_batch)",
+        "tags": [
+          "Волна"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "waves": {
+                    "type": "string",
+                    "description": "Волны, каждая задаётся списком сидов."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "$ref": "#/components/schemas/WaveBatch"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.waves_batch(waves=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.waves_batch(waves=...)"
+          }
+        ]
+      }
+    },
     "/wheel/feedbacks": {
       "post": {
         "operationId": "wheel_feedbacks",
@@ -21673,6 +22819,55 @@
               "$ref": "#/components/schemas/CollectionSyncItem"
             },
             "description": "Нерекомендуемые элементы."
+          }
+        }
+      },
+      "CollectionWaveData": {
+        "type": "object",
+        "description": "Класс, представляющий данные волны в коллекции.",
+        "properties": {
+          "wave": {
+            "$ref": "#/components/schemas/Wave",
+            "description": "Волна."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Агент волны."
+          },
+          "room": {
+            "$ref": "#/components/schemas/WaveRoom",
+            "description": "Комната."
+          }
+        }
+      },
+      "CollectionWaveItem": {
+        "type": "object",
+        "description": "Класс, представляющий элемент списка волн в коллекции.",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Тип элемента."
+          },
+          "data": {
+            "$ref": "#/components/schemas/CollectionWaveData",
+            "description": "Данные элемента."
+          }
+        }
+      },
+      "CollectionWaves": {
+        "type": "object",
+        "description": "Класс, представляющий страницу волн в коллекции.",
+        "properties": {
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CollectionWaveItem"
+            },
+            "description": "Волны и комнаты."
+          },
+          "nextPageToken": {
+            "type": "string",
+            "description": "Токен следующей страницы."
           }
         }
       },
@@ -27823,6 +29018,75 @@
           "diversity"
         ]
       },
+      "RotorCacheInterval": {
+        "type": "object",
+        "description": "Класс, представляющий интервал времени для загрузки умного кеша.",
+        "properties": {
+          "start": {
+            "type": "string",
+            "description": "Начало интервала в формате `ЧЧ:ММ`."
+          },
+          "end": {
+            "type": "string",
+            "description": "Конец интервала в формате `ЧЧ:ММ`."
+          },
+          "timeZone": {
+            "type": "string",
+            "description": "Часовой пояс."
+          }
+        }
+      },
+      "RotorCacheRecommendation": {
+        "type": "object",
+        "description": "Класс, представляющий рекомендации для умного кеша.",
+        "properties": {
+          "tracksToAdd": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Идентификаторы треков, которые нужно сохранить."
+          },
+          "tracksToDelete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Идентификаторы треков, которые нужно удалить."
+          },
+          "downloadIntervals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RotorCacheInterval"
+            },
+            "description": "Интервалы времени для загрузки."
+          },
+          "nextRequestTime": {
+            "type": "integer",
+            "description": "Время следующего запроса (Unix-время в секундах)."
+          },
+          "programData": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Данные для офлайн-рекомендаций."
+          }
+        }
+      },
+      "RotorOfflineRecommender": {
+        "type": "object",
+        "description": "Класс, представляющий данные офлайн-рекомендаций.",
+        "properties": {
+          "offlineRecommenderSource": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Данные для офлайн-рекомендаций."
+          }
+        }
+      },
       "RotorSeed": {
         "type": "object",
         "description": "Класс, представляющий сид радио.",
@@ -27893,6 +29157,66 @@
           "interactive": {
             "type": "boolean",
             "description": "Является ли сессия интерактивной."
+          }
+        }
+      },
+      "RotorSessionInfo": {
+        "type": "object",
+        "description": "Класс, представляющий сведения о существующей сессии радио.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор сессии радио."
+          },
+          "sessionType": {
+            "type": "string",
+            "description": "Тип сессии."
+          },
+          "originalSeeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Сиды, с которыми создана сессия."
+          },
+          "acceptedSeeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Принятые сиды."
+          },
+          "descriptionSeed": {
+            "type": "string",
+            "description": "Сид, описывающий сессию."
+          },
+          "wave": {
+            "$ref": "#/components/schemas/Wave",
+            "description": "Волна сессии. Возвращается при `include_wave_model`."
+          },
+          "terminated": {
+            "type": "boolean",
+            "description": "Завершена ли сессия."
+          },
+          "incognito": {
+            "type": "boolean",
+            "description": "Не учитываются ли прослушивания в рекомендациях."
+          },
+          "child": {
+            "type": "boolean",
+            "description": "Включён ли детский режим."
+          },
+          "allowExplicit": {
+            "type": "boolean",
+            "description": "Разрешён ли контент с ненормативной лексикой."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "Дата и время создания."
+          },
+          "lastAccess": {
+            "type": "string",
+            "description": "Дата и время последнего обращения."
           }
         }
       },
@@ -30842,6 +32166,121 @@
           }
         }
       },
+      "WaveAnimations": {
+        "type": "object",
+        "description": "Класс, представляющий анимации волны.",
+        "properties": {
+          "collectionAnimation": {
+            "type": "string",
+            "description": "Ссылка на анимацию коллекции."
+          },
+          "personalPlaylistsAnimation": {
+            "type": "string",
+            "description": "Ссылка на анимацию персональных плейлистов."
+          },
+          "personalBackgroundImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "squareAgentAnimation": {
+            "type": "string",
+            "description": "Ссылка на квадратную анимацию агента."
+          },
+          "circleAgentAnimation": {
+            "type": "string",
+            "description": "Ссылка на круглую анимацию агента."
+          }
+        }
+      },
+      "WaveBatch": {
+        "type": "object",
+        "description": "Класс, представляющий результат получения нескольких волн по сидам.",
+        "properties": {
+          "waves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WaveBatchItem"
+            },
+            "description": "Найденные волны."
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WaveBatchError"
+            },
+            "description": "Ошибки по волнам, которые не удалось получить."
+          }
+        }
+      },
+      "WaveBatchError": {
+        "type": "object",
+        "description": "Класс, представляющий ошибку получения волны по сидам.",
+        "properties": {
+          "waveId": {
+            "$ref": "#/components/schemas/WaveId",
+            "description": "Идентификатор запрошенной волны."
+          },
+          "error": {
+            "type": "string",
+            "description": "Код ошибки."
+          }
+        }
+      },
+      "WaveBatchItem": {
+        "type": "object",
+        "description": "Класс, представляющий волну, найденную по сидам.",
+        "properties": {
+          "waveId": {
+            "$ref": "#/components/schemas/WaveId",
+            "description": "Идентификатор запрошенной волны."
+          },
+          "wave": {
+            "$ref": "#/components/schemas/SimilarEntityData",
+            "description": "Волна и её агент."
+          }
+        }
+      },
+      "WaveButton": {
+        "type": "object",
+        "description": "Класс, представляющий кнопку запуска волны.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Название."
+          },
+          "header": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "animationUrl": {
+            "type": "string",
+            "description": "Ссылка на анимацию."
+          },
+          "backgroundImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "stationId": {
+            "type": "string",
+            "description": "Идентификатор станции (например, `personal:collection`)."
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Сиды волны."
+          },
+          "colors": {
+            "$ref": "#/components/schemas/WaveColors",
+            "description": "Цвета кнопки."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Агент волны."
+          }
+        }
+      },
       "WaveColors": {
         "type": "object",
         "description": "Класс, представляющий цвета кнопки волны.",
@@ -30875,6 +32314,88 @@
           "rupDescription": {
             "type": "string",
             "description": "Описание станции."
+          }
+        }
+      },
+      "WaveId": {
+        "type": "object",
+        "description": "Класс, представляющий идентификатор волны.",
+        "properties": {
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Сиды волны (например, `artist:12345`)."
+          }
+        }
+      },
+      "WaveRoom": {
+        "type": "object",
+        "description": "Класс, представляющий комнату для совместного прослушивания волны.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор комнаты."
+          },
+          "name": {
+            "type": "string",
+            "description": "Название."
+          },
+          "owner": {
+            "$ref": "#/components/schemas/WaveRoomMember",
+            "description": "Владелец."
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WaveRoomMember"
+            },
+            "description": "Участники."
+          },
+          "wave": {
+            "$ref": "#/components/schemas/Wave",
+            "description": "Общая волна."
+          },
+          "status": {
+            "type": "string",
+            "description": "Статус."
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "Дата и время."
+          }
+        }
+      },
+      "WaveRoomMember": {
+        "type": "object",
+        "description": "Класс, представляющий участника комнаты.",
+        "properties": {
+          "uid": {
+            "type": "integer",
+            "description": "Уникальный идентификатор пользователя."
+          },
+          "name": {
+            "type": "string",
+            "description": "Имя."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Аватар."
+          },
+          "status": {
+            "type": "string",
+            "description": "Статус."
+          }
+        }
+      },
+      "WaveRoomReference": {
+        "type": "object",
+        "description": "Класс, представляющий ссылку на комнату, найденную по сидам волны.",
+        "properties": {
+          "roomId": {
+            "type": "string",
+            "description": "Уникальный идентификатор комнаты."
           }
         }
       },
@@ -30913,6 +32434,26 @@
               "$ref": "#/components/schemas/Station"
             },
             "description": "Станции-контексты блока (например, занятия)."
+          }
+        }
+      },
+      "WaveShare": {
+        "type": "object",
+        "description": "Класс, представляющий волну, которой поделились по ссылке.",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SimilarEntityData",
+            "description": "Волна и её агент."
+          }
+        }
+      },
+      "WaveShareLink": {
+        "type": "object",
+        "description": "Класс, представляющий идентификатор ссылки на волну.",
+        "properties": {
+          "shareId": {
+            "type": "string",
+            "description": "Уникальный идентификатор ссылки."
           }
         }
       },

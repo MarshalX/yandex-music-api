@@ -43,6 +43,7 @@ yandex\_music
    yandex_music.ugc
    yandex_music.utils
    yandex_music.wave
+   yandex_music.wave_room
    yandex_music.wheel
    yandex_music.wizard
    yandex_music.words
