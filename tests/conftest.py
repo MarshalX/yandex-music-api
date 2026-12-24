@@ -49,6 +49,21 @@ from yandex_music import (
     Client,
     Clip,
     ClipsWillLike,
+    CollectionSync,
+    CollectionSyncChecksum,
+    CollectionSyncError,
+    CollectionSyncInfo,
+    CollectionSyncItem,
+    CollectionSyncPlaylist,
+    CollectionSyncPlaylistId,
+    CollectionSyncPlaylistRevision,
+    CollectionSyncPlaylists,
+    CollectionSyncPlaylistsValues,
+    CollectionSyncPresaves,
+    CollectionSyncPresavesValues,
+    CollectionSyncSection,
+    CollectionSyncSections,
+    CollectionSyncValues,
     CombinedSession,
     CombinedSessionItem,
     CombinedSessionLanding,
@@ -104,7 +119,11 @@ from yandex_music import (
     Images,
     InvocationInfo,
     Label,
+    LibraryIds,
     LicenceTextPart,
+    Like,
+    LikedAlbumsPage,
+    LikedArtistsPage,
     Link,
     Lyrics,
     LyricsInfo,
@@ -163,6 +182,7 @@ from yandex_music import (
     Price,
     Product,
     Promotion,
+    Q2vSuggestionFeedback,
     Ratings,
     RenewableRemainder,
     Restrictions,
@@ -171,7 +191,18 @@ from yandex_music import (
     RotorSessionTracks,
     RotorSettings,
     SearchBanner,
+    SearchBestAlbum,
+    SearchBestArtists,
+    SearchBestOverview,
+    SearchBestPlaylist,
+    SearchBestReleases,
+    SearchBestWave,
+    SearchFeedback,
+    SearchFilter,
+    SearchMixed,
+    SearchMixedItem,
     SearchResult,
+    SearchWave,
     Sequence,
     SessionEvent,
     SessionFeedback,
@@ -225,6 +256,7 @@ from yandex_music import (
     Wave,
     WaveAgent,
     WaveAgentEntity,
+    WaveColors,
     WaveDefaultStation,
     WaveSettings,
     WaveSettingsBlock,
@@ -263,6 +295,12 @@ from . import (
     TestChartInfo,
     TestChartInfoMenuItem,
     TestClip,
+    TestCollectionSyncChecksum,
+    TestCollectionSyncError,
+    TestCollectionSyncInfo,
+    TestCollectionSyncItem,
+    TestCollectionSyncPlaylistId,
+    TestCollectionSyncPlaylistRevision,
     TestCombinedSession,
     TestCombinedSessionItem,
     TestCombinedSessionLanding,
@@ -308,6 +346,7 @@ from . import (
     TestImages,
     TestInvocationInfo,
     TestLabel,
+    TestLibraryIds,
     TestLicenceTextPart,
     TestLink,
     TestLyrics,
@@ -355,6 +394,7 @@ from . import (
     TestPrice,
     TestProduct,
     TestPromotion,
+    TestQ2vSuggestionFeedback,
     TestR128,
     TestRatings,
     TestRenewableRemainder,
@@ -363,7 +403,18 @@ from . import (
     TestRotorSessionTracks,
     TestRotorSettings,
     TestSearchBanner,
+    TestSearchBestAlbum,
+    TestSearchBestArtists,
+    TestSearchBestOverview,
+    TestSearchBestPlaylist,
+    TestSearchBestReleases,
+    TestSearchBestWave,
+    TestSearchFeedback,
+    TestSearchFilter,
+    TestSearchMixed,
+    TestSearchMixedItem,
     TestSearchResult,
+    TestSearchWave,
     TestSequence,
     TestSessionEvent,
     TestSessionFeedback,
@@ -413,6 +464,7 @@ from . import (
     TestWave,
     TestWaveAgent,
     TestWaveAgentEntity,
+    TestWaveColors,
     TestWaveDefaultStation,
     TestWaveSettingsBlock,
 )
@@ -2994,6 +3046,24 @@ def upcoming_album(artist_without_tracks: Artist, content_restrictions: ContentR
 
 
 @pytest.fixture(scope='session')
+def wave_colors() -> WaveColors:
+    return WaveColors(
+        average=TestWaveColors.average,
+        wave_text=TestWaveColors.wave_text,
+    )
+
+
+@pytest.fixture(scope='session')
+def like_album(album: Album) -> Like:
+    return Like(type='album', timestamp='2024-01-01T12:00:00.000Z', album=album)
+
+
+@pytest.fixture(scope='session')
+def like_artist(artist: Artist) -> Like:
+    return Like(type='artist', timestamp='2024-01-01T12:00:00.000Z', artist=artist)
+
+
+@pytest.fixture(scope='session')
 def play() -> Play:
     return Play(
         from_=TestPlay.from_,
@@ -3113,6 +3183,360 @@ def lyric_views_status() -> LyricViewsStatus:
 
 
 @pytest.fixture(scope='session')
+def library_ids() -> LibraryIds:
+    return LibraryIds(
+        default_library=TestLibraryIds.default_library,
+        library=TestLibraryIds.library,
+        artists=TestLibraryIds.artists,
+        albums=TestLibraryIds.albums,
+        playlists=TestLibraryIds.playlists,
+        users=TestLibraryIds.users,
+        genres=TestLibraryIds.genres,
+        labels=TestLibraryIds.labels,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_checksum() -> CollectionSyncChecksum:
+    return CollectionSyncChecksum(
+        album_ids_mur_mur2=TestCollectionSyncChecksum.album_ids_mur_mur2,
+        liked_artist_ids_mur_mur2=TestCollectionSyncChecksum.liked_artist_ids_mur_mur2,
+        disliked_artist_ids_mur_mur2=TestCollectionSyncChecksum.disliked_artist_ids_mur_mur2,
+        liked_clip_ids_mur_mur2=TestCollectionSyncChecksum.liked_clip_ids_mur_mur2,
+        disliked_clip_ids_mur_mur2=TestCollectionSyncChecksum.disliked_clip_ids_mur_mur2,
+        liked_track_ids_mur_mur2=TestCollectionSyncChecksum.liked_track_ids_mur_mur2,
+        disliked_track_ids_mur_mur2=TestCollectionSyncChecksum.disliked_track_ids_mur_mur2,
+        liked_waves_mur_mur2=TestCollectionSyncChecksum.liked_waves_mur_mur2,
+        track_ids_mur_mur2=TestCollectionSyncChecksum.track_ids_mur_mur2,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_info(collection_sync_checksum: CollectionSyncChecksum) -> CollectionSyncInfo:
+    return CollectionSyncInfo(
+        revision=TestCollectionSyncInfo.revision,
+        snapshot=TestCollectionSyncInfo.snapshot,
+        checksum=collection_sync_checksum,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_item() -> CollectionSyncItem:
+    return CollectionSyncItem(
+        track_id=TestCollectionSyncItem.track_id,
+        album_id=TestCollectionSyncItem.album_id,
+        artist_id=TestCollectionSyncItem.artist_id,
+        clip_id=TestCollectionSyncItem.clip_id,
+        seeds=TestCollectionSyncItem.seeds,
+        timestamp=TestCollectionSyncItem.timestamp,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_error() -> CollectionSyncError:
+    return CollectionSyncError(
+        code=TestCollectionSyncError.code,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_values(collection_sync_item: CollectionSyncItem) -> CollectionSyncValues:
+    return CollectionSyncValues(
+        liked=[collection_sync_item],
+        disliked=[collection_sync_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_section(
+    collection_sync_info: CollectionSyncInfo,
+    collection_sync_values: CollectionSyncValues,
+    collection_sync_error: CollectionSyncError,
+) -> CollectionSyncSection:
+    return CollectionSyncSection(
+        info=collection_sync_info,
+        values=collection_sync_values,
+        error=collection_sync_error,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_playlist_id() -> CollectionSyncPlaylistId:
+    return CollectionSyncPlaylistId(
+        uid=TestCollectionSyncPlaylistId.uid,
+        kind=TestCollectionSyncPlaylistId.kind,
+        timestamp=TestCollectionSyncPlaylistId.timestamp,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_playlist(
+    collection_sync_playlist_id: CollectionSyncPlaylistId,
+    collection_sync_info: CollectionSyncInfo,
+    collection_sync_item: CollectionSyncItem,
+) -> CollectionSyncPlaylist:
+    return CollectionSyncPlaylist(
+        composite_data=collection_sync_playlist_id,
+        info=collection_sync_info,
+        values=[collection_sync_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_playlists_values(collection_sync_playlist: CollectionSyncPlaylist) -> CollectionSyncPlaylistsValues:
+    return CollectionSyncPlaylistsValues(
+        liked=[collection_sync_playlist],
+        playlists=[collection_sync_playlist],
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_playlists(
+    collection_sync_playlists_values: CollectionSyncPlaylistsValues, collection_sync_error: CollectionSyncError
+) -> CollectionSyncPlaylists:
+    return CollectionSyncPlaylists(
+        values=collection_sync_playlists_values,
+        error=collection_sync_error,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_presaves_values(upcoming_album: UpcomingAlbum) -> CollectionSyncPresavesValues:
+    return CollectionSyncPresavesValues(
+        presaved_albums=[upcoming_album],
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_presaves(
+    collection_sync_presaves_values: CollectionSyncPresavesValues, collection_sync_error: CollectionSyncError
+) -> CollectionSyncPresaves:
+    return CollectionSyncPresaves(
+        values=collection_sync_presaves_values,
+        error=collection_sync_error,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_sections(
+    collection_sync_section: CollectionSyncSection,
+    collection_sync_playlists: CollectionSyncPlaylists,
+    collection_sync_presaves: CollectionSyncPresaves,
+) -> CollectionSyncSections:
+    return CollectionSyncSections(
+        liked_tracks=collection_sync_section,
+        liked_albums=collection_sync_section,
+        liked_artists=collection_sync_section,
+        liked_clips=collection_sync_section,
+        liked_waves=collection_sync_section,
+        liked_playlists=collection_sync_playlists,
+        own_playlists=collection_sync_playlists,
+        presaved_albums=collection_sync_presaves,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync(collection_sync_sections: CollectionSyncSections) -> CollectionSync:
+    return CollectionSync(
+        values=collection_sync_sections,
+    )
+
+
+@pytest.fixture(scope='session')
+def liked_albums_page(like_album: Like, pager: Pager) -> LikedAlbumsPage:
+    return LikedAlbumsPage(
+        albums=[like_album],
+        pager=pager,
+    )
+
+
+@pytest.fixture(scope='session')
+def liked_artists_page(like_artist: Like, pager: Pager) -> LikedArtistsPage:
+    return LikedArtistsPage(
+        artists=[like_artist],
+        pager=pager,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_filter() -> SearchFilter:
+    return SearchFilter(
+        id=TestSearchFilter.id,
+        display_name=TestSearchFilter.display_name,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_wave(id_: Id, wave_agent: WaveAgent) -> SearchWave:
+    return SearchWave(
+        id=id_,
+        seeds=TestSearchWave.seeds,
+        title=TestSearchWave.title,
+        sub_title=TestSearchWave.sub_title,
+        color=TestSearchWave.color,
+        image=TestSearchWave.image,
+        agent=wave_agent,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_best_album(album: Album, artist: Artist, album_trailer_status: AlbumTrailerStatus) -> SearchBestAlbum:
+    return SearchBestAlbum(
+        album=album,
+        artists=[artist],
+        trailer=album_trailer_status,
+        likes_count=TestSearchBestAlbum.likes_count,
+        release_date=TestSearchBestAlbum.release_date,
+        release_year=TestSearchBestAlbum.release_year,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_best_playlist(playlist: Playlist, playlist_availability: PlaylistAvailability) -> SearchBestPlaylist:
+    return SearchBestPlaylist(
+        playlist=playlist,
+        generated_playlist_type=TestSearchBestPlaylist.generated_playlist_type,
+        likes_count=TestSearchBestPlaylist.likes_count,
+        track_count=TestSearchBestPlaylist.track_count,
+        trailer=playlist_availability,
+        child_content=TestSearchBestPlaylist.child_content,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_best_wave(wave_colors: WaveColors, wave_agent: WaveAgent) -> SearchBestWave:
+    return SearchBestWave(
+        title=TestSearchBestWave.title,
+        header=TestSearchBestWave.header,
+        station_id=TestSearchBestWave.station_id,
+        seeds=TestSearchBestWave.seeds,
+        animation_url=TestSearchBestWave.animation_url,
+        background_image_url=TestSearchBestWave.background_image_url,
+        image_url=TestSearchBestWave.image_url,
+        compact_image_url=TestSearchBestWave.compact_image_url,
+        colors=wave_colors,
+        agent=wave_agent,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_best_overview() -> SearchBestOverview:
+    return SearchBestOverview(
+        title=TestSearchBestOverview.title,
+        message=TestSearchBestOverview.message,
+        expandable=TestSearchBestOverview.expandable,
+        visible_lines=TestSearchBestOverview.visible_lines,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_best_releases(search_best_album: SearchBestAlbum, track: Track) -> SearchBestReleases:
+    return SearchBestReleases(
+        releases=[search_best_album],
+        has_recent_releases=TestSearchBestReleases.has_recent_releases,
+        top_tracks=[track],
+    )
+
+
+@pytest.fixture(scope='session')
+def search_best_artists(artist: Artist) -> SearchBestArtists:
+    return SearchBestArtists(
+        title=TestSearchBestArtists.title,
+        artists=[artist],
+    )
+
+
+@pytest.fixture(scope='session')
+def search_mixed_item(
+    track: Track,
+    album: Album,
+    artist: Artist,
+    playlist: Playlist,
+    clip: Clip,
+    concert_feed_item_data: ConcertFeedItemData,
+    search_wave: SearchWave,
+    similar_entity_data: SimilarEntityData,
+    search_best_album: SearchBestAlbum,
+    artist_info: ArtistInfo,
+    search_best_artists: SearchBestArtists,
+    search_best_playlist: SearchBestPlaylist,
+    concert: Concert,
+    upcoming_album: UpcomingAlbum,
+    search_best_releases: SearchBestReleases,
+    search_best_overview: SearchBestOverview,
+    search_best_wave: SearchBestWave,
+) -> SearchMixedItem:
+    return SearchMixedItem(
+        type=TestSearchMixedItem.type,
+        track=track,
+        album=album,
+        artist=artist,
+        playlist=playlist,
+        clip=clip,
+        podcast=album,
+        podcast_episode=track,
+        concert=concert_feed_item_data,
+        wave=search_wave,
+        q2v_wave=similar_entity_data,
+        best_result_track=track,
+        best_result_album=search_best_album,
+        best_result_recent_release=search_best_album,
+        best_result_artist=artist_info,
+        best_result_artists_related=search_best_artists,
+        best_result_playlist=search_best_playlist,
+        best_result_clip=clip,
+        best_result_concert=concert,
+        best_result_upcoming=upcoming_album,
+        best_result_releases=search_best_releases,
+        best_result_overview=search_best_overview,
+        best_result_wave=search_best_wave,
+        best_result_podcast=search_best_album,
+        best_result_podcast_episode=track,
+        best_result_book_chapter=track,
+        best_result_non_music=search_best_album,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_mixed(search_mixed_item: SearchMixedItem, search_filter: SearchFilter) -> SearchMixed:
+    return SearchMixed(
+        search_request_id=TestSearchMixed.search_request_id,
+        text=TestSearchMixed.text,
+        results=[search_mixed_item],
+        best_results=[search_mixed_item],
+        q2v_results=[search_mixed_item],
+        filters=[search_filter],
+        last_page=TestSearchMixed.last_page,
+        per_page=TestSearchMixed.per_page,
+        misspell_corrected=TestSearchMixed.misspell_corrected,
+        misspell_result=TestSearchMixed.misspell_result,
+        misspell_original=TestSearchMixed.misspell_original,
+        response_type=TestSearchMixed.response_type,
+    )
+
+
+@pytest.fixture(scope='session')
+def search_feedback() -> SearchFeedback:
+    return SearchFeedback(
+        search_request_id=TestSearchFeedback.search_request_id,
+        query=TestSearchFeedback.query,
+        entity_id=TestSearchFeedback.entity_id,
+        click_type=TestSearchFeedback.click_type,
+        timestamp=TestSearchFeedback.timestamp,
+        client_now=TestSearchFeedback.client_now,
+        page=TestSearchFeedback.page,
+        position=TestSearchFeedback.position,
+        absolute_position=TestSearchFeedback.absolute_position,
+        block_type=TestSearchFeedback.block_type,
+        block_position=TestSearchFeedback.block_position,
+        absolute_block_position=TestSearchFeedback.absolute_block_position,
+        client_search_context=TestSearchFeedback.client_search_context,
+        search_type=TestSearchFeedback.search_type,
+        corrected_query=TestSearchFeedback.corrected_query,
+    )
+
+
+@pytest.fixture(scope='session')
 def track_v2(album: Album, artist: Artist, cover: Cover, fade: Fade) -> TrackV2:
     return TrackV2(
         id=TestTrackV2.id,
@@ -3160,4 +3584,26 @@ def tracks_v2(track_v2: TrackV2, track_v2_error: TrackV2Error) -> TracksV2:
 def track_similar_entities(similar_entity_item: SimilarEntityItem) -> TrackSimilarEntities:
     return TrackSimilarEntities(
         items=[similar_entity_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def q2v_suggestion_feedback() -> Q2vSuggestionFeedback:
+    return Q2vSuggestionFeedback(
+        type=TestQ2vSuggestionFeedback.type,
+        query=TestQ2vSuggestionFeedback.query,
+        suggestions_request_id=TestQ2vSuggestionFeedback.suggestions_request_id,
+        position=TestQ2vSuggestionFeedback.position,
+        timestamp=TestQ2vSuggestionFeedback.timestamp,
+    )
+
+
+@pytest.fixture(scope='session')
+def collection_sync_playlist_revision() -> CollectionSyncPlaylistRevision:
+    return CollectionSyncPlaylistRevision(
+        uid=TestCollectionSyncPlaylistRevision.uid,
+        kind=TestCollectionSyncPlaylistRevision.kind,
+        revision=TestCollectionSyncPlaylistRevision.revision,
+        snapshot=TestCollectionSyncPlaylistRevision.snapshot,
+        all_values_required=TestCollectionSyncPlaylistRevision.all_values_required,
     )

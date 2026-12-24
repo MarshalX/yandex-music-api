@@ -116,11 +116,17 @@ await full_track.download()
 
       ``chart``, ``feed``, ``feed_wizard_is_passed``, ``genres``, ``landing``, ``new_playlists``, ``new_releases``, ``podcasts``, ``tags``
 
+   .. grid-item-card:: Коллекция
+      :link: yandex_music._client_async.library
+      :link-type: doc
+
+      ``collection_sync``, ``library_all_ids``
+
    .. grid-item-card:: Лайки и дизлайки
       :link: yandex_music._client_async.likes
       :link-type: doc
 
-      ``users_dislikes_artists``, ``users_dislikes_artists_add``, ``users_dislikes_artists_remove``, ``users_dislikes_tracks``, ``users_dislikes_tracks_add``, ``users_dislikes_tracks_remove``, ``users_likes_albums``, ``users_likes_albums_add``, ``users_likes_albums_remove``, ``users_likes_artists``, ``users_likes_artists_add``, ``users_likes_artists_remove``, ``users_likes_clips``, ``users_likes_clips_add``, ``users_likes_clips_remove``, ``users_likes_playlists``, ``users_likes_playlists_add``, ``users_likes_playlists_remove``, ``users_likes_tracks``, ``users_likes_tracks_add``, ``users_likes_tracks_remove``
+      ``users_dislikes_artists``, ``users_dislikes_artists_add``, ``users_dislikes_artists_remove``, ``users_dislikes_clips_add``, ``users_dislikes_tracks``, ``users_dislikes_tracks_add``, ``users_dislikes_tracks_remove``, ``users_likes_albums``, ``users_likes_albums_add``, ``users_likes_albums_page``, ``users_likes_albums_remove``, ``users_likes_artists``, ``users_likes_artists_add``, ``users_likes_artists_page``, ``users_likes_artists_remove``, ``users_likes_clips``, ``users_likes_clips_add``, ``users_likes_clips_remove``, ``users_likes_playlists``, ``users_likes_playlists_add``, ``users_likes_playlists_remove``, ``users_likes_tracks``, ``users_likes_tracks_add``, ``users_likes_tracks_remove``
 
    .. grid-item-card:: Метатеги
       :link: yandex_music._client_async.metatags
@@ -144,7 +150,7 @@ await full_track.download()
       :link: yandex_music._client_async.playlists
       :link-type: doc
 
-      ``playlist``, ``playlist_similar_entities``, ``playlists``, ``playlists_collective_join``, ``playlists_list``, ``playlists_personal``, ``users_playlists``, ``users_playlists_change``, ``users_playlists_create``, ``users_playlists_delete``, ``users_playlists_delete_track``, ``users_playlists_description``, ``users_playlists_insert_track``, ``users_playlists_kinds``, ``users_playlists_list``, ``users_playlists_name``, ``users_playlists_recommendations``, ``users_playlists_trailer``, ``users_playlists_visibility``, ``users_settings``
+      ``playlist``, ``playlist_similar_entities``, ``playlists``, ``playlists_collective_join``, ``playlists_list``, ``playlists_personal``, ``users_playlists``, ``users_playlists_change``, ``users_playlists_change_position``, ``users_playlists_cover_clear``, ``users_playlists_cover_upload``, ``users_playlists_create``, ``users_playlists_delete``, ``users_playlists_delete_track``, ``users_playlists_description``, ``users_playlists_insert_track``, ``users_playlists_kinds``, ``users_playlists_list``, ``users_playlists_name``, ``users_playlists_recommendations``, ``users_playlists_trailer``, ``users_playlists_visibility``, ``users_settings``
 
    .. grid-item-card:: Предсохранения
       :link: yandex_music._client_async.presaves
@@ -174,7 +180,7 @@ await full_track.download()
       :link: yandex_music._client_async.search
       :link-type: doc
 
-      ``search``, ``search_suggest``
+      ``search``, ``search_feedback``, ``search_instant_mixed``, ``search_q2v_suggestions_feedback``, ``search_suggest``, ``users_search_history``, ``users_search_history_clear``
 
    .. grid-item-card:: Позиции прослушивания
       :link: yandex_music._client_async.streams_progress
@@ -211,6 +217,7 @@ await full_track.download()
    yandex_music._client_async.disclaimers
    yandex_music._client_async.labels
    yandex_music._client_async.landing
+   yandex_music._client_async.library
    yandex_music._client_async.likes
    yandex_music._client_async.metatags
    yandex_music._client_async.music_history

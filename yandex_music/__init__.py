@@ -236,6 +236,7 @@ from .wave.similar_entity_item import SimilarEntityItem
 from .wave.wave_default_station import WaveDefaultStation
 from .wave.wave_settings_block import WaveSettingsBlock
 from .wave.wave_settings import WaveSettings
+from .wave.wave_colors import WaveColors
 
 
 from .music_history.music_history_item_id import MusicHistoryItemId
@@ -270,11 +271,42 @@ from .track.tracks_availability import TracksAvailability
 from .track.lyric_view import LyricView
 from .track.lyric_views_status import LyricViewsStatus
 
+from .library.library_ids import LibraryIds
+from .library.collection_sync_checksum import CollectionSyncChecksum
+from .library.collection_sync_info import CollectionSyncInfo
+from .library.collection_sync_item import CollectionSyncItem
+from .library.collection_sync_error import CollectionSyncError
+from .library.collection_sync_type import CollectionSyncType
+from .library.collection_sync_values import CollectionSyncValues
+from .library.collection_sync_section import CollectionSyncSection
+from .library.collection_sync_playlist_id import CollectionSyncPlaylistId
+from .library.collection_sync_playlist import CollectionSyncPlaylist
+from .library.collection_sync_playlists_values import CollectionSyncPlaylistsValues
+from .library.collection_sync_playlists import CollectionSyncPlaylists
+from .library.collection_sync_presaves_values import CollectionSyncPresavesValues
+from .library.collection_sync_presaves import CollectionSyncPresaves
+from .library.collection_sync_sections import CollectionSyncSections
+from .library.collection_sync import CollectionSync
+from .library.collection_sync_playlist_revision import CollectionSyncPlaylistRevision
+from .library.liked_albums_page import LikedAlbumsPage
+from .library.liked_artists_page import LikedArtistsPage
 
+from .search.search_filter import SearchFilter
+from .search.search_wave import SearchWave
+from .search.search_best_album import SearchBestAlbum
+from .search.search_best_playlist import SearchBestPlaylist
+from .search.search_best_wave import SearchBestWave
+from .search.search_best_overview import SearchBestOverview
+from .search.search_best_releases import SearchBestReleases
+from .search.search_best_artists import SearchBestArtists
+from .search.search_mixed_item import SearchMixedItem
+from .search.search_mixed import SearchMixed
+from .search.search_feedback import SearchFeedback
 from .track.track_v2 import TrackV2
 from .track.track_v2_error import TrackV2Error
 from .track.tracks_v2 import TracksV2
 from .track.track_similar_entities import TrackSimilarEntities
+from .search.q2v_suggestion_feedback import Q2vSuggestionFeedback
 
 
 from .cover import Cover
@@ -342,6 +374,22 @@ __all__ = [
     'ClientType',
     'Clip',
     'ClipsWillLike',
+    'CollectionSync',
+    'CollectionSyncChecksum',
+    'CollectionSyncError',
+    'CollectionSyncInfo',
+    'CollectionSyncItem',
+    'CollectionSyncPlaylist',
+    'CollectionSyncPlaylistId',
+    'CollectionSyncPlaylistRevision',
+    'CollectionSyncPlaylists',
+    'CollectionSyncPlaylistsValues',
+    'CollectionSyncPresaves',
+    'CollectionSyncPresavesValues',
+    'CollectionSyncSection',
+    'CollectionSyncSections',
+    'CollectionSyncType',
+    'CollectionSyncValues',
     'CombinedSession',
     'CombinedSessionItem',
     'CombinedSessionLanding',
@@ -407,8 +455,11 @@ __all__ = [
     'LabelArtists',
     'Landing',
     'LandingList',
+    'LibraryIds',
     'LicenceTextPart',
     'Like',
+    'LikedAlbumsPage',
+    'LikedArtistsPage',
     'Link',
     'LyricView',
     'LyricViewsStatus',
@@ -471,6 +522,7 @@ __all__ = [
     'Product',
     'PromoCodeStatus',
     'Promotion',
+    'Q2vSuggestionFeedback',
     'Queue',
     'QueueItem',
     'Ratings',
@@ -482,7 +534,18 @@ __all__ = [
     'RotorSettings',
     'Search',
     'SearchBanner',
+    'SearchBestAlbum',
+    'SearchBestArtists',
+    'SearchBestOverview',
+    'SearchBestPlaylist',
+    'SearchBestReleases',
+    'SearchBestWave',
+    'SearchFeedback',
+    'SearchFilter',
+    'SearchMixed',
+    'SearchMixedItem',
     'SearchResult',
+    'SearchWave',
     'Sequence',
     'SessionEvent',
     'SessionFeedback',
@@ -544,6 +607,7 @@ __all__ = [
     'Wave',
     'WaveAgent',
     'WaveAgentEntity',
+    'WaveColors',
     'WaveDefaultStation',
     'WaveSettings',
     'WaveSettingsBlock',

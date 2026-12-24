@@ -36,6 +36,12 @@
 
       Класс, представляющий сущность агента волны
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` WaveColors
+      :link: yandex_music.wave.wave_colors
+      :link-type: doc
+
+      Класс, представляющий цвета кнопки волны
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` WaveDefaultStation
       :link: yandex_music.wave.wave_default_station
       :link-type: doc
@@ -64,6 +70,7 @@
    yandex_music.wave.wave
    yandex_music.wave.wave_agent
    yandex_music.wave.wave_agent_entity
+   yandex_music.wave.wave_colors
    yandex_music.wave.wave_default_station
    yandex_music.wave.wave_settings
    yandex_music.wave.wave_settings_block

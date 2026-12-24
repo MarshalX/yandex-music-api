@@ -2,13 +2,13 @@
 # THIS IS AUTO GENERATED COPY OF yandex_music/_client_async/likes.py. DON'T EDIT IT BY HANDS #
 ##############################################################################################
 
-from typing import TYPE_CHECKING, Any, Dict, List, Optional, Union, overload
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Sequence, Union, overload
 
 from typing_extensions import Literal
 
-from yandex_music import Artist, ClipsWillLike, Like, TracksList
+from yandex_music import Artist, ClipsWillLike, Like, LikedAlbumsPage, LikedArtistsPage, TracksList
 from yandex_music._client import log
-from yandex_music._client_base import ClientBase, UserIdType, is_dict
+from yandex_music._client_base import ClientBase, UserIdType, is_dict, to_str_list
 
 if TYPE_CHECKING:
     from yandex_music.utils.request import Request
@@ -776,6 +776,131 @@ class LikesMixin(ClientBase):
 
         return is_dict(result) or result == 'ok'
 
+    @log
+    def users_likes_albums_page(
+        self,
+        page: int = 0,
+        page_size: int = 100,
+        sort_by: Optional[str] = None,
+        sort_order: Optional[str] = None,
+        meta_type: Optional[str] = None,
+        user_id: UserIdType = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[LikedAlbumsPage]:
+        """Постраничное получение альбомов с отметкой "Мне нравится".
+
+        Note:
+            Известные значения для аргумента `sort_by`: `title`, `year`.
+
+        Args:
+            page (:obj:`int`, optional): Номер страницы.
+            page_size (:obj:`int`, optional): Количество элементов на странице.
+            sort_by (:obj:`str`, optional): Поле сортировки.
+            sort_order (:obj:`str`, optional): Порядок сортировки: `asc` или `desc`.
+            meta_type (:obj:`str`, optional): Тип альбомов, например `podcast`.
+            user_id (:obj:`str` | :obj:`int`, optional): Уникальный идентификатор пользователя. Если не указан
+                используется ID текущего пользователя.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.LikedAlbumsPage` | :obj:`None`: Страница альбомов или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        if user_id is None and self.account_uid is not None:
+            user_id = self.account_uid
+
+        url = f'{self.base_url}/users/{user_id}/likes/albums/page'
+
+        params: Dict[str, Union[str, int]] = {'rich': 'true', 'page': page, 'pageSize': page_size}
+        if sort_by is not None:
+            params['sort-by'] = sort_by
+        if sort_order is not None:
+            params['sort-order'] = sort_order
+        if meta_type is not None:
+            params['metaType'] = meta_type
+
+        result = self._request.get(url, params, *args, **kwargs)
+
+        return LikedAlbumsPage.de_json(result, self)
+
+    @log
+    def users_likes_artists_page(
+        self,
+        page: int = 0,
+        page_size: int = 100,
+        sort_by: Optional[str] = None,
+        sort_order: Optional[str] = None,
+        user_id: UserIdType = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[LikedArtistsPage]:
+        """Постраничное получение исполнителей с отметкой "Мне нравится".
+
+        Args:
+            page (:obj:`int`, optional): Номер страницы.
+            page_size (:obj:`int`, optional): Количество элементов на странице.
+            sort_by (:obj:`str`, optional): Поле сортировки.
+            sort_order (:obj:`str`, optional): Порядок сортировки: `asc` или `desc`.
+            user_id (:obj:`str` | :obj:`int`, optional): Уникальный идентификатор пользователя. Если не указан
+                используется ID текущего пользователя.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.LikedArtistsPage` | :obj:`None`: Страница исполнителей или :obj:`None`.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        if user_id is None and self.account_uid is not None:
+            user_id = self.account_uid
+
+        url = f'{self.base_url}/users/{user_id}/likes/artists/page'
+
+        params: Dict[str, Union[str, int]] = {'withTimestamps': 'true', 'page': page, 'pageSize': page_size}
+        if sort_by is not None:
+            params['sort-by'] = sort_by
+        if sort_order is not None:
+            params['sort-order'] = sort_order
+
+        result = self._request.get(url, params, *args, **kwargs)
+
+        return LikedArtistsPage.de_json(result, self)
+
+    @log
+    def users_dislikes_clips_add(
+        self, clip_ids: Union[str, int, Sequence[Union[str, int]]], user_id: UserIdType = None, **kwargs: Any
+    ) -> bool:
+        """Поставить отметку "Не рекомендовать" клипу или клипам.
+
+        Args:
+            clip_ids (:obj:`str` | :obj:`int` | :obj:`list` из :obj:`str` | :obj:`list` из :obj:`int`): Уникальный
+                идентификатор клипа или клипов.
+            user_id (:obj:`str` | :obj:`int`, optional): Уникальный идентификатор пользователя. Если не указан
+                используется ID текущего пользователя.
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`bool`: :obj:`True`, если запрос выполнен без исключения. Тело ответа не используется.
+
+        Raises:
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        if user_id is None and self.account_uid is not None:
+            user_id = self.account_uid
+
+        url = f'{self.base_url}/users/{user_id}/dislikes/clips/actions/add'
+
+        body = {'clips': [{'clipId': clip_id} for clip_id in to_str_list(clip_ids)]}
+
+        _ = self._request.post(url, json=body, **kwargs)
+
+        return True
+
     # camelCase псевдонимы
 
     #: Псевдоним для :attr:`users_likes_tracks_add`
@@ -820,3 +945,9 @@ class LikesMixin(ClientBase):
     usersLikesClipsAdd = users_likes_clips_add
     #: Псевдоним для :attr:`users_likes_clips_remove`
     usersLikesClipsRemove = users_likes_clips_remove
+    #: Псевдоним для :attr:`users_likes_albums_page`
+    usersLikesAlbumsPage = users_likes_albums_page
+    #: Псевдоним для :attr:`users_likes_artists_page`
+    usersLikesArtistsPage = users_likes_artists_page
+    #: Псевдоним для :attr:`users_dislikes_clips_add`
+    usersDislikesClipsAdd = users_dislikes_clips_add
