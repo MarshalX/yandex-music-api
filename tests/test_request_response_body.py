@@ -1,5 +1,6 @@
 import asyncio
 from http import HTTPStatus
+from typing import Callable
 from unittest.mock import AsyncMock, Mock, patch
 
 import pytest
@@ -7,6 +8,8 @@ import pytest
 from yandex_music import Client, ClientAsync
 from yandex_music.exceptions import NetworkError, YandexMusicError
 from yandex_music.utils.request import Request
+
+PostBody = Callable[[HTTPStatus, bytes, bool], object]
 
 URL = 'https://example.com/fake'
 ROOT_LIST_BODY = b'[{"fakeKey": 1}, {"fakeKey": 2}]'
@@ -28,6 +31,40 @@ def get_async(status: HTTPStatus, body: bytes) -> object:
 
     with patch('aiohttp.request', return_value=context):
         return asyncio.run(ClientAsync().request.get(URL))
+
+
+def post_sync(status: HTTPStatus, body: bytes, allow_empty: bool) -> object:
+    response = Mock(status_code=status, content=body)
+
+    with patch('requests.request', return_value=response):
+        return Client().request.post(URL, allow_empty=allow_empty)
+
+
+def post_async(status: HTTPStatus, body: bytes, allow_empty: bool) -> object:
+    _ = pytest.importorskip('aiohttp')
+    response = Mock(status=status)
+    response.content.read = AsyncMock(return_value=body)
+    context = Mock(__aenter__=AsyncMock(return_value=response), __aexit__=AsyncMock(return_value=None))
+
+    with patch('aiohttp.request', return_value=context):
+        return asyncio.run(ClientAsync().request.post(URL, allow_empty=allow_empty))
+
+
+@pytest.mark.parametrize('post', [post_sync, post_async])
+class TestAllowEmpty:
+    def test_empty_body_is_none(self, post: PostBody) -> None:
+        assert post(HTTPStatus.OK, b'', True) is None
+
+    def test_empty_body_is_error_by_default(self, post: PostBody) -> None:
+        with pytest.raises(YandexMusicError, match='Invalid server response'):
+            _ = post(HTTPStatus.OK, b'', False)
+
+    def test_filled_body_is_result(self, post: PostBody) -> None:
+        assert post(HTTPStatus.OK, b'{"result": {"fakeKey": 1}}', True) == {'fakeKey': 1}
+
+    def test_error_status_is_error(self, post: PostBody) -> None:
+        with pytest.raises(NetworkError):
+            _ = post(HTTPStatus.BAD_GATEWAY, b'', True)
 
 
 class TestResponseBody:

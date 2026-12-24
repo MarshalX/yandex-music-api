@@ -143,6 +143,7 @@ class Request(RequestBase):
         url: str,
         data: Optional[Union[Dict[str, Any], str, bytes]] = None,
         timeout: 'TimeoutType' = default_timeout,
+        allow_empty: bool = False,
         **kwargs: Any,
     ) -> Optional['JSONType']:
         """Отправка POST запроса.
@@ -152,10 +153,11 @@ class Request(RequestBase):
             data (:obj:`dict` | :obj:`str` | :obj:`bytes`): POST тело запроса.
             timeout (:obj:`int` | :obj:`float`): Используется как время ожидания ответа от сервера вместо указанного
                 при создании пула.
+            allow_empty (:obj:`bool`, optional): Не считать ошибкой успешный ответ с пустым телом.
             **kwargs: Произвольные ключевые аргументы для `aiohttp.request`.
 
         Returns:
-            :obj:`JSONType`: Обработанное тело ответа.
+            :obj:`JSONType`: Обработанное тело ответа или :obj:`None`, если оно пустое.
 
         Raises:
             :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
@@ -164,6 +166,9 @@ class Request(RequestBase):
         result = await self._request_wrapper(
             'POST', url, headers=headers, proxy=self.proxy_url, data=data, timeout=timeout, **kwargs
         )
+        if allow_empty and len(result) == 0:
+            return None
+
         response = self._parse(result)
         if response is not None:
             return response.get_result()

@@ -110,6 +110,12 @@ await full_track.download()
 
       ``albums_disclaimer``, ``artists_disclaimer``, ``clips_disclaimer``, ``disclaimers``, ``tracks_disclaimer``
 
+   .. grid-item-card:: Динамические страницы
+      :link: yandex_music._client_async.dynamic_pages
+      :link-type: doc
+
+      ``dynamic_pages_main_page_communication``, ``dynamic_pages_promo_code_consume``, ``dynamic_pages_promo_code_status``, ``dynamic_pages_screen``, ``dynamic_pages_splash``, ``dynamic_pages_trigger``, ``dynamic_pages_trigger_action``, ``dynamic_pages_trigger_action_v2``, ``dynamic_pages_trigger_action_v3``, ``dynamic_pages_trigger_shown``, ``dynamic_pages_trigger_shown_v2``, ``dynamic_pages_trigger_shown_v3``, ``dynamic_pages_triggers``, ``dynamic_pages_triggers_v2``, ``dynamic_pages_triggers_v3``
+
    .. grid-item-card:: Информеры плеера
       :link: yandex_music._client_async.informers
       :link-type: doc
@@ -276,6 +282,7 @@ await full_track.download()
    yandex_music._client_async.credits
    yandex_music._client_async.device_auth
    yandex_music._client_async.disclaimers
+   yandex_music._client_async.dynamic_pages
    yandex_music._client_async.informers
    yandex_music._client_async.labels
    yandex_music._client_async.landing

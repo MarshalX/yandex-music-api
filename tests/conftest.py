@@ -134,6 +134,15 @@ from yandex_music import (
     DisclaimerDetails,
     DisclaimerInfo,
     DiscreteScale,
+    DivLayout,
+    DynamicPageAction,
+    DynamicPageAnchor,
+    DynamicPageButton,
+    DynamicPageContent,
+    DynamicPageScreen,
+    DynamicPageTrigger,
+    DynamicPageTriggerMeta,
+    DynamicPageTriggers,
     EditorialAlbums,
     EditorialPlaylists,
     Enum,
@@ -186,6 +195,12 @@ from yandex_music import (
     LyricViewsStatus,
     MadeFor,
     MadeForUser,
+    MainPageAction,
+    MainPageAnimation,
+    MainPageCommunication,
+    MainPageCover,
+    MainPageImage,
+    MainPageLabel,
     Major,
     Masterhub,
     MetaData,
@@ -264,6 +279,7 @@ from yandex_music import (
     PromoCardButton,
     PromoCards,
     PromoCardWave,
+    PromoCodeActivation,
     PromoImpression,
     PromoPlaybackParams,
     Promotion,
@@ -343,6 +359,9 @@ from yandex_music import (
     SpecialHeaderButton,
     SpecialHeaderDoodle,
     SpecialHeaderTheme,
+    SplashScreen,
+    SplashScreenData,
+    SplashScreenRule,
     Station,
     StationData,
     StationResult,
@@ -507,6 +526,14 @@ from . import (
     TestDisclaimerDetails,
     TestDisclaimerInfo,
     TestDiscreteScale,
+    TestDivLayout,
+    TestDynamicPageAction,
+    TestDynamicPageAnchor,
+    TestDynamicPageButton,
+    TestDynamicPageContent,
+    TestDynamicPageScreen,
+    TestDynamicPageTrigger,
+    TestDynamicPageTriggerMeta,
     TestEditorialAlbums,
     TestEditorialPlaylists,
     TestEnum,
@@ -549,6 +576,10 @@ from . import (
     TestLyricView,
     TestLyricViewsStatus,
     TestMadeForUser,
+    TestMainPageAction,
+    TestMainPageAnimation,
+    TestMainPageImage,
+    TestMainPageLabel,
     TestMajor,
     TestMetaData,
     TestMetatag,
@@ -609,6 +640,7 @@ from . import (
     TestPromoCard,
     TestPromoCardButton,
     TestPromoCardWave,
+    TestPromoCodeActivation,
     TestPromoImpression,
     TestPromoPlaybackParams,
     TestPromotion,
@@ -681,6 +713,8 @@ from . import (
     TestSpecialHeader,
     TestSpecialHeaderButton,
     TestSpecialHeaderTheme,
+    TestSplashScreen,
+    TestSplashScreenRule,
     TestStation,
     TestStationData,
     TestStationResult,
@@ -3527,6 +3561,197 @@ def playlist_search_tracks() -> PlaylistSearchTracks:
     return PlaylistSearchTracks(
         playlist_track_ids=TestPlaylistSearchTracks.playlist_track_ids,
         suggested_track_ids=TestPlaylistSearchTracks.suggested_track_ids,
+    )
+
+
+@pytest.fixture(scope='session')
+def div_layout() -> DivLayout:
+    return DivLayout(
+        card=TestDivLayout.card,
+        templates=TestDivLayout.templates,
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_screen(div_layout: DivLayout) -> DynamicPageScreen:
+    return DynamicPageScreen(
+        layout=TestDynamicPageScreen.layout,
+        div=div_layout,
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_action() -> DynamicPageAction:
+    return DynamicPageAction(
+        id=TestDynamicPageAction.id,
+        type=TestDynamicPageAction.type,
+        value=TestDynamicPageAction.value,
+        communication_id=TestDynamicPageAction.communication_id,
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_button(dynamic_page_action: DynamicPageAction) -> DynamicPageButton:
+    return DynamicPageButton(
+        text=TestDynamicPageButton.text,
+        text_color=TestDynamicPageButton.text_color,
+        color=TestDynamicPageButton.color,
+        action=dynamic_page_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_content(dynamic_page_button: DynamicPageButton) -> DynamicPageContent:
+    return DynamicPageContent(
+        title=TestDynamicPageContent.title,
+        text=TestDynamicPageContent.text,
+        title_color=TestDynamicPageContent.title_color,
+        text_color=TestDynamicPageContent.text_color,
+        bg_url=TestDynamicPageContent.bg_url,
+        bg_url_large=TestDynamicPageContent.bg_url_large,
+        bg_color=TestDynamicPageContent.bg_color,
+        image_url=TestDynamicPageContent.image_url,
+        logo_url=TestDynamicPageContent.logo_url,
+        buttons=[dynamic_page_button],
+        is_modal=TestDynamicPageContent.is_modal,
+        with_shadow=TestDynamicPageContent.with_shadow,
+        close_action_id=TestDynamicPageContent.close_action_id,
+        disclaimer=TestDynamicPageContent.disclaimer,
+        disclaimer_color=TestDynamicPageContent.disclaimer_color,
+        adv_disclaimer=TestDynamicPageContent.adv_disclaimer,
+        card=TestDynamicPageContent.card,
+        templates=TestDynamicPageContent.templates,
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_trigger_meta() -> DynamicPageTriggerMeta:
+    return DynamicPageTriggerMeta(
+        notification_id=TestDynamicPageTriggerMeta.notification_id,
+        ui_type=TestDynamicPageTriggerMeta.ui_type,
+        has_tab_dot=TestDynamicPageTriggerMeta.has_tab_dot,
+        show_after=TestDynamicPageTriggerMeta.show_after,
+        show_before=TestDynamicPageTriggerMeta.show_before,
+        my_vibe_launch_communication_delay_ms=TestDynamicPageTriggerMeta.my_vibe_launch_communication_delay_ms,
+        is_one_time_communication=TestDynamicPageTriggerMeta.is_one_time_communication,
+        mission_control=TestDynamicPageTriggerMeta.mission_control,
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_trigger(
+    dynamic_page_content: DynamicPageContent, dynamic_page_trigger_meta: DynamicPageTriggerMeta
+) -> DynamicPageTrigger:
+    return DynamicPageTrigger(
+        screen_id=TestDynamicPageTrigger.screen_id,
+        feedback_token=TestDynamicPageTrigger.feedback_token,
+        anchor_id=TestDynamicPageTrigger.anchor_id,
+        data=dynamic_page_content,
+        div=dynamic_page_content,
+        meta=dynamic_page_trigger_meta,
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_anchor(dynamic_page_trigger: DynamicPageTrigger) -> DynamicPageAnchor:
+    return DynamicPageAnchor(
+        anchor_id=TestDynamicPageAnchor.anchor_id,
+        triggers=[dynamic_page_trigger],
+    )
+
+
+@pytest.fixture(scope='session')
+def dynamic_page_triggers(dynamic_page_anchor: DynamicPageAnchor) -> DynamicPageTriggers:
+    return DynamicPageTriggers(
+        triggers=[dynamic_page_anchor],
+    )
+
+
+@pytest.fixture(scope='session')
+def main_page_image() -> MainPageImage:
+    return MainPageImage(
+        url=TestMainPageImage.url,
+    )
+
+
+@pytest.fixture(scope='session')
+def main_page_animation() -> MainPageAnimation:
+    return MainPageAnimation(
+        url=TestMainPageAnimation.url,
+        repeat_mode=TestMainPageAnimation.repeat_mode,
+        launch_policy=TestMainPageAnimation.launch_policy,
+    )
+
+
+@pytest.fixture(scope='session')
+def main_page_cover(main_page_image: MainPageImage, main_page_animation: MainPageAnimation) -> MainPageCover:
+    return MainPageCover(
+        image=main_page_image,
+        animation=main_page_animation,
+    )
+
+
+@pytest.fixture(scope='session')
+def main_page_label() -> MainPageLabel:
+    return MainPageLabel(
+        text=TestMainPageLabel.text,
+        color=TestMainPageLabel.color,
+    )
+
+
+@pytest.fixture(scope='session')
+def main_page_action() -> MainPageAction:
+    return MainPageAction(
+        deeplink=TestMainPageAction.deeplink,
+        weblink=TestMainPageAction.weblink,
+    )
+
+
+@pytest.fixture(scope='session')
+def main_page_communication(
+    main_page_cover: MainPageCover, main_page_label: MainPageLabel, main_page_action: MainPageAction
+) -> MainPageCommunication:
+    return MainPageCommunication(
+        cover=main_page_cover,
+        label=main_page_label,
+        action=main_page_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def splash_screen_data(div_layout: DivLayout) -> SplashScreenData:
+    return SplashScreenData(
+        div=div_layout,
+    )
+
+
+@pytest.fixture(scope='session')
+def splash_screen_rule() -> SplashScreenRule:
+    return SplashScreenRule(
+        type=TestSplashScreenRule.type,
+        timeout_ms=TestSplashScreenRule.timeout_ms,
+    )
+
+
+@pytest.fixture(scope='session')
+def splash_screen(splash_screen_data: SplashScreenData, splash_screen_rule: SplashScreenRule) -> SplashScreen:
+    return SplashScreen(
+        screen_id=TestSplashScreen.screen_id,
+        data=splash_screen_data,
+        rule=splash_screen_rule,
+        duration_ms=TestSplashScreen.duration_ms,
+        is_vibration_enabled=TestSplashScreen.is_vibration_enabled,
+    )
+
+
+@pytest.fixture(scope='session')
+def promo_code_activation() -> PromoCodeActivation:
+    return PromoCodeActivation(
+        variant_tag=TestPromoCodeActivation.variant_tag,
+        status=TestPromoCodeActivation.status,
+        error_code=TestPromoCodeActivation.error_code,
+        error_description=TestPromoCodeActivation.error_description,
+        error_is_retryable=TestPromoCodeActivation.error_is_retryable,
     )
 
 

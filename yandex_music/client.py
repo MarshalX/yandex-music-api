@@ -15,6 +15,7 @@ from yandex_music._client.concerts import ConcertsMixin
 from yandex_music._client.credits import CreditsMixin
 from yandex_music._client.device_auth import DeviceAuthMixin
 from yandex_music._client.disclaimers import DisclaimersMixin
+from yandex_music._client.dynamic_pages import DynamicPagesMixin
 from yandex_music._client.informers import InformersMixin
 from yandex_music._client.labels import LabelsMixin
 from yandex_music._client.landing import LandingMixin
@@ -55,6 +56,7 @@ class Client(
     CreditsMixin,
     DeviceAuthMixin,
     DisclaimersMixin,
+    DynamicPagesMixin,
     InformersMixin,
     LabelsMixin,
     LandingMixin,
