@@ -13661,7 +13661,7 @@
           },
           "url": {
             "type": "string",
-            "description": "Ссылка на файл."
+            "description": "Ссылка на файл. Если сервер прислал только `urls`, первая из них."
           },
           "urls": {
             "type": "array",
@@ -13681,6 +13681,10 @@
           "key": {
             "type": "string",
             "description": "Ключ расшифровки в шестнадцатеричном виде для `encraw`."
+          },
+          "r128": {
+            "$ref": "#/components/schemas/R128",
+            "description": "Параметры нормализации громкости."
           }
         },
         "required": [
