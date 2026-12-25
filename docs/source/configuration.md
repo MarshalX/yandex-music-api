@@ -50,7 +50,7 @@ from yandex_music.utils.request import Request
 client = Client('token', request=Request(timeout=30)).init()
 ```
 
-У методов загрузки есть свой параметр: `track.download('track.mp3', timeout=60)`.
+У методов загрузки есть свой параметр: `info.download_info.download('track.mp3', timeout=60)`.
 
 ## Ошибки
 

@@ -7,31 +7,24 @@ seo_title: "Загрузка треков Яндекс Музыки на Python:
 
 | Задача | Чем пользоваться |
 |--------|------------------|
-| Сохранить MP3 или AAC в файл | [`track.download()`](#mp3-и-aac) |
-| Получить lossless | [`track.get_file_info()`](#lossless-и-выбор-качества) |
+| Сохранить трек в файл | [`track.get_file_info()`](#mp3) и `download()` |
+| Получить lossless | [`get_file_info(quality='lossless')`](#lossless-и-выбор-качества) |
 | Слушать, не дожидаясь всего файла | [`download_info.stream()`](#потоковая-загрузка) |
 | Отдать ссылку плееру | [`download_info.url`](#ссылка-для-плеера) |
 
-Полные треки доступны с [токеном](token.md), для lossless нужна подписка. Без авторизации API отдаёт первые 30 секунд.
+Нужен [токен](token.md), для lossless ещё и подписка. О загрузке без токена рассказано в разделе [«Старый способ загрузки»](#старый-способ-загрузки).
 
-## MP3 и AAC
+## MP3
 
 ```python
 track = client.tracks('33311009')[0]
 
-track.download('track.mp3')                                 # mp3, 192 kbps
-track.download('track.mp3', codec='mp3', bitrate_in_kbps=320)
-data = track.download_bytes()                               # в память
+info = track.get_file_info(quality='hq', codecs=['mp3'])
+info.download_info.download('track.mp3')
+data = info.download_info.download_bytes()  # в память
 ```
 
-Доступные варианты возвращает `get_download_info()`:
-
-```python
-for info in track.get_download_info():
-    print(info.codec, info.bitrate_in_kbps)
-```
-
-Если такого сочетания кодека и битрейта нет, выбрасывается {class}`~yandex_music.exceptions.InvalidBitrateError`.
+`hq` запрашивает лучший MP3, обычно 320 kbps, `nq` обычный, 192 kbps. Если 320 kbps у трека нет, придёт 192. Что получилось, показывает `info.download_info.bitrate`.
 
 ## Lossless и выбор качества
 
@@ -49,7 +42,7 @@ file.download('track.m4a' if file.codec.endswith('-mp4') else f'track.{file.code
 | `hq` | Высокое |
 | `nq` | Обычное |
 
-Если трека нет в запрошенном качестве, сервер вернёт лучшее из доступных. Поэтому проверяйте `file.quality` и `file.codec`. Допустимые кодеки можно ограничить параметром `codecs`. Окончание `-mp4` в названии кодека означает контейнер MP4.
+Если трека нет в запрошенном качестве, сервер вернёт лучшее из доступных. Поэтому смотрите на `file.codec`: для lossless это `flac` или `flac-mp4`. Поле `file.quality` может быть равно `lossless` и у файла AAC. Допустимые кодеки можно ограничить параметром `codecs`. Окончание `-mp4` в названии кодека означает контейнер MP4.
 
 Со способом доставки `transport='encraw'` файл приходит зашифрованным, библиотека расшифровывает его сама. Для этого установите `pip install 'yandex-music[crypto]'`.
 
@@ -111,6 +104,22 @@ print(lyrics.fetch_lyrics())
 ```
 
 `LRC` возвращает текст с временными метками, `TEXT` без них. Если текста у трека нет, выбрасывается {class}`~yandex_music.exceptions.NotFoundError`.
+
+## Старый способ загрузки
+
+`track.download()`, `download_bytes()` и `get_download_info()` получают файл через прежний метод API `download-info`.
+
+:::{warning}
+Некоторым аккаунтам этот метод отдаёт вместо трека короткую заглушку, ошибки при этом нет. Для загрузки с токеном используйте `get_file_info()`.
+:::
+
+Без токена `get_file_info()` недоступен, поэтому старый способ остаётся для отрывков по 30 секунд:
+
+```python
+track.download('preview.mp3')
+```
+
+Если сочетания кодека и битрейта нет, выбрасывается {class}`~yandex_music.exceptions.InvalidBitrateError`. Доступные варианты возвращает `track.get_download_info()`. Из некоторых стран загрузка без токена может быть закрыта, тогда API отвечает ошибкой 451.
 
 ## Справочник
 

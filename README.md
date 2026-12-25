@@ -40,7 +40,8 @@ client = Client('token').init()
 track = client.users_likes_tracks()[0].fetch_track()
 print(', '.join(track.artists_name()), '-', track.title)
 
-track.download('track.mp3')
+info = track.get_file_info(quality='hq', codecs=['mp3'])
+info.download_info.download('track.mp3')
 ```
 
 Нужен Python 3.8 или новее. Токен библиотека [получает сама](#авторизация).
@@ -53,7 +54,7 @@ track.download('track.mp3')
 - 💛 **Коллекция.** Лайки, плейлисты, история, загрузка своих треков и обложек.
 - 🎙 **Каталог.** Поиск, исполнители, альбомы, чарты, подкасты, книги и концерты.
 - ⚡ **Синхронно и асинхронно.** `Client` и `ClientAsync` с одинаковыми методами.
-- 🧩 **Типизированные модели.** Ответы API это dataclass с описанными полями и методами: `track.download()`, `album.with_tracks()`, `playlist.insert_track()`.
+- 🧩 **Типизированные модели.** Ответы API это dataclass с описанными полями и методами: `track.get_file_info()`, `album.with_tracks()`, `playlist.insert_track()`.
 - 📖 **Описание HTTP API.** 297 методов в формате [OpenAPI](https://ym.marshal.dev/api/) для любого языка.
 - 🤖 **Документация для ИИ-агентов.** [`llms.txt`](https://ym.marshal.dev/agents/) и Markdown-копия каждой страницы.
 
@@ -96,7 +97,8 @@ async def main():
 
     likes = await client.users_likes_tracks()
     track = await likes[0].fetch_track_async()
-    await track.download_async('track.mp3')
+    info = await track.get_file_info_async(quality='hq', codecs=['mp3'])
+    await info.download_info.download_async('track.mp3')
 
 
 asyncio.run(main())

@@ -77,12 +77,15 @@ print(client.me.account.login)
 
 ```python
 likes = client.users_likes_tracks()  # краткие записи: номера трека и альбома
-track = likes[0].fetch_track()       # полная информация о треке
+track = likes[0].fetch_track()  # полная информация о треке
 
 print(track.title, track.duration_ms)
-track.download('track.mp3')
+info = track.get_file_info(quality='hq', codecs=['mp3'])
+info.download_info.download('track.mp3')
 track.download_cover('cover.jpg', size='400x400')
 ```
+
+Качество, кодеки и потоковая загрузка описаны на странице [Загрузка треков](tracks.md).
 
 Трек задаётся номером (`10994777`) или номером вместе с альбомом (`10994777:1193829`). Оба числа видны в адресе: `music.yandex.ru/album/1193829/track/10994777`.
 
@@ -100,14 +103,15 @@ async def main():
 
     likes = await client.users_likes_tracks()
     track = await likes[0].fetch_track_async()
-    await track.download_async('track.mp3')
+    info = await track.get_file_info_async(quality='hq', codecs=['mp3'])
+    await info.download_info.download_async('track.mp3')
 
 
 asyncio.run(main())
 ```
 
 :::{tip}
-`fetch_track()` и `download()` без суффикса работают только с синхронным клиентом. С `ClientAsync` нужны `fetch_track_async()` и `download_async()`.
+`fetch_track()` и `get_file_info()` без суффикса работают только с синхронным клиентом. С `ClientAsync` нужны `fetch_track_async()` и `get_file_info_async()`.
 :::
 
 ## Что дальше

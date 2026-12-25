@@ -21,7 +21,8 @@ async def main():
 
     likes = await client.users_likes_tracks()
     track = await likes[0].fetch_track_async()
-    await track.download_async('track.mp3')
+    info = await track.get_file_info_async(quality='hq', codecs=['mp3'])
+    await info.download_info.download_async('track.mp3')
 
 
 asyncio.run(main())

@@ -13,7 +13,7 @@ from yandex_music import Client
 client = Client('token').init()
 ```
 
-С `ClientAsync` добавьте `await`, а у методов самих объектов ещё и суффикс `_async`: `await track.download_async('track.mp3')`.
+С `ClientAsync` добавьте `await`, а у методов самих объектов ещё и суффикс `_async`: `await track.get_file_info_async()`.
 
 ## Каталог
 
@@ -83,7 +83,8 @@ for track in client.users_likes_tracks().fetch_tracks():
         continue
     path = folder / f'{track.id}.mp3'
     if not path.exists():
-        track.download(str(path))
+        info = track.get_file_info(quality='hq', codecs=['mp3'])
+        info.download_info.download(str(path))
 ```
 
 Номер в имени файла защищает от символов, которые не допускает файловая система. Lossless и потоковая загрузка описаны на странице [Загрузка треков](tracks.md).

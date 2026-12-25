@@ -106,7 +106,8 @@ pip install yandex-music
 from yandex_music import Client
 
 client = Client('TOKEN').init()
-client.users_likes_tracks()[0].fetch_track().download('example.mp3')
+track = client.users_likes_tracks()[0].fetch_track()
+track.get_file_info(quality='hq', codecs=['mp3']).download_info.download('track.mp3')
 ```
 
 - 📖 [Документация библиотеки]({DOCS_URL})

@@ -28,7 +28,8 @@ client = Client('token').init()
 track = client.users_likes_tracks()[0].fetch_track()
 print(', '.join(track.artists_name()), '-', track.title)
 
-track.download('track.mp3')
+info = track.get_file_info(quality='hq', codecs=['mp3'])
+info.download_info.download('track.mp3')
 ```
 :::
 
@@ -47,7 +48,8 @@ async def main():
     track = await likes[0].fetch_track_async()
     print(', '.join(track.artists_name()), '-', track.title)
 
-    await track.download_async('track.mp3')
+    info = await track.get_file_info_async(quality='hq', codecs=['mp3'])
+    await info.download_info.download_async('track.mp3')
 
 
 asyncio.run(main())

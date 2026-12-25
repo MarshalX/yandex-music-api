@@ -108,7 +108,10 @@ for i, short_track in enumerate(tracks):
                 file_path.parent.mkdir(parents=True, exist_ok=True)
                 while error_count < MAX_ERRORS:
                     try:
-                        track.download(str(file_path))
+                        info = track.get_file_info(quality='hq', codecs=['mp3'])
+                        assert info is not None
+                        assert info.download_info is not None
+                        info.download_info.download(str(file_path))
                         error_count = 0
                         break
                     except Exception as e:
