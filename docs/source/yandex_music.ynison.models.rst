@@ -3,6 +3,14 @@
 
 .. automodule:: yandex_music.ynison.models
 
+Подпакеты
+---------
+
+.. toctree::
+   :maxdepth: 4
+
+   yandex_music.ynison.models.v2
+
 Содержимое
 ----------
 
