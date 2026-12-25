@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://ym.marshal.dev/">
-    <img src="https://raw.githubusercontent.com/MarshalX/yandex-music-api/main/docs/source/_static/img/logo.png" alt="Логотип Yandex Music API" width="160" height="160">
+    <img src="https://raw.githubusercontent.com/MarshalX/yandex-music-api/main/docs/source/_static/img/logo.png" alt="Логотип Yandex Music API" width="160">
   </a>
 </p>
 
