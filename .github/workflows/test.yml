@@ -32,4 +32,4 @@ jobs:
         run: uv sync --locked --all-extras --no-default-groups --group test
 
       - name: Test with pytest.
-        run: uv run --no-sync pytest -vv
+        run: uv run --no-sync pytest -vv -n auto --dist worksteal
