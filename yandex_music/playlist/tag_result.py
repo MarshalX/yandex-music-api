@@ -1,10 +1,10 @@
-from typing import TYPE_CHECKING, List, Optional
+from typing import TYPE_CHECKING, List, Optional, Union
 
 from yandex_music import YandexMusicModel
 from yandex_music.utils import model
 
 if TYPE_CHECKING:
-    from yandex_music import ClientType, PlaylistId, Tag
+    from yandex_music import ClientType, Playlist, PlaylistId, Tag
 
 
 @model
@@ -25,5 +25,50 @@ class TagResult(YandexMusicModel):
     def __post_init__(self) -> None:
         self._id_attrs = (self.tag, self.ids)
 
-    # TODO(MarshalX): add fetch_playlists shortcut?
-    #  https://github.com/MarshalX/yandex-music-api/issues/551
+    @property
+    def playlist_ids(self) -> List[str]:
+        """:obj:`list` из :obj:`str`: Полные идентификаторы плейлистов тега."""
+        return [playlist_id.playlist_id for playlist_id in self.ids]
+
+    def fetch_playlists(self) -> List['Playlist']:
+        """Сокращение.
+
+        Note:
+            У полученных плейлистов нет списка треков, см. :func:`yandex_music.Playlist.fetch_tracks`.
+
+        Сокращение для::
+
+            client.playlists_list(playlist_ids)
+        """
+        assert self.valid_client(self.client)
+        if len(self.ids) == 0:
+            return []
+
+        playlist_ids: List[Union[str, int]] = [*self.playlist_ids]
+        return self.client.playlists_list(playlist_ids)
+
+    async def fetch_playlists_async(self) -> List['Playlist']:
+        """Сокращение.
+
+        Note:
+            У полученных плейлистов нет списка треков, см. :func:`yandex_music.Playlist.fetch_tracks_async`.
+
+        Сокращение для::
+
+            await client.playlists_list(playlist_ids)
+        """
+        assert self.valid_async_client(self.client)
+        if len(self.ids) == 0:
+            return []
+
+        playlist_ids: List[Union[str, int]] = [*self.playlist_ids]
+        return await self.client.playlists_list(playlist_ids)
+
+    # camelCase псевдонимы
+
+    #: Псевдоним для :attr:`playlist_ids`
+    playlistIds = playlist_ids
+    #: Псевдоним для :attr:`fetch_playlists`
+    fetchPlaylists = fetch_playlists
+    #: Псевдоним для :attr:`fetch_playlists_async`
+    fetchPlaylistsAsync = fetch_playlists_async

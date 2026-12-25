@@ -30,5 +30,76 @@ class Tag(YandexMusicModel):
     def __post_init__(self) -> None:
         self._id_attrs = (self.id,)
 
-    # TODO(MarshalX): add download_og_image shortcut?
-    #  https://github.com/MarshalX/yandex-music-api/issues/556
+    def get_og_image_url(self, size: str = '300x300') -> str:
+        """Возвращает URL изображения для OpenGraph.
+
+        Note:
+            Если API вернул прямую ссылку без места для размера, `size` не используется.
+
+        Args:
+            size (:obj:`str`, optional): Размер изображения.
+
+        Returns:
+            :obj:`str`: URL изображения.
+        """
+        assert isinstance(self.og_image, str)
+        url = self.og_image.replace('%%', size)
+
+        return url if url.startswith('https://') else f'https://{url}'
+
+    def download_og_image(self, filename: str, size: str = '300x300') -> None:
+        """Загрузка изображения для OpenGraph.
+
+        Args:
+            filename (:obj:`str`): Путь для сохранения файла с названием и расширением.
+            size (:obj:`str`, optional): Размер изображения.
+        """
+        assert self.valid_client(self.client)
+        self.client.request.download(self.get_og_image_url(size), filename)
+
+    async def download_og_image_async(self, filename: str, size: str = '300x300') -> None:
+        """Загрузка изображения для OpenGraph.
+
+        Args:
+            filename (:obj:`str`): Путь для сохранения файла с названием и расширением.
+            size (:obj:`str`, optional): Размер изображения.
+        """
+        assert self.valid_async_client(self.client)
+        await self.client.request.download(self.get_og_image_url(size), filename)
+
+    def download_og_image_bytes(self, size: str = '300x300') -> bytes:
+        """Загрузка изображения для OpenGraph и возврат в виде байтов.
+
+        Args:
+            size (:obj:`str`, optional): Размер изображения.
+
+        Returns:
+            :obj:`bytes`: Изображение в виде байтов.
+        """
+        assert self.valid_client(self.client)
+        return self.client.request.retrieve(self.get_og_image_url(size))
+
+    async def download_og_image_bytes_async(self, size: str = '300x300') -> bytes:
+        """Загрузка изображения для OpenGraph и возврат в виде байтов.
+
+        Args:
+            size (:obj:`str`, optional): Размер изображения.
+
+        Returns:
+            :obj:`bytes`: Изображение в виде байтов.
+        """
+        assert self.valid_async_client(self.client)
+        return await self.client.request.retrieve(self.get_og_image_url(size))
+
+    # camelCase псевдонимы
+
+    #: Псевдоним для :attr:`get_og_image_url`
+    getOgImageUrl = get_og_image_url
+    #: Псевдоним для :attr:`download_og_image`
+    downloadOgImage = download_og_image
+    #: Псевдоним для :attr:`download_og_image_async`
+    downloadOgImageAsync = download_og_image_async
+    #: Псевдоним для :attr:`download_og_image_bytes`
+    downloadOgImageBytes = download_og_image_bytes
+    #: Псевдоним для :attr:`download_og_image_bytes_async`
+    downloadOgImageBytesAsync = download_og_image_bytes_async

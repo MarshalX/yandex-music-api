@@ -6,6 +6,7 @@ from yandex_music import (
     Artist,
     Chart,
     Client,
+    ContentRestrictions,
     Cover,
     Fade,
     JSONType,
@@ -271,6 +272,14 @@ class TestTrack:
 
         assert track.fade == fade
         assert track.mix_fade == fade
+
+    def test_de_json_content_restrictions(self, client: Client, content_restrictions: ContentRestrictions) -> None:
+        json_dict: Dict[str, JSONType] = {'id': self.id, 'contentRestrictions': content_restrictions.to_dict()}
+
+        result = Track.de_json(json_dict, client)
+
+        assert result is not None
+        assert result.content_restrictions == content_restrictions
 
     def test_equality(self) -> None:
         a = Track(self.id)
