@@ -61,7 +61,7 @@ class TestRadio:
     def test_rotor_station_settings2_sends_json_body(self) -> None:
         client, post = _make_client()
 
-        result = client.rotor_station_settings2('user:onyourwave', 'all', 'discover', 'any')
+        result = client.rotor_station_settings2('user:onyourwave', 'all', 'discover')
 
         assert result is True
         args, kwargs = post.call_args

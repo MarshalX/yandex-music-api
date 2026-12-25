@@ -138,15 +138,16 @@ class MpvHandler(PlayerHandler):
 
     @override
     def load(self, item: QueueItem, position_ms: int, paused: bool) -> None:
-        variants = self._client.tracks_download_info(item.id)
-        best = max((info for info in variants if info.codec == 'mp3'), key=lambda info: info.bitrate_in_kbps)
+        info = self._client.tracks_file_info(item.id, quality='hq', codecs=['mp3'])
+        if info is None or info.download_info is None:
+            raise RuntimeError(f'Нет файла для трека: {item.title}')
 
         self._item = None
         self._duration_ms = 0
         self._loaded = Queue()
         self.mpv.command('set_property', 'pause', paused)
         self.mpv.command('set_property', 'start', str(position_ms / 1000))
-        self.mpv.command('loadfile', best.get_direct_link())
+        self.mpv.command('loadfile', info.download_info.url)
 
         try:
             error = self._loaded.get(timeout=TIMEOUT)

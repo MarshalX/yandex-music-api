@@ -14646,7 +14646,7 @@
                       "any",
                       "without-words"
                     ],
-                    "description": "Язык. Библиотека по умолчанию отправляет `not-russian`."
+                    "description": "Язык. Библиотека по умолчанию отправляет `any`."
                   }
                 },
                 "required": [
@@ -14685,12 +14685,12 @@
           {
             "lang": "python",
             "label": "yandex-music",
-            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.rotor_station_settings2(\n    station=...,\n    mood_energy='fun',\n    diversity='favorite',\n    # необязательные\n    language='not-russian',\n    type_='rotor',\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.rotor_station_settings2(\n    station=...,\n    mood_energy='fun',\n    diversity='favorite',\n    # необязательные\n    language='any',\n    type_='rotor',\n)"
           },
           {
             "lang": "python",
             "label": "yandex-music (async)",
-            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.rotor_station_settings2(\n    station=...,\n    mood_energy='fun',\n    diversity='favorite',\n    # необязательные\n    language='not-russian',\n    type_='rotor',\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.rotor_station_settings2(\n    station=...,\n    mood_energy='fun',\n    diversity='favorite',\n    # необязательные\n    language='any',\n    type_='rotor',\n)"
           }
         ]
       }
