@@ -55,7 +55,7 @@ info.download_info.download('track.mp3')
 - 🎙 **Каталог.** Поиск, исполнители, альбомы, чарты, подкасты, книги и концерты.
 - ⚡ **Синхронно и асинхронно.** `Client` и `ClientAsync` с одинаковыми методами.
 - 🧩 **Типизированные модели.** Ответы API это dataclass с описанными полями и методами: `track.get_file_info()`, `album.with_tracks()`, `playlist.insert_track()`.
-- 📖 **Описание HTTP API.** 299 методов в формате [OpenAPI](https://ym.marshal.dev/api/) для любого языка.
+- 📖 **Описание HTTP API.** 300 методов в формате [OpenAPI](https://ym.marshal.dev/api/) для любого языка.
 - 🤖 **Документация для ИИ-агентов.** [`llms.txt`](https://ym.marshal.dev/agents/) и Markdown-копия каждой страницы.
 
 ## Авторизация

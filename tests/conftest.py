@@ -6,7 +6,10 @@ from yandex_music import (
     R128,
     Account,
     AccountAbout,
+    Ad,
     AdParams,
+    AfterTrackAd,
+    AfterTrackAdParams,
     Album,
     AlbumActionButton,
     AlbumChart,
@@ -493,7 +496,9 @@ from yandex_music import (
 from . import (
     TestAccount,
     TestAccountAbout,
+    TestAd,
     TestAdParams,
+    TestAfterTrackAdParams,
     TestAlbum,
     TestAlbumActionButton,
     TestAlbumChart,
@@ -2415,6 +2420,33 @@ def station_result(station: Station, rotor_settings: RotorSettings, ad_params: A
         TestStationResult.rup_description,
         TestStationResult.custom_name,
     )
+
+
+@pytest.fixture(scope='session')
+def after_track_ad_params() -> AfterTrackAdParams:
+    return AfterTrackAdParams(
+        partner_id=TestAfterTrackAdParams.partner_id,
+        video_partner_id=TestAfterTrackAdParams.video_partner_id,
+        category_id=TestAfterTrackAdParams.category_id,
+        page_ref=TestAfterTrackAdParams.page_ref,
+        target_ref=TestAfterTrackAdParams.target_ref,
+        other_params=TestAfterTrackAdParams.other_params,
+        ad_volume=TestAfterTrackAdParams.ad_volume,
+    )
+
+
+@pytest.fixture(scope='session')
+def ad(after_track_ad_params: AfterTrackAdParams) -> Ad:
+    return Ad(
+        after_play=TestAd.after_play,
+        after_skip=TestAd.after_skip,
+        ads_params=after_track_ad_params,
+    )
+
+
+@pytest.fixture(scope='session')
+def after_track_ad(ad: Ad) -> AfterTrackAd:
+    return AfterTrackAd(ad=ad)
 
 
 @pytest.fixture(scope='session')

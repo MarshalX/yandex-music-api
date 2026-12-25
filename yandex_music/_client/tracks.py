@@ -325,10 +325,12 @@ class TracksMixin(_BatchMixin):
         *args: Any,
         **kwargs: Any,
     ) -> Optional[ShotEvent]:
-        """Получение рекламы или шота от Алисы после трека.
+        """Получение шота от Алисы после трека.
 
         Note:
-            При получения шота от Алисы `prev_track_id` можно не указывать.
+            Рекламу после трека возвращает :meth:`ads_after_track <yandex_music.Client.ads_after_track>`.
+
+            При получении шота от Алисы `prev_track_id` можно не указывать.
 
             Если `context = 'playlist'`, то в `context_item` необходимо передать `{OWNER_PLAYLIST}:{ID_PLAYLIST}`.
             Плейлист с Алисой имеет владельца с `id = 940441070`.
@@ -369,8 +371,6 @@ class TracksMixin(_BatchMixin):
 
         result = self._request.get(url, params, *args, **kwargs)
 
-        # TODO(MarshalX): судя по всему ручка ещё возвращает рекламу после треков для пользователей без подписки.
-        #  https://github.com/MarshalX/yandex-music-api/issues/557
         if is_dict(result):
             return ShotEvent.de_json(result.get('shotEvent'), self)
         return None

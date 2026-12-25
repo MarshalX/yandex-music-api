@@ -161,6 +161,14 @@ def test_method_with_two_endpoints(spec: Schema) -> None:
     assert result(find(spec, 'users_playlists_by_kind')) == {'$ref': '#/components/schemas/Playlist'}
 
 
+def test_methods_with_shared_endpoint(spec: Schema) -> None:
+    operation = find(spec, 'ads_after_track')
+
+    assert operation['x-library-methods'] == ['after_track']
+    assert parameters(operation)['types']['schema'] == {'type': 'string'}
+    assert {'$ref': '#/components/schemas/AfterTrackAd'} in result(operation)['anyOf']
+
+
 def test_result_matches_what_library_reads(spec: Schema) -> None:
     assert result(find(spec, 'users_presaves_add')) == {'type': 'string', 'const': 'ok'}
     assert result(find(spec, 'users_likes_tracks'))['properties'] == {

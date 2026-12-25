@@ -10,6 +10,7 @@ yandex\_music
    :maxdepth: 4
 
    yandex_music.account
+   yandex_music.ads
    yandex_music.album
    yandex_music.artist
    yandex_music.catalogue

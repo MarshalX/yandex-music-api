@@ -1,7 +1,10 @@
 window.__YM_REDIRECTS__ = {
   "yandex_music.Account": "yandex_music.account.account#yandex_music.account.account.Account",
   "yandex_music.AccountAbout": "yandex_music.account.account_about#yandex_music.account.account_about.AccountAbout",
+  "yandex_music.Ad": "yandex_music.ads.ad#yandex_music.ads.ad.Ad",
   "yandex_music.AdParams": "yandex_music.rotor.ad_params#yandex_music.rotor.ad_params.AdParams",
+  "yandex_music.AfterTrackAd": "yandex_music.ads.after_track_ad#yandex_music.ads.after_track_ad.AfterTrackAd",
+  "yandex_music.AfterTrackAdParams": "yandex_music.ads.after_track_ad_params#yandex_music.ads.after_track_ad_params.AfterTrackAdParams",
   "yandex_music.Album": "yandex_music.album.album#yandex_music.album.album.Album",
   "yandex_music.AlbumActionButton": "yandex_music.album.album_action_button#yandex_music.album.album_action_button.AlbumActionButton",
   "yandex_music.AlbumChart": "yandex_music.catalogue.album_chart#yandex_music.catalogue.album_chart.AlbumChart",

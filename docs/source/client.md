@@ -37,6 +37,12 @@ album = client.albums_with_tracks(5568718)
 
       ``account_about``, ``account_experiments``, ``account_experiments_details``, ``account_family_accept_invite``, ``account_family_invite_info``, ``account_settings``, ``account_settings_set``, ``account_status``, ``consume_promo_code``, ``init``, ``permission_alerts``, ``settings``
 
+   .. grid-item-card:: Реклама между треками
+      :link: yandex_music._client.ads
+      :link-type: doc
+
+      ``ads_after_track``, ``ads_save``
+
    .. grid-item-card:: Альбомы
       :link: yandex_music._client.albums
       :link-type: doc
@@ -267,6 +273,7 @@ album = client.albums_with_tracks(5568718)
    :maxdepth: 1
 
    yandex_music._client.account
+   yandex_music._client.ads
    yandex_music._client.albums
    yandex_music._client.artists
    yandex_music._client.children_landing

@@ -103,6 +103,12 @@ description: "Модели ответов API Яндекс Музыки: тре�
 
       Рекламное продвижение альбомов.
 
+   .. grid-item-card:: :octicon:`unmute;1em;sd-mr-1` Реклама
+      :link: yandex_music.ads
+      :link-type: doc
+
+      Реклама между треками для аккаунтов без подписки.
+
    .. grid-item-card:: :octicon:`info;1em;sd-mr-1` Информеры
       :link: yandex_music.informer
       :link-type: doc
@@ -416,6 +422,7 @@ description: "Модели ответов API Яндекс Музыки: тре�
    :maxdepth: 2
 
    yandex_music.account
+   yandex_music.ads
    yandex_music.album
    yandex_music.artist
    yandex_music.catalogue

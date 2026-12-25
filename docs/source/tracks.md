@@ -122,8 +122,25 @@ track.download('track.mp3', bitrate_in_kbps=320)
 `track.get_download_info()` работает через старый метод API `download-info`. Через него же `track.download()` загружает AAC и треки без токена. Некоторым аккаунтам этот метод отдаёт вместо трека короткую заглушку, ошибки при этом нет. С токеном выбирайте MP3 или `get_file_info()`.
 :::
 
+## Реклама для аккаунтов без подписки
+
+Если вы пишете свой плеер, уважайте бесплатный тариф: между треками там может играть реклама. {meth}`ads_after_track <yandex_music._client.ads.AdsMixin.ads_after_track>` сообщает, нужна ли она и с какими параметрами её запросить:
+
+```python
+result = client.ads_after_track(next_track_id='10994777', prev_track_id='33311009')
+
+if result and result.ad and result.ad.is_required(played_share=1.0):
+    params = result.ad.ads_params
+    print('Нужна реклама:', params.partner_id, params.category_id)
+```
+
+В `played_share` передайте прослушанную долю трека: для дослушанных и пропущенных треков решение может отличаться. С подпиской метод возвращает `None`.
+
+Сам ролик загружает рекламный модуль Яндекса, в библиотеке его нет. Когда реклама проиграна, сообщите об этом через `client.ads_save(track_id='33311009')`.
+
 ## Справочник
 
 - {class}`~yandex_music.track.track.Track`: трек и его сокращения.
 - {class}`~yandex_music.track.file_download_info.FileDownloadInfo`: `download`, `stream`, `get_size`.
 - {meth}`tracks_file_info <yandex_music._client.tracks.TracksMixin.tracks_file_info>` и {meth}`tracks_file_info_batch <yandex_music._client.tracks.TracksMixin.tracks_file_info_batch>`: файлы одного и нескольких треков.
+- {class}`~yandex_music.ads.ad.Ad`: решение о рекламе после трека.
