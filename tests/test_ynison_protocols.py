@@ -317,7 +317,7 @@ class TestPlayer:
         active.call('set_repeat', RepeatMode.ALL)
         wait_until(lambda: backend.repeats_all)
         active.call('add_tracks', [QueueItem(id='new')])
-        wait_until(lambda: backend.track_ids[-1] == 'new')
+        wait_until(lambda: backend.track_ids[-1:] == ['new'])
 
     @pytest.mark.usefixtures('active')
     def test_remote_actions(self, handler: RecordingHandler, backend: Backend) -> None:
@@ -373,7 +373,7 @@ class TestPlayer:
             if waits_for_answer:
                 wait_until(lambda: active.client.connection_state is ConnectionState.ACTIVE)
         wait_until(lambda: backend.track_ids == ['b'] and not backend.paused)
-        wait_until(lambda: handler.calls[-1][:2] == ('load', 'b'))
+        wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', 'b')])
         time.sleep(0.05)
 
         assert active.client.connection_state is ConnectionState.ACTIVE
@@ -388,7 +388,7 @@ class TestPlayer:
         active.call('release')
         active.call('start', Source.album('77'))
         wait_until(lambda: backend.track_ids == ['77-0', '77-1'] and not backend.paused)
-        wait_until(lambda: handler.calls[-1][:2] == ('load', '77-0'))
+        wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', '77-0')])
         time.sleep(0.05)
 
         assert active.client.connection_state is ConnectionState.ACTIVE
@@ -527,7 +527,7 @@ class TestV2:
 
         command = v2.PlayerCommand(play_item=v2.PlayItemCommand(index=20), expected_revision=get_revision(shared_v2))
         shared_v2.forward(server, command)
-        wait_until(lambda: handler.calls[-1][:2] == ('load', window[20]))
+        wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', window[20])])
         wait_until(lambda: shared_v2.track_ids[shared_v2.queue.current_playable_index] == window[20])
 
         removed = shared_v2.track_ids[-1]

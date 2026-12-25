@@ -147,17 +147,17 @@ def test_play_and_pause_after_release(
 ) -> None:
     silence = Silence(active, monkeypatch)
     active.call('release')
-    wait_until(lambda: handler.calls[-1] == ('pause',))
+    wait_until(lambda: handler.calls[-1:] == [('pause',)])
     active.call('play')
     assert active.client.playback_state.status.paused
 
     silence.wait(ACTIVITY_TIMEOUT_MS)
     active.call('play')
-    wait_until(lambda: handler.calls[-1] == ('play',))
+    wait_until(lambda: handler.calls[-1:] == [('play',)])
     assert not active.client.playback_state.status.paused
 
     active.call('pause')
-    wait_until(lambda: handler.calls[-1] == ('pause',))
+    wait_until(lambda: handler.calls[-1:] == [('pause',)])
     assert active.client.playback_state.status.paused
     assert len(silence.requests) == 1
 
@@ -168,7 +168,7 @@ def test_queue_after_release(active: Driver, handler: RecordingHandler, monkeypa
     silence.wait(ACTIVITY_TIMEOUT_MS)
     active.call('play_queue', NEW_QUEUE)
 
-    wait_until(lambda: handler.calls[-1][:2] == ('load', 'new'))
+    wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', 'new')])
     assert len(silence.requests) == 2
 
 
@@ -239,11 +239,11 @@ def test_failed_command_keeps_order(
         passive.call('next_track')
     wait_until(lambda: [call[:2] for call in handler.calls] == [('load', 'old')])
     passive.call('play_queue', NEW_QUEUE)
-    wait_until(lambda: handler.calls[-1][:2] == ('load', 'new'))
+    wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', 'new')])
 
     monkeypatch.undo()
     passive.call('pause')
-    wait_until(lambda: handler.calls[-1] == ('pause',))
+    wait_until(lambda: handler.calls[-1:] == [('pause',)])
 
     assert [call[1] for call in handler.calls if call[0] == 'load'] == ['old', 'new']
 
