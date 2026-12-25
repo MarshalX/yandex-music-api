@@ -1,5 +1,108 @@
 # Список изменений
 
+## Версия 3.3.0
+
+**25.12.2026**
+
+**Свой плеер Ynison, потоковая загрузка треков и 148 новых методов API**
+
+**Крупные изменения**
+
+- **Свой плеер Ynison**: `YnisonPlayer` и `YnisonPlayerAsync` превращают программу в устройство, на котором можно слушать музыку из приложений Яндекса ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)):
+    - Звук играет ваш код через `PlayerHandler`. Библиотека хранит очередь, выбирает следующий трек, сообщает о состоянии серверу и переподключается. При обрыве связи звук не прерывается.
+    - О том, что происходит со звуком, приложение сообщает методами `report_progress`, `report_paused`, `report_playing`, `report_finished`, `report_volume` и `report_error`.
+    - `activate` забирает воспроизведение на это устройство, `release` отдаёт.
+    - Описание на странице [Ynison](https://ym.marshal.dev/ynison), пример с mpv в `examples/ynison_player.py`.
+- **Управление очередью и воспроизведением** в `YnisonClient` и `YnisonClientAsync` ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)):
+    - Новые методы `play`, `seek`, `set_speed`, `play_index`, `set_repeat`, `set_shuffle`, `add_tracks`, `remove_items`, `move_item`, `play_queue`, `start` и `transfer_to`.
+    - Для `start` нужен `queue_provider`, который собирает очередь из источника, например `QueueBuilder`.
+    - Правки очереди принимают `expected`. Если очередь успела измениться, выбрасывается `YnisonConflictError`.
+    - Свойства `playback_state`, `connection_state` и `capabilities` не зависят от версии протокола. Новые слушатели: `on_playback`, `on_queue`, `on_devices`, `on_active_device` и `on_connection`.
+- **Сборка очередей и волна**: `QueueBuilder` и `QueueBuilderAsync` собирают очередь из альбома, плейлиста, артиста, похожих треков или волны, волна продолжается сама. Для собственного сборщика есть `WaveQueueSource` и `WaveQueueSourceAsync`. Нейромузыка, FM-радио, видеоклипы и фильтр плейлиста не поддерживаются ([#779](https://github.com/MarshalX/yandex-music-api/pull/779)).
+- **Отчёты о прослушивании**: `PlayReporter` и `PlayReporterAsync` сообщают Яндекс Музыке, что слушает пользователь плеера. По умолчанию выключены. Отчёты меняют историю и рекомендации аккаунта ([#779](https://github.com/MarshalX/yandex-music-api/pull/779)).
+- **Экспериментальная поддержка второй версии протокола Ynison**: параметр `protocol` клиентов и плееров принимает `v1`, `v2` и `auto`. По умолчанию используется первая версия. Поддержка второй может измениться ([#776](https://github.com/MarshalX/yandex-music-api/pull/776), [#777](https://github.com/MarshalX/yandex-music-api/pull/777)):
+    - С `auto` клиент переходит на первую версию, если этого требует сервер. Если сервер не принимает вторую версию, с `v2` выбрасывается `YnisonProtocolError`.
+    - Состояние доступно через `playback_state` и новые слушатели. `on_state` не вызывается, `latest_state` равен `None`, `state` и `send` выбрасывают `YnisonUnsupportedError`.
+- **Потоковая загрузка треков**: `FileDownloadInfo.stream` и `stream_async` отдают файл частями с любого байта ([#762](https://github.com/MarshalX/yandex-music-api/pull/762)):
+    - Файлы в `encraw` расшифровываются на лету. Для этого нужен `yandex-music[crypto]`.
+    - После обрыва связи загрузка продолжается с того же байта, устаревшая ссылка обновляется.
+    - `get_size` и `get_size_async` возвращают размер файла, не загружая его.
+- **148 новых методов клиента** и более 270 новых моделей. Структура ответа части методов может отличаться от описанной, это указано в их [документации](https://ym.marshal.dev/):
+    - Воспроизведение, треки и позиции прослушивания ([#763](https://github.com/MarshalX/yandex-music-api/pull/763)): `streams_progress_mark_album_finished`, `streams_progress_mark_album_unfinished`, `streams_progress_mark_finished`, `streams_progress_mark_unfinished`, `streams_progress_save_current`, `streams_progress_sync`, `lyric_views`, `plays`, `track_v2`, `tracks_availability`, `tracks_availability_sync`, `tracks_file_info_batch`, `tracks_file_info_v2`, `tracks_file_info_v2_batch`, `tracks_similar_entities`, `tracks_v2`.
+    - Библиотека, лайки, поиск и плейлисты, в том числе история поиска и загрузка своей обложки плейлиста ([#764](https://github.com/MarshalX/yandex-music-api/pull/764)): `collection_sync`, `library_all_ids`, `users_dislikes_clips_add`, `users_likes_albums_page`, `users_likes_artists_page`, `users_playlists_change_position`, `users_playlists_cover_clear`, `users_playlists_cover_upload`, `search_feedback`, `search_instant_mixed`, `search_q2v_suggestions_feedback`, `users_search_history`, `users_search_history_clear`.
+    - Загрузка своих треков ([#765](https://github.com/MarshalX/yandex-music-api/pull/765)): `ugc_track_change`, `ugc_upload_file`, `ugc_upload_url`.
+    - Подкасты, аудиокниги и другое немузыкальное ([#766](https://github.com/MarshalX/yandex-music-api/pull/766)): `albums_chart`, `non_music_book_about`, `non_music_bookshelf`, `non_music_catalogue`, `non_music_category`, `non_music_category_albums`, `non_music_compilation`, `non_music_continue_listen`, `non_music_editorial_albums`, `non_music_editorial_playlists`, `non_music_episode_about`, `non_music_liked`, `non_music_new_episodes`, `non_music_podcast_about`, `non_music_recently_played`, `podcasts_chart`, `podcasts_chart_category`.
+    - Детский раздел ([#767](https://github.com/MarshalX/yandex-music-api/pull/767)): `children_landing_catalogue`, `children_landing_category`, `children_landing_category_albums`, `children_landing_compilation`, `children_landing_editorial_albums`, `children_landing_editorial_playlists`, `kids_liked_albums`, `kids_liked_playlists`, `kids_liked_tracks`.
+    - Витрина, лента, итоги года, промо и слова ([#768](https://github.com/MarshalX/yandex-music-api/pull/768), [#774](https://github.com/MarshalX/yandex-music-api/pull/774)): `player_informers`, `feed_playlist_seen`, `feed_promotion`, `feed_wizard_artists`, `feed_wizard_entry_block`, `feed_wizard_finish`, `feed_wizard_genres`, `infinite_feed`, `landing_block_entities`, `landing_promo_preview`, `landing_skeleton`, `landing_special_header`, `landing_tag_block_entities`, `personal_top_artists`, `top_by_genre`, `promo_album`, `promo_block_banners`, `promo_cards`, `promo_feedback`, `recap_artist`, `recap_kids`, `recap_podcast`, `recap_special`, `recap_user`, `track_filter`, `track_filters`, `wheel`, `wheel_feedbacks`, `words_big_cards`, `words_cards`, `words_cards_feedback`.
+    - Карточки альбомов, артистов, концертов и аккаунта ([#769](https://github.com/MarshalX/yandex-music-api/pull/769)): `account_about`, `account_family_accept_invite`, `account_family_invite_info`, `albums_donation`, `albums_external_streaming_links`, `albums_related_content`, `artists_familiar_you`, `artists_familiar_you_info`, `artists_player_info`, `artists_similar_block`, `concerts_by_artists`, `concerts_details`, `disclaimers`, `playlist_search_tracks`.
+    - Динамические страницы ([#770](https://github.com/MarshalX/yandex-music-api/pull/770)): `dynamic_pages_main_page_communication`, `dynamic_pages_promo_code_consume`, `dynamic_pages_promo_code_status`, `dynamic_pages_screen`, `dynamic_pages_splash`, `dynamic_pages_trigger`, `dynamic_pages_trigger_action`, `dynamic_pages_trigger_action_v2`, `dynamic_pages_trigger_action_v3`, `dynamic_pages_trigger_shown`, `dynamic_pages_trigger_shown_v2`, `dynamic_pages_trigger_shown_v3`, `dynamic_pages_triggers`, `dynamic_pages_triggers_v2`, `dynamic_pages_triggers_v3`.
+    - Волны и совместные комнаты ([#771](https://github.com/MarshalX/yandex-music-api/pull/771)): `rotor_cache_recommendation`, `rotor_offline_recommender`, `rotor_session_info`, `collection_waves`, `collection_waves_like`, `collection_waves_unlike`, `wave_animations`, `wave_button_personal_collection`, `wave_share`, `wave_share_create`, `waves_batch`, `wave_room`, `wave_room_create`, `wave_room_enter`, `wave_room_exit`, `wave_room_rename`, `wave_room_resolve`, `wave_rooms`.
+    - Эфирное радио ([#772](https://github.com/MarshalX/yandex-music-api/pull/772)): `radio_region`, `radio_regions`, `radio_user_region`.
+    - Выбор любимых исполнителей ([#773](https://github.com/MarshalX/yandex-music-api/pull/773)): `wizard_close`, `wizard_finish`, `wizard_initial_artists`, `wizard_like`, `wizard_similar_artists`, `wizard_similar_artists_by_tap`, `wizard_status`, `wizard_unlike`.
+    - Содержимое блоков скелетонов ([#775](https://github.com/MarshalX/yandex-music-api/pull/775)): `skeleton_block` и сокращения `SkeletonSource.fetch_block`, `fetch_block_async`. Класс результата зависит от блока, незнакомый блок возвращается как `SkeletonUnknownBlock` с исходным ответом в `data`.
+
+**Незначительные изменения и/или исправления**
+
+- `Track.download`, `download_bytes` и их асинхронные версии с токеном загружают MP3 в 192 и 320 кбит/с через `get-file-info`. Старый метод API некоторым аккаунтам отдаёт короткую заглушку вместо трека. Без токена и для AAC загрузка работает по-прежнему ([#784](https://github.com/MarshalX/yandex-music-api/pull/784)).
+- Клиент Ynison больше не перестаёт получать обновления из-за незнакомого значения перечисления или кадра, который не удалось разобрать: такой кадр пропускается и передаётся в `on_error`. Незнакомые поля сохраняются и возвращаются серверу ([#760](https://github.com/MarshalX/yandex-music-api/pull/760)).
+- Добавлены новые поля сообщений Ynison ([#760](https://github.com/MarshalX/yandex-music-api/pull/760)):
+    - `PlayerQueueQueueWaveQueueEntityOptionsAlbumId`: `album_type`.
+    - `PlayerQueueQueueWaveQueueEntityOptionsPhonotekaSource`: `source_track`.
+    - `PlayerQueueQueueWaveQueueEntityOptionsWaveSession`: `seeds`.
+- `YnisonClient`: `update_token` заменяет токен без пересоздания клиента, `previous_track` принимает `force` (с `force=False` трек, который играет дольше 3,5 секунды, перематывается в начало), `record_frames` записывает кадры в файл с заменой личных данных, `report_unknown_fields` включает отчёты о неизвестных полях ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)).
+- Новые исключения `YnisonUnsupportedError` и `YnisonConflictError` ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)).
+- Минимальная версия `websockets` для `[ynison]` поднята до 13.1: в 13.0 синхронный клиент мог зависнуть при подключении ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)).
+- Добавлены новые поля от API:
+    - `Album`: `album_type`, `content_restrictions`, `duration_left`, `block_entity_data_id` ([#766](https://github.com/MarshalX/yandex-music-api/pull/766)).
+    - `Concert`: `rank` ([#769](https://github.com/MarshalX/yandex-music-api/pull/769)).
+    - `Disclaimer`: `modal` ([#769](https://github.com/MarshalX/yandex-music-api/pull/769)).
+    - `FileDownloadInfo`: `r128` ([#762](https://github.com/MarshalX/yandex-music-api/pull/762)).
+    - `Playlist`: `personal_data`, `duration_left`, `block_entity_data_id` ([#766](https://github.com/MarshalX/yandex-music-api/pull/766)).
+    - `SimilarEntityData`: `artist` ([#763](https://github.com/MarshalX/yandex-music-api/pull/763)).
+    - `SkeletonBlockData`: `description`, `cover_style`, `anchor_id`, `banner_id`, `screen_id`, `size`, `show_condition`, `blocks`, `playlist_type`, `cover` ([#768](https://github.com/MarshalX/yandex-music-api/pull/768)).
+    - `StationResult`: `agent` ([#766](https://github.com/MarshalX/yandex-music-api/pull/766)).
+    - `Status`: `masterhub` ([#769](https://github.com/MarshalX/yandex-music-api/pull/769)).
+    - `Track`: `content_restrictions` ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+    - `TrackShort`: `content_restrictions` ([#775](https://github.com/MarshalX/yandex-music-api/pull/775)).
+- `SessionEvent`: новые поля `from_` и `track_length_seconds` ([#779](https://github.com/MarshalX/yandex-music-api/pull/779)).
+- Поля `StationResult.settings`, `StationResult.settings2` и `StationResult.ad_params` стали необязательными ([#766](https://github.com/MarshalX/yandex-music-api/pull/766)).
+- `Tag`: новые методы `get_og_image_url`, `download_og_image`, `download_og_image_bytes` и их асинхронные версии ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- `TagResult`: новое свойство `playlist_ids`, методы `fetch_playlists` и `fetch_playlists_async` ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- `Difference.add_insert` принимает `TrackId`, `TrackShort` и строку `id:album_id`, по одному и списком. Несколько вставок с одним `at` объединяются в одну операцию, раньше сервер их отклонял ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- Сообщение `InvalidBitrateError` называет кодек и битрейт ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- В описание `rotor_station_settings2` добавлено значение языка `without-words` ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- `landing` больше не передаёт чужой идентификатор пользователя ([#768](https://github.com/MarshalX/yandex-music-api/pull/768)).
+- Ответ API с массивом в корне больше не теряется, ответ 204 без тела не считается ошибкой ([#761](https://github.com/MarshalX/yandex-music-api/pull/761)).
+- `Clip.clip_id` заполняется и для клипов из блоков, где идентификатор приходит в поле `id` ([#775](https://github.com/MarshalX/yandex-music-api/pull/775)).
+- `ClientAsync.after_track` без `prev_track_id`, `ClientAsync.metatag` и `ClientAsync.metatag_playlists` с `with_likes_count` больше не падают с `TypeError` ([#763](https://github.com/MarshalX/yandex-music-api/pull/763)).
+- `Request.post` принимает `bytes`, `headers` и `allow_empty`, новый метод `Request.upload` отправляет файл ([#761](https://github.com/MarshalX/yandex-music-api/pull/761), [#770](https://github.com/MarshalX/yandex-music-api/pull/770)).
+- Новый класс `TrackDecryptor` для последовательной расшифровки с любого байта ([#762](https://github.com/MarshalX/yandex-music-api/pull/762)).
+
+**Что может задеть при обновлении**
+
+- Новые поля моделей стоят перед `client`. Если вы создаёте модели сами, передавайте `client` по имени.
+- `client.request.get` возвращает массив из корня ответа, раньше возвращал `None` ([#761](https://github.com/MarshalX/yandex-music-api/pull/761)).
+- Текст `InvalidBitrateError` изменился, класс прежний ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- `Difference.add_insert` выбрасывает `IdMissingError`, если номер трека или альбома неизвестен ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- `Track.download` и `download_bytes` при загрузке MP3 с токеном больше не заполняют `Track.download_info`. Если нужен список вариантов, вызовите `get_download_info` ([#784](https://github.com/MarshalX/yandex-music-api/pull/784)).
+- Загрузка через `FileDownloadInfo` без единой ссылки завершается `YandexMusicError` до запроса ([#762](https://github.com/MarshalX/yandex-music-api/pull/762)).
+- Незнакомое строковое значение перечисления Ynison даёт `UnknownEnumValue` вместо `ValueError`, а `to_dict` сообщений включает незнакомые поля. Поле неверного типа вызывает `TypeError` ([#760](https://github.com/MarshalX/yandex-music-api/pull/760)).
+- После ошибки перебалансировки клиент Ynison сам подключается заново, раньше соединение оставалось открытым. Число попыток ограничивает `max_reconnect_attempts` ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)).
+- С `websockets` 13.0 работа с Ynison больше не поддерживается ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)).
+- `next_track` и сразу `previous_track` на пульте теперь проходят, раньше второй вызов мог завершиться `YnisonQueueBoundaryError` ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)).
+
+**Ведение проекта**
+
+- В документации описаны свой плеер Ynison, управление очередью, потоковая загрузка и новые разделы моделей ([#781](https://github.com/MarshalX/yandex-music-api/pull/781)).
+- README и документация переработаны: добавлены рецепты, страницы о загрузке треков и настройке клиента, волна в своём плеере ([#783](https://github.com/MarshalX/yandex-music-api/pull/783)).
+- Документация для ИИ-агентов: `llms.txt`, Markdown-копия каждой страницы, кнопки для ChatGPT и Claude ([#783](https://github.com/MarshalX/yandex-music-api/pull/783)).
+- Справочник OpenAPI: 299 методов на 291 эндпоинте и 517 схем ([#781](https://github.com/MarshalX/yandex-music-api/pull/781), [#785](https://github.com/MarshalX/yandex-music-api/pull/785)):
+    - Генератор переписан: типы параметров и тел запросов стали точными, указаны обязательные поля, `null` и схемы ответов.
+    - Параметры пути теперь в camelCase. Это важно, если вы генерируете свой клиент по спецификации.
+    - В примерах кода показаны необязательные аргументы, обновлена страница справочника.
+- Внутренние модули больше не попадают в документацию ([#759](https://github.com/MarshalX/yandex-music-api/pull/759)).
+- Тесты в CI запускаются параллельно через `pytest-xdist` ([#778](https://github.com/MarshalX/yandex-music-api/pull/778)).
+
 ## Версия 3.2.3
 
 **05.12.2026**

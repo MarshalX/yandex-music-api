@@ -10,7 +10,7 @@ nosearch: true
 - Установка: `pip install yandex-music`, импорт `yandex_music`. Экстры: `async` (ClientAsync), `ynison`, `crypto`, `orjson`. Python 3.8 и новее.
 - Синхронный клиент: `client = Client(token).init()`. Асинхронный: `client = await ClientAsync(token).init()`, методы те же, но с `await`.
 - У методов самих моделей в асинхронном коде суффикс `_async`: `await track.get_file_info_async()`.
-- Файл трека получайте через `track.get_file_info(quality='hq', codecs=['mp3']).download_info.download(path)`. Методы `track.download()` и `get_download_info()` работают через старый интерфейс API и могут вернуть заглушку вместо трека.
+- Файл трека получайте через `track.get_file_info(quality='hq', codecs=['mp3']).download_info.download(path)`. Метод `get_download_info()` работает через старый интерфейс API и может вернуть заглушку вместо трека.
 - Методы возвращают dataclass-модели с полями в snake_case. Поле, которого нет в ответе, равно `None`.
 - Токен выдаёт `client.device_auth(on_code=...)`. Без токена доступны каталог и первые 30 секунд трека.
 - Трек задаётся номером `'33311009'` или номером с альбомом `'33311009:5568718'`. Плейлист задаётся `kind` и владельцем.
