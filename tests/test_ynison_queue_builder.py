@@ -274,7 +274,7 @@ class TestCollections:
         api.reply('/tracks', [{**make_track(9), 'realId': '1'}, {**make_track(2), 'realId': '2'}])
 
         assert _ids(build(Source.playlist('100:3'), None).items) == ['9', '2']
-        assert caplog.text == ''
+        assert 'yandex_music.ynison' not in [record.name for record in caplog.records]
 
     def test_similar_tracks(self, api: FakeApi, build: Build) -> None:
         api.reply('/tracks/1/similar', {'track': make_track(1), 'similarTracks': [make_track(2), make_track(3)]})

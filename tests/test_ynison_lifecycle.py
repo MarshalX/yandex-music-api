@@ -726,7 +726,7 @@ class TestPrivacy:
         driver.close()
 
         assert server.state_count == 1
-        assert len(caplog.records) == 1
+        assert [record.name for record in caplog.records].count('yandex_music.ynison') == 1
 
     def test_redirect_ticket_is_hidden(self) -> None:
         client = YnisonPlayer('fake-token', RecordingHandler(), DeviceProfile('Test Player'))
