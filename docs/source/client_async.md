@@ -1,45 +1,35 @@
+---
+description: "Все методы асинхронного клиента ClientAsync для API Яндекс Музыки на asyncio и aiohttp."
+seo_title: "ClientAsync: API Яндекс Музыки на asyncio"
+---
+
 # Асинхронный клиент
 
-Приступив к работе первым делом необходимо создать экземпляр клиента.
+Методы те же, что у [синхронного клиента](client.md), но вызываются с `await`. Нужен экстра `async`:
 
-Инициализация асинхронного клиента:
-
-``` python
-from yandex_music import ClientAsync
-
-client = ClientAsync()
-await client.init()
-
-# или
-
-client = await Client().init()
+```bash
+pip install -U 'yandex-music[async]'
 ```
 
-После успешного создания клиента вы вольны в выборе необходимого метода из API. Все они доступны у объекта класса `ClientAsync` и описаны ниже. Используйте навигацию из меню справа для быстрого доступа.
-
-**Особенности использования асинхронного клиента**
-
-При работе с асинхронной версией библиотеке стоит всегда помнить
-следующие особенности:
-- Клиент следует импортировать с названием `ClientAsync`, а не просто `Client`.
-- При использовании методов-сокращений нужно выбирать метод с суффиксом `_async`.
-
-Пояснение ко второму пункту:
-
 ``` python
+import asyncio
 from yandex_music import ClientAsync
 
-client = await ClientAsync('token').init()
-liked_short_track = (await client.users_likes_tracks())[0]
 
-# правильно
-full_track = await liked_short_track.fetch_track_async()
-await full_track.download_async()
+async def main():
+    client = await ClientAsync('token').init()
 
-# НЕПРАВИЛЬНО
-full_track = await liked_short_track.fetch_track()
-await full_track.download()
+    likes = await client.users_likes_tracks()
+    track = await likes[0].fetch_track_async()
+    await track.download_async('track.mp3')
+
+
+asyncio.run(main())
 ```
+
+:::{important}
+У методов самих моделей выбирайте вариант с суффиксом `_async`: `fetch_track_async()`, а не `fetch_track()`. Вариант без суффикса работает только с синхронным клиентом.
+:::
 
 ```{eval-rst}
 .. autoclass:: yandex_music.ClientAsync

@@ -1,0 +1,31 @@
+{
+  "repo_notes": [
+    {
+      "content": "yandex-music это неофициальная Python-библиотека для API Яндекс Музыки. Устанавливается командой `pip install yandex-music`, импортируется как `yandex_music`. Язык документации и docstring русский, сайт https://ym.marshal.dev."
+    },
+    {
+      "content": "Исходники методов клиента лежат в `yandex_music/_client_async`, по миксину на раздел API. `yandex_music/_client`, `client.py` и синхронные варианты модулей Ynison генерируются из асинхронных скриптом `generate_sync_version.py`, camelCase-псевдонимы создаёт `generate_camel_case_aliases.py`. Описывайте асинхронные исходники, а не сгенерированный код."
+    },
+    {
+      "content": "Модели это dataclass, по одному классу в файле, наследуются от `YandexMusicModel` из `yandex_music/base.py`. Поля в snake_case. Расхождения ответа со схемой обрабатывает `yandex_music/utils/schema_mismatch.py`."
+    },
+    {
+      "content": "`yandex_music/ynison` реализует протокол синхронизации плеера: простые функции, пульт `YnisonClient`, плеер `YnisonPlayer`, сборщик очередей `QueueBuilder` и отчёты `PlayReporter`. Радио описано в `docs/source/radio.md`: актуальный интерфейс это сессии `rotor_session_*`, станции устарели."
+    }
+  ],
+  "pages": [
+    {"title": "Обзор", "purpose": "Что умеет библиотека, поддерживаемые версии Python, экстры и устройство репозитория."},
+    {"title": "Быстрый старт", "parent": "Обзор", "purpose": "Установка, первый запрос, авторизация через device_auth, как в docs/source/readme.md и docs/source/token.md."},
+    {"title": "Клиент", "purpose": "Client и ClientAsync, миксины по разделам API, параметры клиента."},
+    {"title": "HTTP-слой", "parent": "Клиент", "purpose": "Request и асинхронный Request из yandex_music/utils: прокси, таймауты, обработка ошибок, загрузка файлов."},
+    {"title": "Модели", "purpose": "YandexMusicModel, десериализация, сокращения моделей, отчёты о расхождениях со схемой, выбор JSON библиотеки."},
+    {"title": "Загрузка треков", "purpose": "DownloadInfo, FileInfo и FileDownloadInfo: качество, кодеки, поток, расшифровка encraw."},
+    {"title": "Радио", "purpose": "Сиды, сессии, обратная связь, коллекция волн, комнаты, генеративные станции."},
+    {"title": "Ynison", "purpose": "Протокол синхронизации плеера, его версии и простые функции."},
+    {"title": "Пульт Ynison", "parent": "Ynison", "purpose": "YnisonClient: состояние, подписки, команды, переподключение, ошибки."},
+    {"title": "Свой плеер", "parent": "Ynison", "purpose": "YnisonPlayer, PlayerHandler, QueueBuilder и PlayReporter."},
+    {"title": "Генерация кода", "purpose": "Синхронная версия, псевдонимы camelCase, страницы документации и спецификация OpenAPI."},
+    {"title": "Тесты и выпуск", "purpose": "Набор pytest, проверки CI и публикация в PyPI."},
+    {"title": "Примеры", "purpose": "Программы из папки examples."}
+  ]
+}
