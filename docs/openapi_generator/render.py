@@ -1,5 +1,6 @@
 """Описание эндпоинтов в формате OpenAPI."""
 
+import dataclasses
 import inspect
 import re
 from typing import Dict, List, Optional
@@ -12,6 +13,8 @@ from openapi_generator.request_schema import Field
 from openapi_generator.samples import code_samples
 from yandex_music import ClientAsync
 from yandex_music.utils.request_base import HEADERS
+
+_ALWAYS_SENT = 'В библиотеке аргумент необязателен, но поле отправляется всегда.'
 
 
 def library_headers() -> Dict[str, str]:
@@ -72,7 +75,7 @@ def render_operation(operation: Operation, tag: str) -> JSONSchema:
     if body is not None:
         result['requestBody'] = body
     result['responses'] = _responses(operation)
-    result['x-codeSamples'] = code_samples(method, operation.required_arguments, operation.optional_arguments)
+    result['x-codeSamples'] = code_samples(operation)
     if len(operation.library_methods) > 0:
         result['x-library-methods'] = operation.library_methods
     if not operation.is_api:
@@ -88,8 +91,31 @@ def _content(media_type: str, schema: JSONSchema) -> JSONSchema:
 
 def _parameters(operation: Operation) -> List[JSONSchema]:
     path = [_parameter('path', camel_case(name), field) for name, field in operation.path_parameters.items()]
-    query = [_parameter('query', name, field) for name, field in operation.query.items()]
+    query = [_parameter('query', name, _with_note(operation, name, field)) for name, field in operation.query.items()]
     return [*_headers(operation), *path, *query]
+
+
+def _note(operation: Operation, key: str, description: str) -> str:
+    """Описание обязательного поля, аргумент которого в библиотеке можно не задавать."""
+    return f'{description} {_ALWAYS_SENT}'.strip() if operation.method.can_omit_argument(key) else description
+
+
+def _with_note(operation: Operation, key: str, field: Field) -> Field:
+    if not field.required:
+        return field
+    return dataclasses.replace(field, description=_note(operation, key, field.description))
+
+
+def _json_body(operation: Operation, body: JSONSchema) -> JSONSchema:
+    schema: JSONSchema = drop_empty_required(body)
+    if 'required' not in schema:
+        return schema
+    properties: Dict[str, JSONSchema] = dict(schema['properties'])
+    for key in schema['required']:
+        description = _note(operation, key, properties[key].get('description', ''))
+        if description != '':
+            properties[key] = {**properties[key], 'description': description}
+    return {**schema, 'properties': properties}
 
 
 def _parameter(location: str, name: str, field: Field) -> JSONSchema:
@@ -131,7 +157,7 @@ def _header(name: str, example: Optional[str]) -> JSONSchema:
 
 def _body(operation: Operation) -> Optional[JSONSchema]:
     if operation.json_body is not None:
-        media_type, schema = 'application/json', drop_empty_required(operation.json_body)
+        media_type, schema = 'application/json', _json_body(operation, operation.json_body)
     elif operation.file_field is not None:
         media_type, schema = 'multipart/form-data', _file_form(operation.file_field)
     elif len(operation.form) > 0:
@@ -151,7 +177,8 @@ def _form(operation: Operation) -> JSONSchema:
     result: JSONSchema = {'type': 'object'}
     properties: Dict[str, JSONSchema] = {}
     required: List[str] = []
-    for key, field in operation.form.items():
+    for key, form_field in operation.form.items():
+        field = _with_note(operation, key, form_field)
         if operation.method.placeholders.find(key) is not None:
             result['additionalProperties'] = field.schema
             continue

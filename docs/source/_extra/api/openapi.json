@@ -3,7 +3,7 @@
   "info": {
     "title": "Yandex Music API",
     "version": "3.2.3",
-    "description": "Неофициальное описание API Яндекс Музыки, сгенерированное автоматически из Python-библиотеки\n**[yandex-music](https://github.com/MarshalX/yandex-music-api)**. Все методы ниже уже реализованы в библиотеке: синхронный\nи асинхронный клиенты, типизированные модели ответов, [Ynison](https://ym.marshal.dev/ynison) и [сессии радио](https://ym.marshal.dev/radio).\n\n```bash\npip install yandex-music\n```\n\n```python\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\ntrack = client.users_likes_tracks()[0].fetch_track()\nfile_info = track.get_file_info(quality='hq', codecs=['mp3'])\nfile_info.download_info.download('track.mp3')\n```\n\n- [Документация библиотеки](https://ym.marshal.dev)\n- [Исходный код на GitHub](https://github.com/MarshalX/yandex-music-api)\n- [Пакет на PyPI](https://pypi.org/project/yandex-music)\n- [Telegram-чат сообщества](https://t.me/yandex_music_api)\n\n## Как устроены ответы\n\nДанные находятся в поле `result`. Некоторые эндпоинты возвращают их сразу в корне ответа, без `result`\nи `invocationInfo`. Библиотека понимает оба варианта, поэтому в спецификации везде описан первый.\n\n## Ограничения\n\nОписание построено автоматически по коду библиотеки, поэтому возможны неточности:\n\n- Имена полей ответов приведены к camelCase. Часть ключей API на самом деле в kebab-case, например `bar-below`.\n- Обязательными отмечены параметры, которые библиотека отправляет всегда и не заменяет значением по умолчанию.\n- В `examples` перечислены известные значения. Сервер может принимать и возвращать другие.\n- Необязательные поля ответов могут отсутствовать или быть равны `null`.\n- Если библиотека не использует тело ответа, его схема не ограничена.\n- В примерах кода `...` стоит вместо значений, которые нужно подставить.\n- Если один эндпоинт используют несколько методов библиотеки, он описан один раз,\n  а остальные методы перечислены в поле `x-library-methods`.\n- Отправка запросов прямо со страницы отключена, для вызовов используйте библиотеку.\n\nНашли ошибку? Создайте [issue на GitHub](https://github.com/MarshalX/yandex-music-api/issues).\n\nАвтор: [Ilya (Marshal)](https://github.com/MarshalX).\n\nЕсли библиотека или это описание пригодились, поставьте звезду [репозиторию на GitHub](https://github.com/MarshalX/yandex-music-api).\n",
+    "description": "Неофициальное описание API Яндекс Музыки, сгенерированное автоматически из Python-библиотеки\n**[yandex-music](https://github.com/MarshalX/yandex-music-api)**. Все методы ниже уже реализованы в библиотеке: синхронный\nи асинхронный клиенты, типизированные модели ответов, [Ynison](https://ym.marshal.dev/ynison) и [сессии радио](https://ym.marshal.dev/radio).\n\n```bash\npip install yandex-music\n```\n\n```python\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\ntrack = client.users_likes_tracks()[0].fetch_track()\nfile_info = track.get_file_info(quality='hq', codecs=['mp3'])\nfile_info.download_info.download('track.mp3')\n```\n\n- [Документация библиотеки](https://ym.marshal.dev)\n- [Исходный код на GitHub](https://github.com/MarshalX/yandex-music-api)\n- [Пакет на PyPI](https://pypi.org/project/yandex-music)\n- [Telegram-чат сообщества](https://t.me/yandex_music_api)\n\n## Как устроены ответы\n\nДанные находятся в поле `result`. Некоторые эндпоинты возвращают их сразу в корне ответа, без `result`\nи `invocationInfo`. Библиотека понимает оба варианта, поэтому в спецификации везде описан первый.\n\n## Ограничения\n\nОписание построено автоматически по коду библиотеки, поэтому возможны неточности:\n\n- Имена полей ответов приведены к camelCase. Часть ключей API на самом деле в kebab-case, например `bar-below`.\n- Обязательными отмечены поля, которые библиотека отправляет всегда. Исключение: поля с постоянным значением\n  по умолчанию, оно указано в описании. Сервер может требовать не все обязательные поля.\n- В `examples` перечислены известные значения. Сервер может принимать и возвращать другие.\n- Необязательные поля ответов могут отсутствовать или быть равны `null`.\n- Если библиотека не использует тело ответа, его схема не ограничена.\n- В примерах кода `...` стоит вместо значений, которые нужно подставить.\n- Если один эндпоинт используют несколько методов библиотеки, он описан один раз,\n  а остальные методы перечислены в поле `x-library-methods`.\n- Отправка запросов прямо со страницы отключена, для вызовов используйте библиотеку.\n\nНашли ошибку? Создайте [issue на GitHub](https://github.com/MarshalX/yandex-music-api/issues).\n\nАвтор: [Ilya (Marshal)](https://github.com/MarshalX).\n\nЕсли библиотека или это описание пригодились, поставьте звезду [репозиторию на GitHub](https://github.com/MarshalX/yandex-music-api).\n",
     "contact": {
       "name": "Ilya (Marshal)",
       "url": "https://github.com/MarshalX"
@@ -264,7 +264,7 @@
                   },
                   "language": {
                     "type": "string",
-                    "description": "Язык ответа API в ISO 639-1. По умолчанию язык клиента."
+                    "description": "Язык ответа API в ISO 639-1. По умолчанию язык клиента. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -3963,7 +3963,7 @@
                         "description": "Нужные разделы `yandex_music.CollectionSyncType` и их известные ревизии. Значение `None` запрашивает все элементы раздела."
                       }
                     },
-                    "description": "Известные понравившиеся плейлисты. Заменяет значение раздела из `revisions`."
+                    "description": "Известные понравившиеся плейлисты. Заменяет значение раздела из `revisions`. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "ownPlaylists": {
                     "type": "object",
@@ -3980,7 +3980,7 @@
                         }
                       }
                     },
-                    "description": "Известные собственные плейлисты. Заменяет значение раздела из `revisions`."
+                    "description": "Известные собственные плейлисты. Заменяет значение раздела из `revisions`. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "presavedAlbums": {
                     "type": "object",
@@ -4918,15 +4918,15 @@
                 "properties": {
                   "client_id": {
                     "type": "string",
-                    "description": "OAuth client_id. По умолчанию — встроенный client_id Android-приложения Яндекс.Музыки."
+                    "description": "OAuth client_id. По умолчанию встроенный client_id Android-приложения Яндекс.Музыки. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "device_id": {
                     "type": "string",
-                    "description": "Идентификатор устройства. По умолчанию — случайная строка из 10 символов."
+                    "description": "Идентификатор устройства. По умолчанию случайная строка из 10 символов. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "device_name": {
                     "type": "string",
-                    "description": "Человекочитаемое имя устройства. По умолчанию — `YandexMusicAPI`."
+                    "description": "Человекочитаемое имя устройства. По умолчанию `YandexMusicAPI`. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -4957,12 +4957,12 @@
           {
             "lang": "python",
             "label": "yandex-music",
-            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.request_device_code(\n    # необязательные\n    device_id=...,\n    device_name=...,\n    client_id=...,\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client()\nclient.request_device_code(\n    # необязательные\n    device_id=...,\n    device_name=...,\n    client_id=...,\n)"
           },
           {
             "lang": "python",
             "label": "yandex-music (async)",
-            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.request_device_code(\n    # необязательные\n    device_id=...,\n    device_name=...,\n    client_id=...,\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = ClientAsync()\nawait client.request_device_code(\n    # необязательные\n    device_id=...,\n    device_name=...,\n    client_id=...,\n)"
           }
         ],
         "servers": [
@@ -6525,7 +6525,7 @@
                         "integer"
                       ]
                     },
-                    "description": "Уникальные идентификаторы исполнителей со снятой отметкой."
+                    "description": "Уникальные идентификаторы исполнителей со снятой отметкой. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -6612,7 +6612,7 @@
                         "integer"
                       ]
                     },
-                    "description": "Уникальные идентификаторы уже показанных исполнителей."
+                    "description": "Уникальные идентификаторы уже показанных исполнителей. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "likedArtists": {
                     "type": "array",
@@ -6622,7 +6622,7 @@
                         "integer"
                       ]
                     },
-                    "description": "Уникальные идентификаторы понравившихся исполнителей."
+                    "description": "Уникальные идентификаторы понравившихся исполнителей. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "unlikedArtists": {
                     "type": "array",
@@ -6632,7 +6632,7 @@
                         "integer"
                       ]
                     },
-                    "description": "Уникальные идентификаторы исполнителей со снятой отметкой."
+                    "description": "Уникальные идентификаторы исполнителей со снятой отметкой. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -6991,7 +6991,7 @@
             "name": "codecs",
             "in": "query",
             "required": true,
-            "description": "Допустимые кодеки. По умолчанию все известные.",
+            "description": "Допустимые кодеки. По умолчанию все известные. В библиотеке аргумент необязателен, но поле отправляется всегда.",
             "style": "form",
             "explode": false,
             "schema": {
@@ -7123,7 +7123,7 @@
             "name": "codecs",
             "in": "query",
             "required": true,
-            "description": "Допустимые кодеки. По умолчанию все известные.",
+            "description": "Допустимые кодеки. По умолчанию все известные. В библиотеке аргумент необязателен, но поле отправляется всегда.",
             "style": "form",
             "explode": false,
             "schema": {
@@ -11220,16 +11220,16 @@
                   },
                   "play-id": {
                     "type": "string",
-                    "description": "Уникальный идентификатор проигрывания."
+                    "description": "Уникальный идентификатор проигрывания. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "uid": {
                     "type": "integer",
                     "format": "int64",
-                    "description": "Уникальный идентификатор пользователя."
+                    "description": "Уникальный идентификатор пользователя. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "timestamp": {
                     "type": "string",
-                    "description": "Текущая дата и время в ISO."
+                    "description": "Текущая дата и время в ISO. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "track-length-seconds": {
                     "type": "integer",
@@ -11256,7 +11256,7 @@
                   },
                   "client-now": {
                     "type": "string",
-                    "description": "Текущая дата и время клиента в ISO."
+                    "description": "Текущая дата и время клиента в ISO. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -11817,7 +11817,7 @@
             "name": "clientNow",
             "in": "query",
             "required": true,
-            "description": "Текущая дата и время клиента в формате ISO 8601.",
+            "description": "Текущая дата и время клиента в формате ISO 8601. В библиотеке аргумент необязателен, но поле отправляется всегда.",
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -12945,7 +12945,7 @@
             "name": "codecs",
             "in": "query",
             "required": true,
-            "description": "Допустимые кодеки. По умолчанию все известные.",
+            "description": "Допустимые кодеки. По умолчанию все известные. В библиотеке аргумент необязателен, но поле отправляется всегда.",
             "style": "form",
             "explode": false,
             "schema": {
@@ -13076,7 +13076,7 @@
             "name": "codecs",
             "in": "query",
             "required": true,
-            "description": "Допустимые кодеки. По умолчанию все известные.",
+            "description": "Допустимые кодеки. По умолчанию все известные. В библиотеке аргумент необязателен, но поле отправляется всегда.",
             "style": "form",
             "explode": false,
             "schema": {
@@ -13472,7 +13472,7 @@
                     "items": {
                       "$ref": "#/components/schemas/CombinedSessionQueueItem"
                     },
-                    "description": "Уже полученные элементы."
+                    "description": "Уже полученные элементы. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -14062,14 +14062,14 @@
                       "string",
                       "null"
                     ],
-                    "description": "Уникальный идентификатор партии треков."
+                    "description": "Уникальный идентификатор партии треков. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "from": {
                     "type": [
                       "string",
                       "null"
                     ],
-                    "description": "Откуда начато воспроизведение."
+                    "description": "Откуда начато воспроизведение. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -14245,7 +14245,7 @@
                     "items": {
                       "type": "string"
                     },
-                    "description": "Уже полученные треки (`id` или `id:album_id`), чтобы не получить их повторно."
+                    "description": "Уже полученные треки (`id` или `id:album_id`), чтобы не получить их повторно. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "feedbacks": {
                     "type": "array",
@@ -14433,7 +14433,7 @@
                       "string",
                       "number"
                     ],
-                    "description": "Время события: строка в формате ISO 8601 или Unix-время в миллисекундах числом. По умолчанию текущее."
+                    "description": "Время события: строка в формате ISO 8601 или Unix-время в миллисекундах числом. По умолчанию текущее. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "trackId": {
                     "type": [
@@ -14909,7 +14909,7 @@
             "name": "language",
             "in": "query",
             "required": true,
-            "description": "Язык, на котором будет информация о станциях. По умолчанию язык клиента.",
+            "description": "Язык, на котором будет информация о станциях. По умолчанию язык клиента. В библиотеке аргумент необязателен, но поле отправляется всегда.",
             "schema": {
               "type": "string"
             }
@@ -16030,7 +16030,7 @@
             "name": "timestamp",
             "in": "query",
             "required": true,
-            "description": "Дата и время в формате ISO 8601. По умолчанию текущие.",
+            "description": "Дата и время в формате ISO 8601. По умолчанию текущие. В библиотеке аргумент необязателен, но поле отправляется всегда.",
             "schema": {
               "type": "string",
               "format": "date-time"
@@ -16098,14 +16098,14 @@
                   "lastSyncTimestamp": {
                     "type": "string",
                     "format": "date-time",
-                    "description": "Дата и время прошлой синхронизации в формате ISO 8601. Если не указаны, возвращаются все позиции."
+                    "description": "Дата и время прошлой синхронизации в формате ISO 8601. Если не указаны, возвращаются все позиции. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "trackStreams": {
                     "type": "array",
                     "items": {
                       "$ref": "#/components/schemas/TrackStream"
                     },
-                    "description": "Изменённые позиции."
+                    "description": "Изменённые позиции. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -16241,11 +16241,11 @@
                   },
                   "client_id": {
                     "type": "string",
-                    "description": "OAuth client_id."
+                    "description": "OAuth client_id. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "client_secret": {
                     "type": "string",
-                    "description": "OAuth client_secret."
+                    "description": "OAuth client_secret. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [
@@ -16277,12 +16277,12 @@
           {
             "lang": "python",
             "label": "yandex-music",
-            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.poll_device_token(\n    device_code=...,\n    # необязательные\n    client_id=...,\n    client_secret=...,\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client()\nclient.poll_device_token(\n    device_code=...,\n    # необязательные\n    client_id=...,\n    client_secret=...,\n)"
           },
           {
             "lang": "python",
             "label": "yandex-music (async)",
-            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.poll_device_token(\n    device_code=...,\n    # необязательные\n    client_id=...,\n    client_secret=...,\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = ClientAsync()\nawait client.poll_device_token(\n    device_code=...,\n    # необязательные\n    client_id=...,\n    client_secret=...,\n)"
           }
         ],
         "servers": [
@@ -21871,14 +21871,14 @@
                 "properties": {
                   "context": {
                     "$ref": "#/components/schemas/WheelContext",
-                    "description": "Контекст воспроизведения. По умолчанию пустой."
+                    "description": "Контекст воспроизведения. По умолчанию пустой. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   },
                   "feedbacks": {
                     "type": "array",
                     "items": {
                       "$ref": "#/components/schemas/WheelFeedback"
                     },
-                    "description": "Обратная связь по прошлым колёсам."
+                    "description": "Обратная связь по прошлым колёсам. В библиотеке аргумент необязателен, но поле отправляется всегда."
                   }
                 },
                 "required": [

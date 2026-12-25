@@ -99,6 +99,10 @@ def test_placeholders_do_not_leak(spec: Schema) -> None:
     assert re.search(r'arg\d{4}z|(?<!\d)9000\d{5}(?!\d)|\*args', text) is None
 
 
+def test_texts_have_no_em_dash(spec: Schema) -> None:
+    assert '\u2014' not in json.dumps(spec, ensure_ascii=False)
+
+
 def test_required_properties_exist(spec: Schema) -> None:
     for node in walk(spec):
         if isinstance(node.get('properties'), dict) and isinstance(node.get('required'), list):
@@ -171,6 +175,20 @@ def test_model_fields(spec: Schema) -> None:
     assert schemas['Search']['properties']['tracks']['anyOf'][0] == {'$ref': '#/components/schemas/SearchResultTrack'}
     assert schemas['Artist']['properties']['name']['type'] == ['string', 'null']
     assert 'type' not in schemas['Like']['properties']
+
+
+def test_always_sent_fields_are_explained(spec: Schema) -> None:
+    operation = find(spec, 'request_device_code')
+    form = body(operation, 'application/x-www-form-urlencoded')
+    assert form['required'] == ['client_id', 'device_id', 'device_name']
+    assert all('поле отправляется всегда' in item['description'] for item in form['properties'].values())
+    assert 'отправляется всегда' not in parameters(find(spec, 'search'))['text']['description']
+
+
+def test_oauth_samples_do_not_need_token(spec: Schema) -> None:
+    for name in ('request_device_code', 'poll_device_token'):
+        assert all('TOKEN' not in sample['source'] for sample in find(spec, name)['x-codeSamples'])
+    assert "Client('TOKEN')" in find(spec, 'search')['x-codeSamples'][0]['source']
 
 
 def test_oauth_endpoints_use_own_server(spec: Schema) -> None:

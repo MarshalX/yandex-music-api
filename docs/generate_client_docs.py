@@ -54,7 +54,7 @@ def extract_mixin_title(module_path: Path) -> str:
             \"\"\"
 
     Возвращает первую строку без завершающей точки.
-    Если не удалось извлечь — возвращает имя файла в Title Case.
+    Если не удалось извлечь, возвращает имя файла в Title Case.
     """
     content = module_path.read_text()
     match = re.search(r'class \w+Mixin\([^)]*\):\s*"""(.+?)[\.]?\s*$', content, re.MULTILINE)
@@ -74,7 +74,7 @@ def get_mixin_modules(package_dir: Path) -> List[str]:
 
 def fix_mixin_rst(package_name: str, modules: List[str]) -> None:
     """Обновить RST-файлы миксинов: читаемые заголовки, скрыть наследование."""
-    # Заголовки берём из async-миксинов (они — источник истины)
+    # Заголовки берём из async-миксинов (это источник истины)
     async_package = '_client_async'
     for module in modules:
         rst_file = DOCS_SOURCE / f'yandex_music.{package_name}.{module}.rst'
@@ -92,7 +92,7 @@ def fix_mixin_rst(package_name: str, modules: List[str]) -> None:
             count=1,
         )
 
-        # Скрыть "Bases: ClientBase" — детали реализации
+        # Скрыть "Bases: ClientBase": детали реализации
         content = content.replace('   :show-inheritance:\n', '')
 
         _ = rst_file.write_text(content)
@@ -122,7 +122,7 @@ def fix_package_headings() -> None:
     """Заменить заголовки пакетных rst-файлов на первую строку module-docstring.
 
     Обрабатывает все yandex_music.<...>.rst любой глубины, соответствующие пакетам
-    (директориям с __init__.py). Если у пакета нет docstring — оставляем apidoc-дефолт.
+    (директориям с __init__.py). Если у пакета нет docstring, оставляем apidoc-дефолт.
     """
     base = YANDEX_MUSIC.parent
     for rst_file in sorted(DOCS_SOURCE.glob('yandex_music.*.rst')):
@@ -148,10 +148,10 @@ def fix_package_headings() -> None:
 def _module_heading(module_path: str) -> Optional[str]:
     """Определить заголовок для rst-страницы модуля по лестнице правил.
 
-    1. module-docstring (первая строка) — если есть, возвращаем её.
-    2. Один публичный класс в модуле — возвращаем его имя.
-    3. Несколько публичных классов — возвращаем PascalCase последнего компонента.
-    4. Нет классов и нет docstring — None (апидок-дефолт оставляем).
+    1. module-docstring (первая строка): если есть, возвращаем её.
+    2. Один публичный класс в модуле: возвращаем его имя.
+    3. Несколько публичных классов: возвращаем PascalCase последнего компонента.
+    4. Нет классов и нет docstring: None (апидок-дефолт оставляем).
     """
     import importlib
 
@@ -196,14 +196,14 @@ def fix_module_headings() -> None:
     """Заменить заголовки rst-страниц модулей по лестнице правил из _module_heading.
 
     Обрабатывает все yandex_music.*.rst, соответствующие .py-файлам (не директориям).
-    Пропускает приватные модули (_client/_client_async/_client_base) — они уже
+    Пропускает приватные модули (_client/_client_async/_client_base): они уже
     удалены remove_stale_rst или обрабатываются fix_mixin_rst.
     """
     for rst_file in sorted(DOCS_SOURCE.glob('yandex_music.*.rst')):
         stem = rst_file.stem
         if not _rst_is_module(stem):
             continue
-        # Пропустить основные миксины — у них свой fix_mixin_rst.
+        # Пропустить основные миксины: у них свой fix_mixin_rst.
         # Проверяем по префиксу, иначе поймаем модули вложенных пакетов (например, yandex_music.ynison.client).
         if stem.startswith(('yandex_music._client.', 'yandex_music._client_async.')):
             continue
@@ -229,8 +229,8 @@ MODELS_EXCLUDED = {'exceptions', 'utils', 'base', 'ynison'}
 def _discover_public_modules() -> Tuple[List[str], List[str]]:
     """Вернуть (packages, single_modules) публичной поверхности yandex_music.
 
-    packages — директории с __init__.py (без приватных _*, без исключённых).
-    single_modules — .py-файлы в корне пакета (без приватных и исключённых).
+    packages: директории с __init__.py (без приватных _*, без исключённых).
+    single_modules: .py-файлы в корне пакета (без приватных и исключённых).
     """
     packages: List[str] = []
     single_modules: List[str] = []
@@ -249,7 +249,7 @@ def _discover_public_modules() -> Tuple[List[str], List[str]]:
                 continue
             if stem in MODELS_EXCLUDED:
                 continue
-            # Исключить client/client_async.py — они не модели и в сайдбаре отдельно.
+            # Исключить client/client_async.py: они не модели и в сайдбаре отдельно.
             if stem in ('client', 'client_async'):
                 continue
             single_modules.append(stem)
@@ -311,7 +311,7 @@ def _class_card_info(module_path: str) -> Tuple[str, str]:
       - иначе PascalCase последнего компонента пути.
     description:
       - первая строка docstring'а класса (или модуля), без завершающей точки;
-      - '—' если docstring'а нет.
+      - 'Без описания', если docstring'а нет.
     """
     import importlib
 
@@ -320,7 +320,7 @@ def _class_card_info(module_path: str) -> Tuple[str, str]:
     try:
         module = importlib.import_module(module_path)
     except ImportError:
-        return fallback_title, '—'
+        return fallback_title, 'Без описания'
 
     public_classes = [
         (name, obj)
@@ -337,7 +337,7 @@ def _class_card_info(module_path: str) -> Tuple[str, str]:
     if doc is None or doc == '':
         doc = inspect.getdoc(module)
 
-    description = '—'
+    description = 'Без описания'
     if doc is not None and doc != '':
         first_line = doc.strip().splitlines()[0].strip().rstrip('.')
         if first_line != '':
@@ -358,11 +358,11 @@ def regenerate_package_indexes() -> None:
     """Переписать yandex_music.<pkg>.rst как grid-карточки + скрытый toctree.
 
     Для каждого публичного пакета yandex_music с дочерними .py-модулями:
-    - заголовок берётся из module-docstring (fallback — имя пакета);
+    - заголовок берётся из module-docstring (иначе имя пакета);
     - на каждый дочерний модуль строится grid-item-card с классом и описанием;
     - скрытый toctree обеспечивает навигацию.
 
-    Пакеты без дочерних модулей (одиночные __init__.py-пакеты) пропускаются —
+    Пакеты без дочерних модулей (одиночные __init__.py-пакеты) пропускаются:
     у них простая автодок-страница, карточки там ни к чему.
     """
     for pkg_dir in sorted(YANDEX_MUSIC.iterdir()):
@@ -410,7 +410,7 @@ def regenerate_package_indexes() -> None:
 def fix_ynison_rst() -> None:
     """Убрать :private-members: и :show-inheritance: у ynison-страниц.
 
-    apidoc с ключом `-P` добавляет :private-members:, а сам генератор — :show-inheritance:.
+    apidoc с ключом `-P` добавляет :private-members:, а сам генератор :show-inheritance:.
     В публичных доках это шум: рендерятся handshake-хелперы и внутренняя иерархия базовых классов.
     """
     for rst in sorted(DOCS_SOURCE.glob('yandex_music.ynison*.rst')):
@@ -421,7 +421,7 @@ def fix_ynison_rst() -> None:
 
 
 def fix_utils_request_rst() -> None:
-    """Исключить re-export'ы из yandex_music.utils.request.rst — их каноническая локация в request_base."""
+    """Исключить re-export'ы из yandex_music.utils.request.rst: их каноническая локация в request_base."""
     reexports = 'DefaultTimeout, DEFAULT_TIMEOUT, HEADERS, USER_AGENT, TimeoutType, default_timeout, RequestBase'
     exclude_members('yandex_music.utils.request', reexports)
 
@@ -496,7 +496,7 @@ def fix_yandex_music_rst() -> None:
     """Убрать приватные пакеты из yandex_music.rst и сделать его orphan.
 
     Страница yandex_music нужна для canonical-алиасов (register_short_aliases),
-    но в навигации не показывается — редирект на models.html через page-карту.
+    но в навигации не показывается: редирект на models.html через page-карту.
     """
     rst_file = DOCS_SOURCE / 'yandex_music.rst'
     if not rst_file.exists():
@@ -612,7 +612,7 @@ def _mixin_card(package_name: str, module: str) -> str:
     """Сгенерировать grid-item-card для миксина с названием и списком методов."""
     title = extract_mixin_title(YANDEX_MUSIC / '_client_async' / f'{module}.py')
     methods = _mixin_method_names(package_name, module)
-    methods_line = ', '.join(f'``{m}``' for m in methods) if len(methods) > 0 else '—'
+    methods_line = ', '.join(f'``{m}``' for m in methods) if len(methods) > 0 else 'нет'
     return (
         f'   .. grid-item-card:: {title}\n'
         f'      :link: yandex_music.{package_name}.{module}\n'

@@ -47,6 +47,11 @@ class Method:
         """Известные значения аргумента, перечисленные в docstring."""
         return self.known_values.get(argument.rstrip('_'), [])
 
+    def can_omit_argument(self, key: str) -> bool:
+        """Можно ли не задавать аргумент, который соответствует ключу запроса."""
+        argument = self.argument_for(key)
+        return argument is not None and self.defaults[argument] is None
+
     def argument_for(self, key: str) -> Optional[str]:
         """Аргумент, имя которого соответствует ключу запроса."""
         name = docstrings.snake_case(key)

@@ -6,28 +6,36 @@ from typing import Any, List
 from openapi_generator.annotations import NONE_TYPE, SEQUENCES, union_options
 from openapi_generator.json_schema import JSONSchema
 from openapi_generator.method import Method
+from openapi_generator.operations import Operation
 
 _LINE_LENGTH = 60
 _SYNC = """\
 # pip install yandex-music
 from yandex_music import Client
 
-client = Client('TOKEN').init()
+client = {client}
 client.{call}"""
 _ASYNC = """\
 # pip install yandex-music
 from yandex_music import ClientAsync
 
-client = await ClientAsync('TOKEN').init()
+client = {client}
 await client.{call}"""
 
 
-def code_samples(method: Method, required: List[str], optional: List[str]) -> List[JSONSchema]:
-    """Примеры для синхронного и асинхронного клиентов."""
-    call = _call(method, required, optional)
+def code_samples(operation: Operation) -> List[JSONSchema]:
+    """Примеры для синхронного и асинхронного клиентов. Серверу авторизации токен не нужен."""
+    call = _call(operation.method, operation.required_arguments, operation.optional_arguments)
+    client, client_async = 'Client()', 'ClientAsync()'
+    if operation.is_api:
+        client, client_async = "Client('TOKEN').init()", "await ClientAsync('TOKEN').init()"
     return [
-        {'lang': 'python', 'label': 'yandex-music', 'source': _SYNC.format(call=call)},
-        {'lang': 'python', 'label': 'yandex-music (async)', 'source': _ASYNC.format(call=call)},
+        {'lang': 'python', 'label': 'yandex-music', 'source': _SYNC.format(client=client, call=call)},
+        {
+            'lang': 'python',
+            'label': 'yandex-music (async)',
+            'source': _ASYNC.format(client=client_async, call=call),
+        },
     ]
 
 
