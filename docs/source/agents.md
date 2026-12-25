@@ -30,7 +30,7 @@ seo_title: "API Яндекс Музыки для ИИ-агентов: llms.txt, 
 - Синхронный клиент: from yandex_music import Client; client = Client(token).init()
 - Асинхронный: from yandex_music import ClientAsync; client = await ClientAsync(token).init()
 - С ClientAsync у сокращений моделей суффикс _async: await track.get_file_info_async()
-- Файл трека получайте через track.get_file_info(quality='hq', codecs=['mp3']).download_info.download(path). Методы track.download() и get_download_info() работают через старый интерфейс API и могут вернуть заглушку вместо трека.
+- Файл трека получайте через track.get_file_info(quality='hq', codecs=['mp3']).download_info.download(path). Метод get_download_info() работает через старый интерфейс API и может вернуть заглушку вместо трека.
 - Токен читай из переменной окружения, не записывай его в код и логи.
 - Методы возвращают dataclass-модели, поля в snake_case. Поле может быть None.
 - Для радио используй сессии rotor_session_*, а не rotor_station_tracks.
