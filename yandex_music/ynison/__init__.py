@@ -16,7 +16,7 @@ try:
     import websockets.asyncio.client
     import websockets.sync.client  # noqa: F401
 except ImportError:
-    _missing_ynison_deps.append('websockets>=13')
+    _missing_ynison_deps.append('websockets>=13.1')
 
 if len(_missing_ynison_deps) > 0:
     raise ImportError(
@@ -27,17 +27,24 @@ if len(_missing_ynison_deps) > 0:
 
 del _missing_ynison_deps
 
-from yandex_music.ynison import messages, models, simple, simple_async, utils  # noqa: E402
+from yandex_music.ynison import messages, models, playback, simple, simple_async, utils  # noqa: E402
 from yandex_music.ynison.client import YnisonClient  # noqa: E402
 from yandex_music.ynison.client_async import YnisonClientAsync  # noqa: E402
 from yandex_music.ynison.models import YnisonState  # noqa: E402
+from yandex_music.ynison.player import YnisonPlayer  # noqa: E402
+from yandex_music.ynison.player_async import YnisonPlayerAsync  # noqa: E402
+from yandex_music.ynison.recorder import FrameRecorder  # noqa: E402
 
 __all__ = [
+    'FrameRecorder',
     'YnisonClient',
     'YnisonClientAsync',
+    'YnisonPlayer',
+    'YnisonPlayerAsync',
     'YnisonState',
     'messages',
     'models',
+    'playback',
     'simple',
     'simple_async',
     'utils',

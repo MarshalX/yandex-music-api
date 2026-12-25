@@ -8,7 +8,8 @@
 import json
 import threading
 import time
-from typing import Callable, Dict, List, Optional, TypeVar
+from contextlib import contextmanager
+from typing import Callable, Dict, Generator, List, Optional, TypeVar
 
 from websockets.exceptions import ConnectionClosed
 from websockets.http11 import Request, Response
@@ -257,6 +258,31 @@ class FakeYnisonServer:
         self._thread.join(timeout=2)
 
 
+def make_rejection(request: ynison_state.PutYnisonStateRequest) -> Optional[str]:
+    """Собирает ответ на неверный статус или возвращает :obj:`None`.
+
+    Отказ получают отрицательная позиция и позиция больше длительности.
+    """
+    statuses = (
+        request.update_playing_status.playing_status,
+        request.update_player_state.player_state.status,
+        request.update_full_state.player_state.status,
+    )
+    for status in statuses:
+        if not 0 <= status.progress_ms <= status.duration_ms:
+            message = f"Playing progress = {status.progress_ms} can't be greater than duration = {status.duration_ms}."
+            error = {
+                'details': {'ynison-error-code': '400030001', 'ynison-backoff-millis': '0:1000:5000:30000'},
+                'grpc_code': 3,
+                'http_code': 400,
+                'http_status': 'Bad Request',
+                'message': message,
+            }
+            return json.dumps({'error': error})
+
+    return None
+
+
 def serve_state_forever(ws: ServerConnection, server: FakeYnisonServer) -> None:
     """Принимает full state, шлёт состояние и отвечает состоянием на каждый следующий запрос."""
     server.record(ws.recv())
@@ -297,3 +323,97 @@ def wait_until(predicate: Callable[[], bool], timeout: float = 5.0) -> None:
         if time.monotonic() > deadline:
             raise AssertionError('Не дождались условия')
         time.sleep(0.005)
+
+
+class SharedState:
+    """Сервер с памятью: применяет запросы, как Ynison v1, и рассылает общее состояние.
+
+    Версии возвращаются такими, какими их прислали. `keeps_status_version = False` обнуляет версию статуса,
+    отправленного отдельно от очереди. `is_muted` отключает ответы на запросы. На статус с позицией больше
+    длительности сервер отвечает ошибкой и закрывает соединение, `rejects_invalid_status = False` отключает это.
+    """
+
+    keeps_status_version = True
+    rejects_invalid_status = True
+    client_id = CLIENT_DEVICE_ID
+
+    def __init__(self, state: ynison_state.PutYnisonStateResponse) -> None:
+        self.state = state
+        self.is_muted = False
+        self._send_lock = threading.RLock()
+
+    def script(self, ws: ServerConnection, server: FakeYnisonServer) -> None:
+        for message in ws:
+            with self._send_lock:
+                request = ynison_state.PutYnisonStateRequest().from_json(message)
+                rejection = self.get_rejection(request)
+                if rejection is not None:
+                    server.record(message)
+                    ws.send(rejection)
+                    ws.close(1000, 'Bye')
+                    return
+
+                self.apply(request)
+                response = self.state.to_json()
+                server.record(message)
+                if not self.is_muted:
+                    ws.send(response)
+
+    def apply(self, request: ynison_state.PutYnisonStateRequest) -> None:
+        name = next(iter(request.to_dict().keys() - {'rid', 'playerActionTimestampMs', 'activityInterceptionType'}), '')
+        player_state = self.state.player_state
+        self.state.timestamp_ms = 0
+        self.state.rid = request.rid
+
+        if name == 'updateFullState':
+            self._connect(request.update_full_state)
+        elif name == 'updateActiveDevice':
+            self.state.active_device_id_optional = request.update_active_device.device_id_optional
+        elif name == 'updatePlayingStatus':
+            player_state.status = request.update_playing_status.playing_status
+            if not self.keeps_status_version:
+                player_state.status.version = ynison_state.UpdateVersion()
+        elif name == 'updatePlayerState':
+            self.state.player_state = request.update_player_state.player_state
+            interception = ynison_state.PutYnisonStateRequestActivityInterceptionType.INTERCEPT_IF_NO_ONE_ACTIVE
+            if request.activity_interception_type == interception and self.state.active_device_id_optional in (
+                None,
+                '',
+            ):
+                self.state.active_device_id_optional = self.client_id
+        elif name == 'updateVolumeInfo':
+            update = request.update_volume_info
+            self.get_device(update.device_id).volume_info = update.volume_info
+
+    def get_rejection(self, request: ynison_state.PutYnisonStateRequest) -> Optional[str]:
+        return make_rejection(request) if self.rejects_invalid_status else None
+
+    def get_device(self, device_id: str) -> ynison_state.Device:
+        return next(device for device in self.state.devices if device.info.device_id == device_id)
+
+    @contextmanager
+    def edit(self, server: FakeYnisonServer) -> Generator[ynison_state.PutYnisonStateResponse, None, None]:
+        """Меняет состояние от имени другого устройства и рассылает его.
+
+        Без блокировки в ответ на чужой запрос попала бы половина правки: новая версия с прежним содержимым.
+        """
+        with self._send_lock:
+            yield self.state
+            self.push(server)
+
+    def push(self, server: FakeYnisonServer) -> None:
+        with self._send_lock:
+            server.push(self.state.to_json())
+
+    def _connect(self, update: ynison_state.UpdateFullState) -> None:
+        device = ynison_state.Device(
+            info=update.device.info,
+            capabilities=update.device.capabilities,
+            volume_info=update.device.volume_info,
+        )
+        others = [item for item in self.state.devices if item.info.device_id != device.info.device_id]
+        self.state.devices = [*others, device]
+
+        if update.is_currently_active and self.state.active_device_id_optional in (None, '', device.info.device_id):
+            self.state.active_device_id_optional = device.info.device_id
+            self.state.player_state = update.player_state

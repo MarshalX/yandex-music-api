@@ -122,6 +122,15 @@ class TestSetPaused:
 
         assert request.update_playing_status.playing_status.progress_ms == 10000
 
+    @pytest.mark.parametrize(('progress_ms', 'duration_ms'), [(2011, 0), (-5, 0), (5000, -1)])
+    def test_progress_without_duration(self, progress_ms: int, duration_ms: int) -> None:
+        status = make_playing_status(progress_ms, duration_ms, paused=False, timestamp_ms=messages.get_timestamp() - 1)
+
+        request = messages.build_set_paused_request(CLIENT_DEVICE_ID, status, paused=True)
+        new_status = request.update_playing_status.playing_status
+
+        assert (new_status.progress_ms, new_status.duration_ms) == (0, 0)
+
     def test_zero_speed_defaults_to_one(self) -> None:
         status = make_playing_status(playback_speed=0)
 

@@ -192,6 +192,9 @@ def report_schema_mismatch(
     missing_fields: Iterable[str] = (),
     unknown_fields: Iterable[str] = (),
     unknown_values: Optional[Mapping[str, 'JSONType']] = None,
+    *,
+    endpoint: Optional[str] = None,
+    handler: Optional[SchemaMismatchHandler] = None,
 ) -> None:
     """Отправка отчёта о расхождении.
 
@@ -207,6 +210,8 @@ def report_schema_mismatch(
         unknown_fields (:obj:`Iterable` из :obj:`str`): Неизвестные поля.
         unknown_values (:obj:`Mapping` из :obj:`str` в :obj:`JSONType`, optional): Значения неизвестных полей, в отчёт
             попадает только их структура.
+        endpoint (:obj:`str`, optional): Откуда пришёл ответ. По умолчанию последний HTTP запрос.
+        handler (:obj:`Callable`, optional): Обработчик отчёта. По умолчанию обработчик клиента.
 
     Raises:
         :class:`yandex_music.exceptions.SchemaMismatchError`: В строгом режиме при отсутствии обязательных полей.
@@ -217,7 +222,7 @@ def report_schema_mismatch(
         model=model,
         missing_fields=frozenset(missing_fields),
         unknown_fields=frozenset(unknown_fields),
-        endpoint=get_current_endpoint(),
+        endpoint=endpoint if endpoint is not None else get_current_endpoint(),
         version=__version__,
     )
 
@@ -233,7 +238,8 @@ def report_schema_mismatch(
         shapes = {name: describe_shape(unknown_values[name]) for name in mismatch.unknown_fields}
         mismatch = dataclasses.replace(mismatch, unknown_field_shapes=shapes)
 
-    handler = client.on_schema_mismatch if client is not None else None
+    if handler is None and client is not None:
+        handler = client.on_schema_mismatch
     if handler is not None:
         handler(mismatch)
     else:
