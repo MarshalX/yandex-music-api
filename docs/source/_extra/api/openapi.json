@@ -161,6 +161,10 @@
       "description": "Миксин для методов, связанных с радио (rotor)."
     },
     {
+      "name": "Реклама между треками",
+      "description": "Миксин для методов, связанных с рекламой для аккаунтов без подписки."
+    },
+    {
       "name": "Сессии радио",
       "description": "Миксин для методов, связанных с сессиями радио (rotor session) и комбинированными сессиями (треки и клипы)."
     },
@@ -710,13 +714,13 @@
         ]
       }
     },
-    "/after-track": {
-      "get": {
-        "operationId": "after_track",
-        "summary": "Получение рекламы или шота от Алисы после трека.",
-        "description": "Метод библиотеки: [`Client.after_track`](https://ym.marshal.dev/yandex_music._client.tracks/#yandex_music._client.tracks.TracksMixin.after_track)",
+    "/ads/save-ads": {
+      "post": {
+        "operationId": "ads_save",
+        "summary": "Отправка отчёта о показанной рекламе.",
+        "description": "Метод библиотеки: [`Client.ads_save`](https://ym.marshal.dev/yandex_music._client.ads/#yandex_music._client.ads.AdsMixin.ads_save)",
         "tags": [
-          "Треки"
+          "Реклама между треками"
         ],
         "parameters": [
           {
@@ -729,7 +733,7 @@
             "name": "from",
             "in": "query",
             "required": false,
-            "description": "Место, с которого попали в контекст. Библиотека по умолчанию отправляет `mobile-landing-origin-default`.",
+            "description": "Место, из которого запущено воспроизведение. Библиотека по умолчанию отправляет `mobile-landing-origin-default`.",
             "schema": {
               "type": "string",
               "examples": [
@@ -738,10 +742,112 @@
             }
           },
           {
-            "name": "nextTrackId",
+            "name": "trackId",
             "in": "query",
             "required": true,
+            "description": "Уникальный идентификатор трека, после которого показана реклама.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "Тип показанного. Библиотека по умолчанию отправляет `ad`.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "ad"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ. Библиотека не использует его содержимое.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {}
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.ads_save(\n    track_id=...,\n    # необязательные\n    from_='mobile-landing-origin-default',\n    type_='ad',\n)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.ads_save(\n    track_id=...,\n    # необязательные\n    from_='mobile-landing-origin-default',\n    type_='ad',\n)"
+          }
+        ]
+      }
+    },
+    "/after-track": {
+      "get": {
+        "operationId": "ads_after_track",
+        "summary": "Получение решения о показе рекламы после трека.",
+        "description": "Метод библиотеки: [`Client.ads_after_track`](https://ym.marshal.dev/yandex_music._client.ads/#yandex_music._client.ads.AdsMixin.ads_after_track)",
+        "tags": [
+          "Реклама между треками"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "description": "Место, из которого запущено воспроизведение. Библиотека по умолчанию отправляет `mobile-landing-origin-default`.",
+            "schema": {
+              "type": "string",
+              "examples": [
+                "mobile-landing-origin-default"
+              ]
+            }
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "required": true,
+            "description": "Что вернуть после трека: `ad` или `shot`.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nextTrackId",
+            "in": "query",
+            "required": false,
             "description": "Уникальный идентификатор следующего трека.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prevTrackId",
+            "in": "query",
+            "required": false,
+            "description": "Уникальный идентификатор предыдущего трека.",
             "schema": {
               "type": "string"
             }
@@ -761,30 +867,8 @@
           {
             "name": "contextItem",
             "in": "query",
-            "required": true,
+            "required": false,
             "description": "Уникальный идентификатор контекста.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "types",
-            "in": "query",
-            "required": false,
-            "description": "Тип того, что вернуть после трека. Библиотека по умолчанию отправляет `shot`.",
-            "schema": {
-              "type": "string",
-              "examples": [
-                "shot",
-                "ad"
-              ]
-            }
-          },
-          {
-            "name": "prevTrackId",
-            "in": "query",
-            "required": false,
-            "description": "Уникальный идентификатор предыдущего трека.",
             "schema": {
               "type": "string"
             }
@@ -802,12 +886,19 @@
                       "$ref": "#/components/schemas/InvocationInfo"
                     },
                     "result": {
-                      "type": "object",
-                      "properties": {
-                        "shotEvent": {
-                          "$ref": "#/components/schemas/ShotEvent"
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/AfterTrackAd"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "shotEvent": {
+                              "$ref": "#/components/schemas/ShotEvent"
+                            }
+                          }
                         }
-                      }
+                      ]
                     }
                   }
                 }
@@ -822,13 +913,16 @@
           {
             "lang": "python",
             "label": "yandex-music",
-            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.after_track(\n    next_track_id=...,\n    context_item=...,\n    # необязательные\n    prev_track_id=...,\n    context='playlist',\n    types='shot',\n    from_='mobile-landing-origin-default',\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.ads_after_track(\n    # необязательные\n    next_track_id=...,\n    prev_track_id=...,\n    from_='mobile-landing-origin-default',\n)"
           },
           {
             "lang": "python",
             "label": "yandex-music (async)",
-            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.after_track(\n    next_track_id=...,\n    context_item=...,\n    # необязательные\n    prev_track_id=...,\n    context='playlist',\n    types='shot',\n    from_='mobile-landing-origin-default',\n)"
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.ads_after_track(\n    # необязательные\n    next_track_id=...,\n    prev_track_id=...,\n    from_='mobile-landing-origin-default',\n)"
           }
+        ],
+        "x-library-methods": [
+          "after_track"
         ]
       }
     },
@@ -23269,6 +23363,47 @@
           }
         }
       },
+      "Ad": {
+        "type": "object",
+        "description": "Класс, представляющий решение о показе рекламы после трека.",
+        "properties": {
+          "afterPlay": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "none",
+              "ad",
+              "jingle"
+            ],
+            "description": "Что воспроизвести, если трек дослушан."
+          },
+          "afterSkip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "examples": [
+              "none",
+              "ad",
+              "jingle"
+            ],
+            "description": "Что воспроизвести, если трек пропущен."
+          },
+          "adsParams": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AfterTrackAdParams"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Параметры для рекламного модуля."
+          }
+        }
+      },
       "AdParams": {
         "type": "object",
         "description": "Класс, представляющий параметры рекламного объявления.",
@@ -23327,6 +23462,82 @@
           "otherParams",
           "adVolume"
         ]
+      },
+      "AfterTrackAd": {
+        "type": "object",
+        "description": "Класс, представляющий ответ на запрос рекламы после трека.",
+        "properties": {
+          "ad": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ad"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Решение о показе рекламы."
+          }
+        }
+      },
+      "AfterTrackAdParams": {
+        "type": "object",
+        "description": "Класс, представляющий параметры для рекламного модуля.",
+        "properties": {
+          "partnerId": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "description": "Уникальный идентификатор площадки для аудиорекламы."
+          },
+          "videoPartnerId": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "description": "Уникальный идентификатор площадки для видеорекламы."
+          },
+          "categoryId": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ],
+            "description": "Уникальный идентификатор категории рекламы."
+          },
+          "pageRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ссылка на ссылающуюся страницу."
+          },
+          "targetRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Ссылка на целевую страницу."
+          },
+          "otherParams": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Другие параметры."
+          },
+          "adVolume": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Громкость воспроизводимой рекламы."
+          }
+        }
       },
       "Album": {
         "type": "object",

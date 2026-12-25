@@ -1,7 +1,10 @@
 from .test_about_artist import TestArtistAbout
 from .test_account import TestAccount
 from .test_account_about import TestAccountAbout
+from .test_ad import TestAd
 from .test_ad_params import TestAdParams
+from .test_after_track_ad import TestAfterTrackAd
+from .test_after_track_ad_params import TestAfterTrackAdParams
 from .test_album import TestAlbum
 from .test_album_action_button import TestAlbumActionButton
 from .test_album_chart import TestAlbumChart
@@ -491,7 +494,10 @@ from .test_words_viewed_big_card import TestWordsViewedBigCard
 __all__ = [
     'TestAccount',
     'TestAccountAbout',
+    'TestAd',
     'TestAdParams',
+    'TestAfterTrackAd',
+    'TestAfterTrackAdParams',
     'TestAlbum',
     'TestAlbumActionButton',
     'TestAlbumChart',

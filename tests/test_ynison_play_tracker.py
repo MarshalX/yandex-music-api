@@ -604,7 +604,8 @@ class TestOutbox:
         with caplog.at_level('WARNING', 'yandex_music.ynison'):
             outbox.extend([self._make_progress(f'secret-{number}', 1) for number in range(103)])
 
-        assert [record.levelname for record in caplog.records] == ['WARNING']
+        records = [record for record in caplog.records if record.name == 'yandex_music.ynison']
+        assert [record.levelname for record in records] == ['WARNING']
         assert ': 3' in caplog.text
         assert 'secret' not in caplog.text
 

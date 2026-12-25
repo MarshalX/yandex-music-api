@@ -3,6 +3,7 @@ from typing import Optional
 
 from yandex_music import Status, YandexMusicObject, __copyright__, __license__, __version__
 from yandex_music._client_async.account import AccountMixin
+from yandex_music._client_async.ads import AdsMixin
 from yandex_music._client_async.albums import AlbumsMixin
 from yandex_music._client_async.artists import ArtistsMixin
 from yandex_music._client_async.children_landing import ChildrenLandingMixin
@@ -66,6 +67,7 @@ class ClientAsync(
     SearchPlaylistMixin,
     PlaylistsMixin,
     UgcMixin,
+    AdsMixin,
     RadioMixin,
     RadioRegionsMixin,
     RotorSessionsMixin,

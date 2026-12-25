@@ -5,6 +5,8 @@ from unittest.mock import AsyncMock, MagicMock
 import pytest
 
 from yandex_music import (
+    Ad,
+    AfterTrackAd,
     Artist,
     ClientAsync,
     CollectionSync,
@@ -133,6 +135,31 @@ class TestTracksRoutes:
         assert result == LyricViewsStatus('ok')
         view = {'id': 'view-1', 'trackId': '12345', 'lyricId': 1, 'lyricFormat': 'LRC'}
         post.assert_awaited_once_with(f'{BASE}/lyric-views', json={'lyricViews': [view]})
+
+
+class TestAdsRoutes:
+    def test_after_track(self, after_track_ad: AfterTrackAd, ad: Ad) -> None:
+        client, get = _make_client('get', {'ad': ad.to_dict()})
+
+        result = asyncio.run(client.ads_after_track('12345', '67890', from_='web'))
+
+        assert result == after_track_ad
+        params = {'from': 'web', 'types': 'ad', 'nextTrackId': '12345', 'prevTrackId': '67890'}
+        get.assert_awaited_once_with(f'{BASE}/after-track', params)
+
+    def test_after_track_without_ad(self) -> None:
+        client, get = _make_client('get', {})
+
+        assert asyncio.run(client.ads_after_track(from_='web')) is None
+
+        get.assert_awaited_once_with(f'{BASE}/after-track', {'from': 'web', 'types': 'ad'})
+
+    def test_save(self) -> None:
+        client, post = _make_client('post', 'ok')
+
+        assert asyncio.run(client.ads_save('12345', from_='web')) is True
+
+        post.assert_awaited_once_with(f'{BASE}/ads/save-ads', params={'from': 'web', 'trackId': '12345', 'type': 'ad'})
 
 
 class TestStreamsProgressRoutes:

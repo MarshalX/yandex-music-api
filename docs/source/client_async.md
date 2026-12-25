@@ -53,6 +53,12 @@ asyncio.run(main())
 
       ``account_about``, ``account_experiments``, ``account_experiments_details``, ``account_family_accept_invite``, ``account_family_invite_info``, ``account_settings``, ``account_settings_set``, ``account_status``, ``consume_promo_code``, ``init``, ``permission_alerts``, ``settings``
 
+   .. grid-item-card:: Реклама между треками
+      :link: yandex_music._client_async.ads
+      :link-type: doc
+
+      ``ads_after_track``, ``ads_save``
+
    .. grid-item-card:: Альбомы
       :link: yandex_music._client_async.albums
       :link-type: doc
@@ -283,6 +289,7 @@ asyncio.run(main())
    :maxdepth: 1
 
    yandex_music._client_async.account
+   yandex_music._client_async.ads
    yandex_music._client_async.albums
    yandex_music._client_async.artists
    yandex_music._client_async.children_landing

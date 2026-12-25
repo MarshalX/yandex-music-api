@@ -7,6 +7,7 @@ from typing import Optional
 
 from yandex_music import Status, YandexMusicObject, __copyright__, __license__, __version__
 from yandex_music._client.account import AccountMixin
+from yandex_music._client.ads import AdsMixin
 from yandex_music._client.albums import AlbumsMixin
 from yandex_music._client.artists import ArtistsMixin
 from yandex_music._client.children_landing import ChildrenLandingMixin
@@ -70,6 +71,7 @@ class Client(
     SearchPlaylistMixin,
     PlaylistsMixin,
     UgcMixin,
+    AdsMixin,
     RadioMixin,
     RadioRegionsMixin,
     RotorSessionsMixin,

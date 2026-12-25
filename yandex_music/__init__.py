@@ -153,6 +153,10 @@ from .shot.shot_data import ShotData
 from .shot.shot import Shot
 from .shot.shot_event import ShotEvent
 
+from .ads.after_track_ad_params import AfterTrackAdParams
+from .ads.ad import Ad
+from .ads.after_track_ad import AfterTrackAd
+
 from .tracks_list import TracksList
 from .track.major import Major
 from .track.licence_text_part import LicenceTextPart
@@ -576,7 +580,10 @@ __all__ = [
     'R128',
     'Account',
     'AccountAbout',
+    'Ad',
     'AdParams',
+    'AfterTrackAd',
+    'AfterTrackAdParams',
     'Album',
     'AlbumActionButton',
     'AlbumChart',

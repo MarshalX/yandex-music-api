@@ -165,9 +165,9 @@ def merge_text(left: JSONSchema, right: JSONSchema) -> JSONSchema:
 
 
 def merge_contents(left: JSONSchema, right: JSONSchema) -> JSONSchema:
-    """Добавление к строке схемы JSON, который передают в ней другие методы того же эндпоинта."""
+    """Добавление к строке значений и схемы JSON, которые передают в ней другие методы того же эндпоинта."""
     if 'contentSchema' not in right:
-        return left
+        return merge(left, right) if 'const' in left else left
     if 'contentSchema' in left:
         return {**left, 'contentSchema': merge(left['contentSchema'], right['contentSchema'])}
     return {**left, **right}
