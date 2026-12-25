@@ -393,7 +393,7 @@ class RadioMixin(ClientBase):
         station: str,
         mood_energy: str,
         diversity: str,
-        language: str = 'not-russian',  # TODO(#555): заменить на any
+        language: str = 'any',
         type_: str = 'rotor',
         **kwargs: Any,
     ) -> bool:
@@ -404,8 +404,7 @@ class RadioMixin(ClientBase):
 
             Доступные значения для `diversity`: `favorite`, `popular`, `discover`, `default`.
 
-            Доступные значения для `language`: `not-russian`, `russian`, `any`, `without-words`. По умолчанию
-            выбирается `not-russian`, а не `any`, как у новой станции.
+            Доступные значения для `language`: `not-russian`, `russian`, `any`, `without-words`.
 
             Доступные значения для `type_`: `rotor`, `generative`.
 
