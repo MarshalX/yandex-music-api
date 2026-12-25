@@ -221,6 +221,7 @@ class TestPlayer:
         requests = [item.update_full_state for item in server.requests if 'updateFullState' in item.to_dict()]
 
         assert requests[-1].is_currently_active
+        wait_until(lambda: len(handler.calls) > 0)
         assert handler.calls == [('load', '1001', 0, False)]
 
     def test_activity_taken_during_disconnect(

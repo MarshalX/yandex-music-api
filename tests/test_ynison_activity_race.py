@@ -454,8 +454,8 @@ class TestPlayers:
         player.call('release')
         time.sleep(0.1)
 
-        assert backend.active_device_id is None
-        assert player.client.connection_state is ConnectionState.PASSIVE
+        wait_until(lambda: backend.active_device_id is None)
+        wait_until(lambda: player.client.connection_state is ConnectionState.PASSIVE)
         assert get_sound(handler) is None
         assert errors == []
 
