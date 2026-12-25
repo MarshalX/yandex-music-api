@@ -109,7 +109,11 @@ def play(
     """Проигрывает трек и отправляет обратную связь. Возвращает команду, которой он закончился."""
     print(f'\n♪ {", ".join(track.artists_name())} - {track.title}')
     path = str(Path(tempfile.gettempdir(), 'wave_radio.mp3'))
-    track.download(path, timeout=30)  # на медленной сети загрузка может надолго замирать
+    info = track.get_file_info(quality='hq', codecs=['mp3'])
+    if info is None or info.download_info is None:
+        print('  файл трека недоступен')
+        return 'finished'
+    info.download_info.download(path, timeout=30)  # на медленной сети загрузка может надолго замирать
 
     _ = client.rotor_session_feedback_track_started(session_id, track.id, batch_id)
     started_at = time.time()

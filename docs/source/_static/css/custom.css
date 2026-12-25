@@ -17,6 +17,36 @@ dl.py > dt .sig-prename {
     overflow-wrap: anywhere;
 }
 
+/* Long names in prose would scroll the page sideways on phones. */
+#content {
+    overflow-wrap: anywhere;
+}
+
+#content code.literal .pre {
+    white-space: pre-wrap;
+}
+
+/* Tables scroll instead. */
+#content table {
+    overflow-wrap: normal;
+}
+
+/* The previous and next links: long titles wrap instead of widening the page. */
+main .border-t.justify-between > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* The muted link color is too faint on the code background. */
+#right-sidebar a code {
+    background: transparent;
+}
+
+/* Inactive tab labels are too faint by default. */
+.sd-tab-set {
+    --sd-color-tabs-label-inactive: hsl(var(--muted-foreground));
+}
+
 /* API signatures. */
 :root {
     --sig-accent: #b3123c;
@@ -71,7 +101,7 @@ dl.py > dt code.literal {
 dl.py > dt .sig-prename {
     font-size: 0.85em;
     font-weight: 400;
-    opacity: 0.6;
+    color: hsl(var(--muted-foreground));
 }
 
 dl.py > dt .property.sig-badge {
@@ -94,4 +124,53 @@ main table.docutils {
     display: block;
     max-width: 100%;
     overflow-x: auto;
+}
+
+/* Page actions: copy the page's Markdown or ask a chat about it. */
+.page-actions {
+    float: right;
+    display: flex;
+    gap: 0.75rem;
+    margin-left: 1rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    color: hsl(var(--muted-foreground));
+}
+
+.page-actions[hidden] {
+    display: none;
+}
+
+.page-actions button,
+.page-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.page-actions svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+}
+
+.page-actions button:hover,
+.page-actions a:hover {
+    color: hsl(var(--foreground));
+}
+
+@media (max-width: 640px) {
+    .page-actions {
+        float: none;
+        flex-wrap: wrap;
+        row-gap: 0.25rem;
+        margin: 0 0 0.5rem;
+    }
+}
+
+.home-logo {
+    margin: 0 auto 1.5rem;
 }

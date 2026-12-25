@@ -11,12 +11,20 @@ add these directories to sys.path here. If the directory is relative to the
 documentation root, use os.path.abspath to make it absolute, like shown here.
 """
 
+import html
 import inspect
+import json
 import os
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING, Any, Dict, List, Optional
 
+from docutils import nodes
+from sphinx import addnodes
 from sphinxawesome_theme.postprocess import Icons
+
+if TYPE_CHECKING:
+    from sphinx.application import Sphinx
 
 sys.path.insert(0, str(Path('../..').resolve()))
 
@@ -33,7 +41,7 @@ project = 'Yandex Music API'
 copyright = '2019-2026 Ilya (Marshal) 🦁'  # noqa: A001
 author = 'Ilya (Marshal) 🦁'
 
-language = 'en'
+language = 'ru'
 
 # -- General configuration ---------------------------------------------------
 
@@ -46,7 +54,9 @@ extensions = [
     'sphinxext.opengraph',
     'sphinx_design',
     'sphinx_sitemap',
+    'sphinx_favicon',
     'myst_parser',
+    'sphinx_llm.txt',
 ]
 
 DOCSEARCH_APP_ID = os.environ.get('DOCSEARCH_APP_ID')
@@ -60,6 +70,8 @@ if DOCSEARCH_APP_ID and DOCSEARCH_API_KEY and DOCSEARCH_INDEX_NAME:
     docsearch_index_name = DOCSEARCH_INDEX_NAME
 
     docsearch_placeholder = 'Поиск по документации'
+    docsearch_max_results_per_group = 20
+    docsearch_search_parameters = {'hitsPerPage': 50}
     docsearch_missing_results_url = (
         'https://github.com/MarshalX/yandex-music-api/discussions/new?category=q-a&title=${query}'
     )
@@ -88,8 +100,7 @@ exclude_patterns = [
 
 myst_heading_anchors = 4
 # https://myst-parser.readthedocs.io/en/latest/syntax/optional.html?highlight=header-anchors#code-fences-using-colons
-myst_enable_extensions = ['colon_fence', 'deflist']
-# README.md начинается с H2 — нормально для GitHub, но MyST предупреждает. Глушим.
+myst_enable_extensions = ['colon_fence', 'alert', 'strikethrough', 'deflist', 'html_image']
 suppress_warnings = ['myst.header', 'ref.python']
 # TODO(MarshalX): add substitution https://myst-parser.readthedocs.io/en/latest/syntax/optional.html?highlight=header-anchors#substitutions-with-jinja2
 
@@ -100,10 +111,27 @@ pygments_style_dark = 'monokai'
 # sitemap
 sitemap_locales = [None]
 sitemap_url_scheme = '{link}'
+sitemap_excludes = ['llms-txt/', 'search/', 'genindex/']
+
+# llms.txt и Markdown-копия каждой страницы, например /ynison.md
+llms_txt_override_source = 'llms-txt'
+llms_txt_suffix_mode = 'url-suffix'
+llms_txt_nested_enabled = False
+llms_txt_full_build = True
+LLMS_MARKDOWN_BUILDER = 'llms-markdown'
 
 # OpenGraph
-ogp_site_url = 'https://ym.marshal.dev/'
-ogp_image = 'https://repository-images.githubusercontent.com/185270983/20525f14-1a05-4ecf-bffa-074382dc423c'
+SITE_URL = 'https://ym.marshal.dev/'
+ogp_site_url = SITE_URL
+ogp_image = f'{SITE_URL}_static/img/og-image.png'
+ogp_image_alt = 'Yandex Music API: неофициальная Python-библиотека для Яндекс Музыки'
+ogp_custom_meta_tags = (
+    '<meta property="og:locale" content="ru_RU">',
+    '<meta name="twitter:card" content="summary_large_image">',
+    '<meta property="og:image:width" content="1280">',
+    '<meta property="og:image:height" content="640">',
+)
+ogp_social_cards = {'enable': False}
 ogp_type = 'article'
 ogp_enable_meta_description = True
 
@@ -124,8 +152,7 @@ autodoc_typehints = 'none'
 # These folders are copied to the documentation's HTML output
 html_static_path = ['_static']
 html_title = project
-html_baseurl = 'https://ym.marshal.dev/'
-html_favicon = '_static/img/favicon-128x128.png'
+html_baseurl = SITE_URL
 html_extra_path = ['robots.txt', '_extra']
 html_theme = 'sphinxawesome_theme'
 html_domain_indices = False
@@ -142,6 +169,13 @@ html_css_files = [
 html_js_files = [
     'redirects_map.js',
     'redirects.js',
+    ('js/copy-page.js', {'defer': 'defer'}),
+]
+
+favicons = [
+    {'rel': 'icon', 'sizes': '32x32', 'static-file': 'img/favicon-32x32.png', 'type': 'image/png'},
+    {'rel': 'icon', 'sizes': '128x128', 'static-file': 'img/favicon-128x128.png', 'type': 'image/png'},
+    {'rel': 'apple-touch-icon', 'sizes': '180x180', 'static-file': 'img/apple-touch-icon-180x180.png'},
 ]
 
 html_theme_options = {
@@ -150,12 +184,12 @@ html_theme_options = {
     'show_breadcrumbs': True,
     'show_scrolltop': True,
     'main_nav_links': {
-        'Начало': 'readme',
+        'Быстрый старт': 'readme',
+        'Рецепты': 'cookbook',
         'Примеры': 'examples',
         'Клиент': 'client',
-        'API': 'api',
-        'Глоссарий': 'glossary',
-        'Список изменений': 'changes',
+        'HTTP API': f'{SITE_URL}api/',
+        'Изменения': 'changes',
     },
     'logo_light': '_static/img/logo.png',
     'logo_dark': '_static/img/logo.png',
@@ -282,9 +316,6 @@ def inline_attribute_type(_app, domain, objtype, content_node) -> None:  # noqa:
     if domain != 'py' or objtype != 'attribute':
         return
 
-    from docutils import nodes
-    from sphinx import addnodes
-
     for field_list in content_node.findall(nodes.field_list):
         for field in field_list.children:
             if field[0].astext() != 'type' or len(field[1]) != 1 or not isinstance(field[1][0], nodes.paragraph):
@@ -311,6 +342,172 @@ def inline_attribute_type(_app, domain, objtype, content_node) -> None:  # noqa:
             return
 
 
+def disable_search_index(app: 'Sphinx') -> None:
+    """Не собирать встроенный поисковый индекс, если поиск работает через DocSearch."""
+    if 'sphinx_docsearch' in app.config.extensions and hasattr(app.builder, 'search'):
+        app.builder.search = False
+
+
+def _class_description(doctree: nodes.document) -> Optional[str]:
+    """Собрать описание страницы справочника из первого класса и начала его docstring."""
+    for desc in doctree.findall(addnodes.desc):
+        if desc.get('objtype') not in ('class', 'exception', 'function'):
+            continue
+
+        name = desc[0].get('fullname', '')
+        paragraph = next((node for node in desc[-1].children if isinstance(node, nodes.paragraph)), None)
+        if paragraph is None:
+            return f'{name}: справочник Python-библиотеки yandex-music для API Яндекс Музыки.'
+
+        text = ' '.join(paragraph.astext().split())
+        return f'{name}: {text[:1].lower()}{text[1:]} Справочник Python-библиотеки yandex-music для API Яндекс Музыки.'
+
+    return None
+
+
+def _structured_data(pagename: str, title: str, description: str, context: Dict[str, Any]) -> Dict[str, Any]:
+    """Описать страницу в JSON-LD: главную как библиотеку, остальные хлебными крошками."""
+    if pagename == master_doc:
+        return {
+            '@context': 'https://schema.org',
+            '@type': 'SoftwareSourceCode',
+            'name': 'yandex-music',
+            'alternateName': project,
+            'description': description,
+            'url': SITE_URL,
+            'codeRepository': 'https://github.com/MarshalX/yandex-music-api',
+            'programmingLanguage': 'Python',
+            'license': 'https://www.gnu.org/licenses/lgpl-3.0.html',
+            'inLanguage': 'ru',
+            'author': {'@type': 'Person', 'name': 'Ilya (Marshal)', 'url': 'https://github.com/MarshalX'},
+        }
+
+    crumbs = [(project, SITE_URL)]
+    page_url = context.get('pageurl') or SITE_URL
+    crumbs.extend(
+        (nodes.unescape(html.unescape(parent['title'])), f'{SITE_URL}{parent["link"].lstrip("./")}')
+        for parent in context.get('parents') or []
+    )
+    crumbs.append((title, page_url))
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+            {'@type': 'ListItem', 'position': position, 'name': name, 'item': url}
+            for position, (name, url) in enumerate(crumbs, 1)
+        ],
+    }
+
+
+def add_page_metadata(
+    _app: 'Sphinx', pagename: str, _templatename: str, context: Dict[str, Any], doctree: Optional[nodes.document]
+) -> None:
+    """Добавить описание, заголовок и JSON-LD для поисковых систем и карточек ссылок.
+
+    Описание и ``seo_title`` берутся из front matter страницы, для справочника описание берётся из docstring.
+    """
+    if doctree is None:
+        return
+
+    meta = context.get('meta')
+    if meta is None:
+        meta = context['meta'] = {}
+
+    description = meta.get('description')
+    if description is None and pagename.startswith('yandex_music'):
+        section = html.unescape(nodes.unescape(context.get('title', project)))
+        description = _class_description(doctree) or (
+            f'{section}: раздел справочника Python-библиотеки yandex-music для API Яндекс Музыки.'
+        )
+
+    title = meta.get('seo_title') or html.unescape(nodes.unescape(context.get('title', project)))
+    if meta.get('seo_title'):
+        meta['og:title'] = title
+        context['seo_title'] = title
+
+    if description:
+        meta['og:description'] = description
+        context['metatags'] += f'<meta name="description" content="{html.escape(description)}" />\n'
+
+    data = json.dumps(_structured_data(pagename, title, description or '', context), ensure_ascii=False)
+    context['metatags'] += f'<script type="application/ld+json">{data.replace("</", "<" + chr(92) + "/")}</script>\n'
+
+
+def _design_components(root: nodes.Element, component: str) -> List[nodes.container]:
+    return [node for node in root.findall(nodes.container) if node.get('design_component') == component]
+
+
+def _flat_card(card: nodes.container) -> List[nodes.Node]:
+    """Представить карточку заголовком со ссылкой и текстом."""
+    title = next(iter(_design_components(card, 'card-title')), None)
+    links = [node for node in card.findall(nodes.reference) if 'sd-stretched-link' in node['classes']]
+
+    label = nodes.strong(text=title.astext().strip() if title else '')
+    if links:
+        target = {key: links[0][key] for key in ('refuri', 'refid', 'internal') if key in links[0]}
+        label = nodes.reference('', '', label, **target)
+
+    body = next(iter(_design_components(card, 'card-body')), None)
+    text = [child.deepcopy() for child in body.children if child is not title] if body else []
+    return [nodes.paragraph('', '', label), *text]
+
+
+def simplify_for_markdown(app: 'Sphinx', doctree: nodes.document, _docname: str) -> None:
+    """Упростить узлы, которые сборщик Markdown для llms.txt теряет или не умеет выводить."""
+    if app.builder.name != LLMS_MARKDOWN_BUILDER:
+        return
+
+    for node in [node for kind in (nodes.raw, nodes.meta, addnodes.toctree) for node in doctree.findall(kind)]:
+        if node.parent is not None:
+            node.parent.remove(node)
+    for abbreviation in list(doctree.findall(nodes.abbreviation)):
+        abbreviation.replace_self(nodes.Text(abbreviation.astext()))
+    for caption in list(doctree.findall(nodes.caption)):
+        caption.replace_self(nodes.paragraph('', '', nodes.literal(text=caption.astext())))
+    for card in _design_components(doctree, 'card'):
+        card.replace_self(_flat_card(card))
+
+
+THEME_TRANSLATIONS = {
+    'Skip to content': 'Перейти к содержимому',
+    '<p class="font-medium">On this page</p>': '<p class="font-medium">На этой странице</p>',
+    'Back to top': 'Наверх',
+    'title="Visit ': 'title="Открыть ',
+    'title="Toggle color scheme"': 'title="Сменить тему"',
+    'Toggle navigation menu': 'Открыть меню',
+    'aria-label="Search the docs"': 'aria-label="Поиск по документации"',
+    'placeholder="Search ..."': 'placeholder="Поиск..."',
+    'alt="Logo"': 'alt="Логотип"',
+}
+
+
+def translate_theme(app: 'Sphinx', exception: Optional[Exception]) -> None:
+    """Перевести надписи темы, которые не проходят через каталоги переводов Sphinx."""
+    if exception is not None or app.builder.name not in ('html', 'dirhtml'):
+        return
+
+    for path in Path(app.outdir).rglob('*.html'):
+        if path.is_relative_to(Path(app.outdir) / 'api'):
+            continue
+
+        page = path.read_text(encoding='UTF-8')
+        head, separator, body = page.partition('<body')
+        for source, translation in THEME_TRANSLATIONS.items():
+            body = body.replace(source, translation)
+        path.write_text(f'{head}{separator}{body}', encoding='UTF-8')
+
+
+def add_api_to_sitemap(app: 'Sphinx', exception: Optional[Exception]) -> None:
+    """Добавить в sitemap справочник HTTP API: он лежит вне страниц Sphinx."""
+    sitemap = Path(app.outdir) / 'sitemap.xml'
+    if exception is not None or not sitemap.exists():
+        return
+
+    content = sitemap.read_text(encoding='UTF-8')
+    entry = f'<url><loc>{SITE_URL}api/</loc></url>'
+    sitemap.write_text(content.replace('</urlset>', f'{entry}</urlset>'), encoding='UTF-8')
+
+
 def scope_pygments_to_theme(app, exception) -> None:  # noqa: ANN001
     """Перезаписывает стили Pygments, чтобы обе палитры следовали переключателю темы."""
     if exception is not None or app.builder.name not in ('html', 'dirhtml'):
@@ -327,11 +524,17 @@ def scope_pygments_to_theme(app, exception) -> None:  # noqa: ANN001
         blocks.append('\n'.join(line for line in defs.splitlines() if not line.startswith(f'{selector} {{')))
 
     (Path(app.outdir) / '_static' / 'pygments.css').write_text('\n'.join(blocks), encoding='UTF-8')
+    (Path(app.outdir) / '_static' / 'pygments_dark.css').write_text('', encoding='UTF-8')
 
 
 def setup(app) -> None:  # noqa: ANN001
     """Настройка Sphinx-приложения."""
+    app.connect('builder-inited', disable_search_index)
+    app.connect('doctree-resolved', simplify_for_markdown)
+    app.connect('html-page-context', add_page_metadata, priority=400)
     app.connect('build-finished', scope_pygments_to_theme)
+    app.connect('build-finished', translate_theme, priority=900)
+    app.connect('build-finished', add_api_to_sitemap, priority=900)
     app.connect('object-description-transform', inline_attribute_type)
     app.connect('autodoc-skip-member', autodoc_skip_member)
     app.connect('autodoc-process-signature', autodoc_process_signature)

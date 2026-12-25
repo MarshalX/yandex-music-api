@@ -1,0 +1,18 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Yandex Music API",
+  "description": "Неофициальная Python-библиотека для API Яндекс Музыки: треки, плейлисты, поиск, радио, загрузка и протокол Ynison. Синхронный и асинхронный клиент.",
+  "folders": ["docs/source", "examples"],
+  "excludeFolders": ["docs/source/_static", "docs/source/_extra", "docs/source/templates"],
+  "excludeFiles": ["llms-txt.md", "code_of_conduct.md", "licence.md", "security.md"],
+  "rules": [
+    "Установка: `pip install yandex-music`, импорт: `yandex_music`. Для ClientAsync нужен экстра `async`, для Ynison экстра `ynison`.",
+    "Синхронный клиент: `client = Client(token).init()`. Асинхронный: `client = await ClientAsync(token).init()`.",
+    "С ClientAsync у методов моделей суффикс `_async`: `await track.get_file_info_async()`.",
+    "Файл трека получайте через `track.get_file_info(quality='hq', codecs=['mp3']).download_info.download(path)`. Методы `track.download()` и `get_download_info()` работают через старый интерфейс API и могут вернуть заглушку вместо трека.",
+    "Методы возвращают dataclass-модели с полями в snake_case. Поле, которого нет в ответе, равно None.",
+    "Читайте токен из переменной окружения, не записывайте его в код.",
+    "Для радио используйте сессии `rotor_session_*`, а не устаревший `rotor_station_tracks`.",
+    "Текущий трек, управление плеером и свой плеер: модуль `yandex_music.ynison`."
+  ]
+}

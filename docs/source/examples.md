@@ -1,18 +1,28 @@
+---
+description: "Готовые программы на Python для Яндекс Музыки: консольное радио «Моя волна», пульт и плеер Ynison, поиск, чарт, плейлист дня, авторизация, прокси."
+seo_title: "Примеры программ для Яндекс Музыки на Python"
+---
+
 # Примеры
 
-В этом разделе есть небольшие примеры, чтобы показать, как выглядят скрипты,
-написанные с помощью `yandex-music-api`.
+Программы можно запускать как есть и брать за основу своих: они опубликованы под [лицензией CC0](https://github.com/MarshalX/yandex-music-api/blob/main/examples/LICENSE.txt). Если вы только начинаете, сначала прочитайте [Быстрый старт](readme.md). Короткие решения частых задач собраны в [рецептах](cookbook.md).
 
-Перед просмотром примеров обязательно прочитайте секцию "[Начало работы](https://github.com/MarshalX/yandex-music-api#%D0%B8%D0%B7%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%BE-%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%D0%B0%D0%BC)"
-в основном README файле. Там есть сниппеты, которые помогут разобраться.
-
-Все примеры лицензированы в соответствии с
-[Лицензией CC0](https://github.com/MarshalX/yandex-music-api/blob/master/examples/LICENSE.txt)
-и поэтому полностью предназначены для общественного достояния.
-Вы можете использовать их в качестве базы для своих собственных скриптов,
-не беспокоясь об авторских правах.
+| Пример | Что делает |
+|--------|------------|
+| [Радио «Моя волна»](examples.wave_radio.md) | Играет волну в консоли, отправляет обратную связь, умеет пропуск и лайки |
+| [Плеер Ynison](examples.ynison_player.md) | Делает компьютер устройством Яндекс Музыки, звук играет mpv |
+| [Пульт Ynison](examples.ynison_remote.md) | Показывает, что играет, и управляет активным устройством |
+| [Поиск](examples.search.md) | Выводит лучший результат и статистику найденного |
+| [Чарт](examples.chart.md) | Печатает чарт с изменением позиций |
+| [Альбом с треками](examples.get_album_with_tracks.md) | Получает альбом и список его треков |
+| [Лайки и дизлайки](examples.like_and_dislike.md) | Ставит и снимает отметки |
+| [Обновление плейлиста дня](examples.daily_playlist_updater.md) | Отмечает плейлист дня прослушанным |
+| [Авторизация по коду](examples.device_auth.md) | Получает токен через OAuth Device Flow |
+| [Прокси](examples.proxy.md) | Подключается через прокси |
 
 ```{toctree}
+:hidden:
+
 examples.wave_radio.md
 examples.ynison_remote.md
 examples.ynison_player.md
@@ -25,4 +35,4 @@ examples.proxy.md
 examples.search.md
 ```
 
-Больше примеров доступно в папке [examples](https://github.com/MarshalX/yandex-music-api/tree/main/examples)!
+Ещё больше примеров в папке [examples](https://github.com/MarshalX/yandex-music-api/tree/main/examples) репозитория.

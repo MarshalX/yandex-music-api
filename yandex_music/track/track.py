@@ -17,6 +17,7 @@ if TYPE_CHECKING:
         Cover,
         CoverDerivedColors,
         DownloadInfo,
+        FileDownloadInfo,
         FileInfo,
         LyricsInfo,
         Major,
@@ -30,6 +31,8 @@ if TYPE_CHECKING:
     from yandex_music.track.fade import Fade
     from yandex_music.track.smart_preview_params import SmartPreviewParams
     from yandex_music.utils.request_base import TimeoutType
+
+FILE_INFO_QUALITIES = {('mp3', 192): 'nq', ('mp3', 320): 'hq'}
 
 
 @model
@@ -434,6 +437,44 @@ class Track(YandexMusicModel):
                 return info
         return None
 
+    def _get_file_info_quality(self, codec: str, bitrate_in_kbps: int) -> Optional[str]:
+        if self.client is None or self.client.token is None or self.client.token == '':
+            return None
+
+        return FILE_INFO_QUALITIES.get((codec, bitrate_in_kbps))
+
+    def _get_download_source(
+        self, codec: str, bitrate_in_kbps: int, timeout: 'TimeoutType'
+    ) -> Union['DownloadInfo', 'FileDownloadInfo']:
+        quality = self._get_file_info_quality(codec, bitrate_in_kbps)
+        if quality is not None:
+            file_info = self.get_file_info(quality, [codec], timeout=timeout)
+            info = file_info.download_info if file_info is not None else None
+            if info is not None and (info.codec, info.bitrate) == (codec, bitrate_in_kbps):
+                return info
+        else:
+            legacy_info = self.get_specific_download_info(codec, bitrate_in_kbps, timeout)
+            if legacy_info is not None:
+                return legacy_info
+
+        raise InvalidBitrateError(f'Unavailable codec and bitrate: {codec}, {bitrate_in_kbps} kbps')
+
+    async def _get_download_source_async(
+        self, codec: str, bitrate_in_kbps: int, timeout: 'TimeoutType'
+    ) -> Union['DownloadInfo', 'FileDownloadInfo']:
+        quality = self._get_file_info_quality(codec, bitrate_in_kbps)
+        if quality is not None:
+            file_info = await self.get_file_info_async(quality, [codec], timeout=timeout)
+            info = file_info.download_info if file_info is not None else None
+            if info is not None and (info.codec, info.bitrate) == (codec, bitrate_in_kbps):
+                return info
+        else:
+            legacy_info = await self.get_specific_download_info_async(codec, bitrate_in_kbps, timeout)
+            if legacy_info is not None:
+                return legacy_info
+
+        raise InvalidBitrateError(f'Unavailable codec and bitrate: {codec}, {bitrate_in_kbps} kbps')
+
     def download(
         self, filename: str, codec: str = 'mp3', bitrate_in_kbps: int = 192, timeout: 'TimeoutType' = default_timeout
     ) -> None:
@@ -444,23 +485,23 @@ class Track(YandexMusicModel):
 
             Известные значения `bitrate_in_kbps`: `64`, `128`, `192`, `320`.
 
+            С токеном MP3 в 192 и 320 кбит/с загружается через :meth:`get_file_info`. В остальных случаях
+            используется :meth:`get_specific_download_info`.
+
         Args:
             filename (:obj:`str`): Путь для сохранения файла с названием и расширением.
-            codec (:obj:`str`, optional): Кодек из доступных в `self.download_info`.
-            bitrate_in_kbps (:obj:`int`, optional): Битрейт из доступных в `self.download_info` для данного кодека.
+            codec (:obj:`str`, optional): Кодек.
+            bitrate_in_kbps (:obj:`int`, optional): Битрейт в кбит/с.
             timeout (:obj:`int` | :obj:`float`, optional): Время ожидания ответа сервера в секундах для каждого
-                запроса загрузки (информация о загрузке, XML с прямой ссылкой, сам файл). Ограничивает ожидание
+                запроса загрузки (информация о загрузке, прямая ссылка, сам файл). Ограничивает ожидание
                 соединения и каждой порции данных, а не всю загрузку. По умолчанию используется значение клиента.
 
         Raises:
-            :class:`yandex_music.exceptions.InvalidBitrateError`: Если в `self.download_info` нет трека
-                с таким сочетанием кодека и битрейта.
+            :class:`yandex_music.exceptions.InvalidBitrateError`: Если у трека нет такого сочетания
+                кодека и битрейта.
         """
-        info = self.get_specific_download_info(codec, bitrate_in_kbps, timeout)
-        if info is not None:
-            info.download(filename, timeout)
-        else:
-            raise InvalidBitrateError(f'Unavailable codec and bitrate: {codec}, {bitrate_in_kbps} kbps')
+        info = self._get_download_source(codec, bitrate_in_kbps, timeout)
+        info.download(filename, timeout)
 
     async def download_async(
         self, filename: str, codec: str = 'mp3', bitrate_in_kbps: int = 192, timeout: 'TimeoutType' = default_timeout
@@ -472,23 +513,23 @@ class Track(YandexMusicModel):
 
             Известные значения `bitrate_in_kbps`: `64`, `128`, `192`, `320`.
 
+            С токеном MP3 в 192 и 320 кбит/с загружается через :meth:`get_file_info`. В остальных случаях
+            используется :meth:`get_specific_download_info`.
+
         Args:
             filename (:obj:`str`): Путь для сохранения файла с названием и расширением.
-            codec (:obj:`str`, optional): Кодек из доступных в `self.download_info`.
-            bitrate_in_kbps (:obj:`int`, optional): Битрейт из доступных в `self.download_info` для данного кодека.
+            codec (:obj:`str`, optional): Кодек.
+            bitrate_in_kbps (:obj:`int`, optional): Битрейт в кбит/с.
             timeout (:obj:`int` | :obj:`float`, optional): Время ожидания в секундах для каждого запроса загрузки
-                (информация о загрузке, XML с прямой ссылкой, сам файл). Ограничивает всё время запроса целиком,
+                (информация о загрузке, прямая ссылка, сам файл). Ограничивает всё время запроса целиком,
                 включая загрузку файла. По умолчанию используется значение клиента.
 
         Raises:
-            :class:`yandex_music.exceptions.InvalidBitrateError`: Если в `self.download_info` нет трека
-                с таким сочетанием кодека и битрейта.
+            :class:`yandex_music.exceptions.InvalidBitrateError`: Если у трека нет такого сочетания
+                кодека и битрейта.
         """
-        info = await self.get_specific_download_info_async(codec, bitrate_in_kbps, timeout)
-        if info is not None:
-            await info.download_async(filename, timeout)
-        else:
-            raise InvalidBitrateError(f'Unavailable codec and bitrate: {codec}, {bitrate_in_kbps} kbps')
+        info = await self._get_download_source_async(codec, bitrate_in_kbps, timeout)
+        await info.download_async(filename, timeout)
 
     def download_bytes(
         self, codec: str = 'mp3', bitrate_in_kbps: int = 192, timeout: 'TimeoutType' = default_timeout
@@ -500,25 +541,25 @@ class Track(YandexMusicModel):
 
             Известные значения `bitrate_in_kbps`: `64`, `128`, `192`, `320`.
 
+            С токеном MP3 в 192 и 320 кбит/с загружается через :meth:`get_file_info`. В остальных случаях
+            используется :meth:`get_specific_download_info`.
+
         Args:
-            codec (:obj:`str`, optional): Кодек из доступных в `self.download_info`.
-            bitrate_in_kbps (:obj:`int`, optional): Битрейт из доступных в `self.download_info` для данного кодека.
+            codec (:obj:`str`, optional): Кодек.
+            bitrate_in_kbps (:obj:`int`, optional): Битрейт в кбит/с.
             timeout (:obj:`int` | :obj:`float`, optional): Время ожидания ответа сервера в секундах для каждого
-                запроса загрузки (информация о загрузке, XML с прямой ссылкой, сам файл). Ограничивает ожидание
+                запроса загрузки (информация о загрузке, прямая ссылка, сам файл). Ограничивает ожидание
                 соединения и каждой порции данных, а не всю загрузку. По умолчанию используется значение клиента.
 
         Raises:
-            :class:`yandex_music.exceptions.InvalidBitrateError`: Если в `self.download_info` нет трека
-                с таким сочетанием кодека и битрейта.
+            :class:`yandex_music.exceptions.InvalidBitrateError`: Если у трека нет такого сочетания
+                кодека и битрейта.
 
         Returns:
             :obj:`bytes`: Трек в виде байтов.
         """
-        info = self.get_specific_download_info(codec, bitrate_in_kbps, timeout)
-        if info is not None:
-            return info.download_bytes(timeout)
-
-        raise InvalidBitrateError(f'Unavailable codec and bitrate: {codec}, {bitrate_in_kbps} kbps')
+        info = self._get_download_source(codec, bitrate_in_kbps, timeout)
+        return info.download_bytes(timeout)
 
     async def download_bytes_async(
         self, codec: str = 'mp3', bitrate_in_kbps: int = 192, timeout: 'TimeoutType' = default_timeout
@@ -530,25 +571,25 @@ class Track(YandexMusicModel):
 
             Известные значения `bitrate_in_kbps`: `64`, `128`, `192`, `320`.
 
+            С токеном MP3 в 192 и 320 кбит/с загружается через :meth:`get_file_info`. В остальных случаях
+            используется :meth:`get_specific_download_info`.
+
         Args:
-            codec (:obj:`str`, optional): Кодек из доступных в `self.download_info`.
-            bitrate_in_kbps (:obj:`int`, optional): Битрейт из доступных в `self.download_info` для данного кодека.
+            codec (:obj:`str`, optional): Кодек.
+            bitrate_in_kbps (:obj:`int`, optional): Битрейт в кбит/с.
             timeout (:obj:`int` | :obj:`float`, optional): Время ожидания в секундах для каждого запроса загрузки
-                (информация о загрузке, XML с прямой ссылкой, сам файл). Ограничивает всё время запроса целиком,
+                (информация о загрузке, прямая ссылка, сам файл). Ограничивает всё время запроса целиком,
                 включая загрузку файла. По умолчанию используется значение клиента.
 
         Raises:
-            :class:`yandex_music.exceptions.InvalidBitrateError`: Если в `self.download_info` нет трека
-                с таким сочетанием кодека и битрейта.
+            :class:`yandex_music.exceptions.InvalidBitrateError`: Если у трека нет такого сочетания
+                кодека и битрейта.
 
         Returns:
             :obj:`bytes`: Трек в виде байтов.
         """
-        info = await self.get_specific_download_info_async(codec, bitrate_in_kbps, timeout)
-        if info is not None:
-            return await info.download_bytes_async(timeout)
-
-        raise InvalidBitrateError(f'Unavailable codec and bitrate: {codec}, {bitrate_in_kbps} kbps')
+        info = await self._get_download_source_async(codec, bitrate_in_kbps, timeout)
+        return await info.download_bytes_async(timeout)
 
     def like(self, *args: Any, **kwargs: Any) -> bool:
         """Сокращение.
