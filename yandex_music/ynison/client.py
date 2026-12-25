@@ -67,7 +67,9 @@ def _close_connection(connection: _transport.SyncConnection) -> None:
     closer.join(timeout=_CLOSE_TIMEOUT)
 
     if closer.is_alive():
-        connection.socket.shutdown(socket.SHUT_RDWR)
+        with contextlib.suppress(OSError):
+            connection.socket.shutdown(socket.SHUT_RDWR)
+        connection.socket.close()
 
 
 def _open_connection(

@@ -483,8 +483,9 @@ class TestPlayers:
             patch.setattr(player.client, '_dump_payload', send)
             with pytest.raises(YnisonConnectionClosedError):
                 player.call('play_queue', Queue.from_items((QueueItem(id='a'),)))
+        connection_count = len(server._state_connections)
         server._state_connections[-1].close()
-        wait_until(lambda: player.client.connection_state is not ConnectionState.PASSIVE)
+        wait_until(lambda: len(server._state_connections) > connection_count)
         wait_until(lambda: player.client.connection_state is ConnectionState.PASSIVE)
         time.sleep(0.05)
 

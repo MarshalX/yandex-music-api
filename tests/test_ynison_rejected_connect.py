@@ -134,7 +134,13 @@ def test_player_recovers(
 
 
 def edit_offline(player: Driver, monkeypatch: pytest.MonkeyPatch, drop_connection: Callable[[], None]) -> None:
-    monkeypatch.setattr(_base, '_DEFAULT_BACKOFF_MS', [100])
+    get_delay = player.client._next_reconnect_delay
+    pauses = [0.5]
+
+    def get_delay_with_pause() -> float:
+        return get_delay() + (pauses.pop() if len(pauses) > 0 else 0)
+
+    monkeypatch.setattr(player.client, '_next_reconnect_delay', get_delay_with_pause)
     drop_connection()
     wait_until(lambda: player.client.connection_state is ConnectionState.CONNECTING)
     player.call('play_queue', Queue.from_items((QueueItem(id='x'), QueueItem(id='y'))))

@@ -3,6 +3,7 @@
 import asyncio
 import contextlib
 import inspect
+import time
 from typing import AsyncGenerator, Awaitable, Callable, Coroutine, Optional, Sequence, Set, TypeVar
 
 from typing_extensions import Self, override
@@ -48,6 +49,7 @@ AsyncStateListener = Callable[[ynison_state.PutYnisonStateResponse], Optional[Aw
 
 _SESSION_CLEANUP_TIMEOUT = 2.0
 _CLOSE_TIMEOUT = 1.0
+_DRAIN_INTERVAL = 0.01
 
 _PayloadT = TypeVar('_PayloadT')
 _ResultT = TypeVar('_ResultT')
@@ -62,7 +64,17 @@ async def _invoke_listener(listener: Callable[[_PayloadT], object], payload: _Pa
         logger.exception('Ynison: исключение в %s listener %r', kind, listener)
 
 
+async def _abort_stalled(transport: asyncio.WriteTransport) -> None:
+    deadline = time.monotonic() + _CLOSE_TIMEOUT
+    while transport.get_write_buffer_size() > 0 and not transport.is_closing():
+        if time.monotonic() > deadline:
+            transport.abort()
+            return
+        await asyncio.sleep(_DRAIN_INTERVAL)
+
+
 async def _close_connection(connection: _transport.AsyncConnection) -> None:
+    await _abort_stalled(connection.transport)
     closing = asyncio.ensure_future(connection.close())
     try:
         _ = await asyncio.wait({closing}, timeout=_CLOSE_TIMEOUT)
