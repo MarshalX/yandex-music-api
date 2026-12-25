@@ -1,10 +1,12 @@
 from typing import TYPE_CHECKING, Optional, Union
 
+from typing_extensions import override
+
 from yandex_music import YandexMusicModel
 from yandex_music.utils import model
 
 if TYPE_CHECKING:
-    from yandex_music import ClientType, SessionPlayable
+    from yandex_music import ClientType, JSONType, SessionPlayable
 
 
 @model
@@ -31,6 +33,9 @@ class SessionEvent(YandexMusicModel):
         track_id (:obj:`str`, optional): Уникальный идентификатор трека (`id` или `id:album_id`).
         total_played_seconds (:obj:`int` | :obj:`float`, optional): Сколько секунд трека было проиграно.
         playable (:obj:`yandex_music.SessionPlayable`, optional): Проигрываемый объект.
+        from_ (:obj:`str`, optional): Откуда начато воспроизведение. Передаётся с `radioStarted`.
+        track_length_seconds (:obj:`int` | :obj:`float`, optional): Длительность трека в секундах. Передаётся с
+            `trackFinished`.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -39,7 +44,30 @@ class SessionEvent(YandexMusicModel):
     track_id: Optional[str] = None
     total_played_seconds: Optional[Union[int, float]] = None
     playable: Optional['SessionPlayable'] = None
+    from_: Optional[str] = None
+    track_length_seconds: Optional[Union[int, float]] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:
         self._id_attrs = (self.type, self.timestamp, self.track_id, self.playable)
+
+    @override
+    def to_dict(self, for_request: bool = False) -> 'JSONType':
+        """Рекурсивная сериализация объекта.
+
+        Note:
+            Незаполненные `from_` и `track_length_seconds` в запрос не попадают.
+
+        Args:
+            for_request (:obj:`bool`): Перевести ли обратно все поля в camelCase и игнорировать зарезервированные слова.
+
+        Returns:
+            :obj:`dict`: Сериализованный в dict объект.
+        """
+        data = super().to_dict(for_request)
+        if not for_request or not isinstance(data, dict):
+            return data
+
+        optional_keys = ('from', 'trackLengthSeconds')
+
+        return {key: value for key, value in data.items() if value is not None or key not in optional_keys}
