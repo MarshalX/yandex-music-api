@@ -1,17 +1,21 @@
 """Тонкая обёртка над websockets для Ynison.
 
-Используются реализации `websockets.sync` и `websockets.asyncio` (websockets >= 13).
+Используются реализации `websockets.sync` и `websockets.asyncio` (websockets >= 13.1).
 Логика переподключения живёт в клиентах, а не здесь.
 """
 
 import inspect
+import logging
+import re
 import threading
 import time
 from typing import TYPE_CHECKING, Dict, List, Optional, Union
 
+from typing_extensions import override
 from websockets.asyncio.client import ClientConnection as AsyncClientConnection
 from websockets.asyncio.client import connect as _async_connect
 from websockets.exceptions import ConnectionClosed, InvalidHandshake, InvalidStatus, WebSocketException
+from websockets.frames import Opcode
 from websockets.protocol import State
 from websockets.sync.client import ClientConnection as SyncConnection
 from websockets.sync.client import connect as _sync_connect
@@ -46,9 +50,49 @@ _OPEN_TIMEOUT = 10.0
 _CLOSE_TIMEOUT = 0.1
 # Состояние с длинной очередью легко превышает дефолтный 1 МиБ websockets.
 _MAX_FRAME_SIZE = 64 * 1024 * 1024
+_HIDDEN = '<скрыто>'
+_SECRET_HEADER = re.compile(r'(authorization|sec-websocket-protocol)(\W+).*', re.IGNORECASE | re.DOTALL)
+_SECRET_NAME = b'ticket'
 
 # Встроенный keepalive у sync-клиента появился в websockets 15.0.
 SYNC_KEEPALIVE_SUPPORTED = 'ping_interval' in inspect.signature(_sync_connect).parameters
+
+
+class _SecretFilter(logging.Filter):
+    """Скрывает токен и ticket редиректора в отладочном журнале websockets."""
+
+    @override
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.msg = _describe_record(record)
+        record.args = None
+
+        return True
+
+
+def _describe_record(record: logging.LogRecord) -> str:
+    values = record.args if isinstance(record.args, tuple) else ()
+    if any(_has_secret(value) for value in values):
+        return f'{str(record.msg)[:1]} {_HIDDEN}'
+
+    return _SECRET_HEADER.sub(rf'\1\2{_HIDDEN}', record.getMessage())
+
+
+def _has_secret(value: object) -> bool:
+    data: object = getattr(value, 'data', None)
+    if not isinstance(data, (bytes, bytearray, memoryview)):
+        return False
+
+    return getattr(value, 'opcode', None) == Opcode.CONT or _SECRET_NAME in bytes(data).lower()
+
+
+def _make_logger() -> logging.Logger:
+    result = logging.getLogger('websockets.client.ynison')
+    result.addFilter(_SecretFilter())
+
+    return result
+
+
+_logger = _make_logger()
 
 
 def is_auth_failure(exc: BaseException) -> bool:
@@ -76,6 +120,7 @@ def open_sync(
             open_timeout=_OPEN_TIMEOUT,
             close_timeout=_CLOSE_TIMEOUT,
             max_size=_MAX_FRAME_SIZE,
+            logger=_logger,
             ping_interval=ping_interval,
             ping_timeout=ping_timeout,
         )
@@ -87,6 +132,7 @@ def open_sync(
             open_timeout=_OPEN_TIMEOUT,
             close_timeout=_CLOSE_TIMEOUT,
             max_size=_MAX_FRAME_SIZE,
+            logger=_logger,
         )
     # websockets >= 17.1 без контекстного менеджера выдаёт DeprecationWarning.
     # Закрытие остаётся за клиентом через close(); __enter__ возвращает само соединение.
@@ -111,6 +157,7 @@ async def open_async(
             open_timeout=_OPEN_TIMEOUT,
             close_timeout=_CLOSE_TIMEOUT,
             max_size=_MAX_FRAME_SIZE,
+            logger=_logger,
             ping_interval=ping_interval,
             ping_timeout=ping_timeout,
         )
@@ -122,6 +169,7 @@ async def open_async(
         open_timeout=_OPEN_TIMEOUT,
         close_timeout=_CLOSE_TIMEOUT,
         max_size=_MAX_FRAME_SIZE,
+        logger=_logger,
         ping_interval=ping_interval,
         ping_timeout=ping_timeout,
     )

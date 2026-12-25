@@ -6005,7 +6005,7 @@ requires-dist = [
     { name = "requests", extras = ["socks"] },
     { name = "typing-extensions", specifier = ">=4.4.0" },
     { name = "ujson", marker = "extra == 'ujson'" },
-    { name = "websockets", marker = "extra == 'ynison'", specifier = ">=13.0" },
+    { name = "websockets", marker = "extra == 'ynison'", specifier = ">=13.1" },
 ]
 provides-extras = ["async", "crypto", "orjson", "pydantic-core", "ujson", "ynison"]
 

@@ -56,9 +56,9 @@ ujson = [
     "ujson",
 ]
 ynison = [
-    # websockets.asyncio и websockets.sync с нужным API появились в 13.0;
+    # websockets.sync до 13.1 зависает, если сервер прислал фрейм сразу после handshake;
     # 13.1 это последняя версия с поддержкой Python 3.8
-    "websockets>=13.0",
+    "websockets>=13.1",
     "betterproto>=1.2.5,<3",
 ]
 
