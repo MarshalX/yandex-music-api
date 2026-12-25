@@ -66,6 +66,7 @@ ynison = [
 test = [
     "pytest",
     "pytest-cov",
+    "pytest-xdist",
     "coverage",
     "orjson",
     "pydantic-core",

@@ -26,7 +26,7 @@ jobs:
         run: uv sync --locked --all-extras --no-default-groups --group test
 
       - name: Test with pytest and generate coverage.
-        run: uv run --no-sync pytest -v --cov=yandex_music --cov-report=xml
+        run: uv run --no-sync pytest -v -n auto --dist worksteal --cov=yandex_music --cov-report=xml
 
       - name: Submit coverage.
         if: github.ref == 'refs/heads/main' && github.repository == 'MarshalX/yandex-music-api'
