@@ -2,11 +2,11 @@
 
 Объекты API Яндекс Музыки, возвращаемые методами клиента, представлены dataclass-моделями. Каждая модель наследуется от {class}`yandex_music.base.YandexMusicModel` и поддерживает:
 
-- `from_json(data, client)` — десериализация из JSON-ответа API.
-- `to_dict()` / `to_json()` — обратное преобразование.
+- `de_json(data, client)`: десериализация из JSON-ответа API.
+- `to_dict()` / `to_json()`: обратное преобразование.
 - Lazy-методы, обращающиеся к клиенту (например, `Track.download(...)` вызывает `Client.tracks_download_info(...)` с `track.id`).
 
-Модели сгруппированы по доменам. Базовые конструкции (`YandexMusicModel`, `YandexMusicObject`, JSON-типы) — на странице {doc}`Базовые классы <yandex_music.base>`.
+Модели сгруппированы по доменам. Базовые конструкции (`YandexMusicModel`, `YandexMusicObject`, JSON-типы) описаны на странице {doc}`Базовые классы <yandex_music.base>`.
 
 ## Каталог
 
@@ -75,6 +75,42 @@
 
       Главный экран: блоки, чарты, промо, рекомендации.
 
+   .. grid-item-card:: :octicon:`book;1em;sd-mr-1` Каталог
+      :link: yandex_music.catalogue
+      :link-type: doc
+
+      Каталоги книг, подкастов и детского раздела, книжная полка, чарт подкастов.
+
+   .. grid-item-card:: :octicon:`sync;1em;sd-mr-1` Колесо
+      :link: yandex_music.wheel
+      :link-type: doc
+
+      Колесо рекомендаций и обратная связь по нему.
+
+   .. grid-item-card:: :octicon:`trophy;1em;sd-mr-1` Итоги
+      :link: yandex_music.recap
+      :link-type: doc
+
+      Итоги прослушивания в виде слайдов.
+
+   .. grid-item-card:: :octicon:`megaphone;1em;sd-mr-1` Продвижение
+      :link: yandex_music.promo
+      :link-type: doc
+
+      Рекламное продвижение альбомов.
+
+   .. grid-item-card:: :octicon:`info;1em;sd-mr-1` Информеры
+      :link: yandex_music.informer
+      :link-type: doc
+
+      Информеры плеера: концерты, сборы и обычные сообщения.
+
+   .. grid-item-card:: :octicon:`comment;1em;sd-mr-1` Карточки со словами
+      :link: yandex_music.words
+      :link-type: doc
+
+      Карточки со словами о треках и их оценки.
+
    .. grid-item-card:: :octicon:`rss;1em;sd-mr-1` Лента
       :link: yandex_music.feed
       :link-type: doc
@@ -99,6 +135,24 @@
       :link-type: doc
 
       Персональная волна и связанные сущности.
+
+   .. grid-item-card:: :octicon:`people;1em;sd-mr-1` Комнаты
+      :link: yandex_music.wave_room
+      :link-type: doc
+
+      Комнаты для совместного прослушивания волны.
+
+   .. grid-item-card:: :octicon:`location;1em;sd-mr-1` Эфирное радио
+      :link: yandex_music.radio_region
+      :link-type: doc
+
+      Регионы эфирного радио.
+
+   .. grid-item-card:: :octicon:`checklist;1em;sd-mr-1` Выбор исполнителей
+      :link: yandex_music.wizard
+      :link-type: doc
+
+      Любимые исполнители для настройки рекомендаций.
 ```
 
 ## Пользователь и аккаунт
@@ -180,6 +234,12 @@
 
       Концерты и связанные сущности.
 
+   .. grid-item-card:: :octicon:`device-mobile;1em;sd-mr-1` Динамические страницы
+      :link: yandex_music.dynamic_page
+      :link-type: doc
+
+      Экраны, триггеры, заставка и коммуникации.
+
    .. grid-item-card:: :octicon:`info;1em;sd-mr-1` Доп. информация
       :link: yandex_music.supplement
       :link-type: doc
@@ -215,6 +275,24 @@
       :link-type: doc
 
       Обёртка над разными типами трейлеров.
+
+   .. grid-item-card:: :octicon:`sync;1em;sd-mr-1` Коллекция
+      :link: yandex_music.library
+      :link-type: doc
+
+      Состав коллекции пользователя и её синхронизация.
+
+   .. grid-item-card:: :octicon:`history;1em;sd-mr-1` Позиции прослушивания
+      :link: yandex_music.stream_progress
+      :link-type: doc
+
+      Позиции прослушивания подкастов и книг.
+
+   .. grid-item-card:: :octicon:`upload;1em;sd-mr-1` Собственные треки
+      :link: yandex_music.ugc
+      :link-type: doc
+
+      Загрузка собственных треков.
 ```
 
 ## Прочее
@@ -228,6 +306,18 @@
       :link-type: doc
 
       Дисклеймеры контента.
+
+   .. grid-item-card:: :octicon:`list-unordered;1em;sd-mr-1` Справочник дисклеймеров
+      :link: yandex_music.disclaimer_info
+      :link-type: doc
+
+      Описания дисклеймеров из справочника.
+
+   .. grid-item-card:: :octicon:`link;1em;sd-mr-1` Подробности дисклеймера
+      :link: yandex_music.disclaimer_details
+      :link-type: doc
+
+      Ссылка на подробности дисклеймера.
 
    .. grid-item-card:: :octicon:`device-camera-video;1em;sd-mr-1` Видео
       :link: yandex_music.video

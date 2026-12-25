@@ -221,6 +221,7 @@ class TestPlayer:
         requests = [item.update_full_state for item in server.requests if 'updateFullState' in item.to_dict()]
 
         assert requests[-1].is_currently_active
+        wait_until(lambda: len(handler.calls) > 0)
         assert handler.calls == [('load', '1001', 0, False)]
 
     def test_activity_taken_during_disconnect(
@@ -246,7 +247,7 @@ class TestPlayer:
             state.player_state.player_queue = queue
         shared.is_muted = False
 
-        wait_until(lambda: len(handler.calls) > 0 and handler.calls[-1][:2] == ('load', 'other'))
+        wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', 'other')])
         wait_until(lambda: len(errors) == 1)
         assert isinstance(errors[0], YnisonConflictError)
 
@@ -266,7 +267,7 @@ class TestPlayer:
         server.wait_for(lambda: shared.get_device(CLIENT_DEVICE_ID).volume_info.volume > 0.8)
 
         assert active.client.playback_state.queue.current_index == 2
-        wait_until(lambda: len(handler.calls) > 0 and handler.calls[-1][:2] == ('load', '1002'))
+        wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', '1002')])
 
     def test_volume_echo(
         self, active: Driver, handler: BlockingHandler, server: FakeYnisonServer, shared: SharedState
@@ -308,7 +309,7 @@ class TestPlayer:
     def test_release(self, active: Driver, handler: BlockingHandler, shared: SharedState) -> None:
         active.call('release')
         wait_until(lambda: active.client.connection_state is ConnectionState.PASSIVE)
-        wait_until(lambda: handler.calls[-1] == ('stop',))
+        wait_until(lambda: handler.calls[-1:] == [('stop',)])
 
         assert shared.state.player_state.status.paused
 
@@ -329,7 +330,7 @@ class TestPlayer:
             wait_until(lambda: active.client._session._loading is None)
             active.call('report_finished')
             expected = ('load', f'wave-{index}', 0, False)
-            wait_until(lambda expected=expected: handler.calls[-1] == expected)
+            wait_until(lambda expected=expected: handler.calls[-1:] == [expected])
 
     def test_failed_extension_ends_wave(self, active: Driver, handler: BlockingHandler, shared: SharedState) -> None:
         errors: List[YnisonError] = []

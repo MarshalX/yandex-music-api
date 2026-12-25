@@ -477,7 +477,7 @@ class TestClientV2:
         command = v2.PlayerCommand(play_item=v2.PlayItemCommand(index=20), expected_revision=revision)
         shared.forward(server, command)
 
-        wait_until(lambda: handler.calls[-1][:2] == ('load', window[20]))
+        wait_until(lambda: [call[:2] for call in handler.calls[-1:]] == [('load', window[20])])
 
     def test_command_to_other_device(self, player: Driver, server: FakeYnisonServerV2, shared: SharedStateV2) -> None:
         shared.state.active_device_id = PLAYER_DEVICE_ID
