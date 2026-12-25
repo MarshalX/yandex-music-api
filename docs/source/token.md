@@ -1,14 +1,19 @@
+---
+description: "Как получить токен Яндекс Музыки для API: вход по коду из Python (OAuth Device Flow), через браузер и другие способы."
+seo_title: "Как получить токен Яндекс Музыки для API"
+---
+
 # Получение токена
 
 ## Через библиотеку (OAuth Device Flow)
 
 Библиотека умеет получать OAuth-токен сама через OAuth Device Flow.
-Метод **блокирующий** — он ждёт, пока вы подтвердите вход на странице Яндекса,
+Метод **блокирующий**: он ждёт, пока вы подтвердите вход на странице Яндекса,
 и возвращает объект `OAuthToken` с полями `access_token`, `refresh_token`,
 `expires_in`, `token_type`.
 
 ```{important}
-Хранение токена — ответственность вызывающего кода. Библиотека не сохраняет
+Библиотека не сохраняет
 токен на диск и не обновляет его по истечении `expires_in`. Сохраните
 `access_token` (например, в файл или переменную окружения) и передавайте
 его в конструктор `Client` / `ClientAsync` при следующих запусках.
@@ -73,9 +78,9 @@ asyncio.run(main())
 
 ## Через браузер (implicit OAuth)
 
-Если Device Flow по каким-то причинам не подходит, токен можно получить прямо из браузера — без библиотеки и без сторонних инструментов.
+Если Device Flow по каким-то причинам не подходит, токен можно получить прямо из браузера, без библиотеки и без сторонних инструментов.
 
-1. _(Опционально)_ Откройте DevTools во вкладке **Network** и включите троттлинг — страница `music.yandex.ru` редиректит очень быстро, и без замедления сети вы не успеете скопировать адресную строку. Инструкции: [Chrome](https://www.browserstack.com/guide/how-to-perform-network-throttling-in-chrome), [Firefox](https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/throttling/index.html).
+1. _(Опционально)_ Откройте DevTools во вкладке **Network** и включите троттлинг: страница `music.yandex.ru` редиректит очень быстро, и без замедления сети вы не успеете скопировать адресную строку. Инструкции: [Chrome](https://www.browserstack.com/guide/how-to-perform-network-throttling-in-chrome), [Firefox](https://firefox-source-docs.mozilla.org/devtools-user/network_monitor/throttling/index.html).
 2. Откройте ссылку <https://oauth.yandex.ru/authorize?response_type=token&client_id=23cabbbdc6cd418abb4b39c32c41195d>.
 3. При необходимости авторизуйтесь и выдайте доступ приложению.
 4. Браузер перенаправит вас на адрес вида:
@@ -85,7 +90,7 @@ asyncio.run(main())
    ```
 
    Скопируйте URL до того, как сработает повторный редирект.
-5. Токен — это значение параметра `access_token` в URL.
+5. Токен это значение параметра `access_token` в URL.
 
 ## Альтернативные способы
 

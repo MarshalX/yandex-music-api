@@ -1,10 +1,14 @@
+---
+description: "Модели ответов API Яндекс Музыки: трек, альбом, исполнитель, плейлист, радио, Ynison. Типизированные dataclass с описанием полей."
+---
+
 # Модели
 
 Объекты API Яндекс Музыки, возвращаемые методами клиента, представлены dataclass-моделями. Каждая модель наследуется от {class}`yandex_music.base.YandexMusicModel` и поддерживает:
 
 - `de_json(data, client)`: десериализация из JSON-ответа API.
 - `to_dict()` / `to_json()`: обратное преобразование.
-- Lazy-методы, обращающиеся к клиенту (например, `Track.download(...)` вызывает `Client.tracks_download_info(...)` с `track.id`).
+- Lazy-методы, обращающиеся к клиенту (например, `Track.get_file_info(...)` вызывает `Client.tracks_file_info(...)` с `track.id`).
 
 Модели сгруппированы по доменам. Базовые конструкции (`YandexMusicModel`, `YandexMusicObject`, JSON-типы) описаны на странице {doc}`Базовые классы <yandex_music.base>`.
 

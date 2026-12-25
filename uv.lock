@@ -2973,7 +2973,7 @@ wheels = [
 
 [[package]]
 name = "myst-parser"
-version = "5.0.0"
+version = "5.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
@@ -2983,9 +2983,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/33/fa/7b45eef11b7971f0beb29d27b7bfe0d747d063aa29e170d9edd004733c8a/myst_parser-5.0.0.tar.gz", hash = "sha256:f6f231452c56e8baa662cc352c548158f6a16fcbd6e3800fc594978002b94f3a", size = 98535, upload-time = "2026-01-15T09:08:18.036Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/21/dc/603751677fff302f34396e206b610f556a59d7fe58b9a2145f54e96b48e8/myst_parser-5.1.0.tar.gz", hash = "sha256:ab69322dc6719dcc7f296479dbb70181b66df6ed315064f92dbc85c0e1bf2f02", size = 101182, upload-time = "2026-05-13T09:38:19.361Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d3/ac/686789b9145413f1a61878c407210e41bfdb097976864e0913078b24098c/myst_parser-5.0.0-py3-none-any.whl", hash = "sha256:ab31e516024918296e169139072b81592336f2fef55b8986aa31c9f04b5f7211", size = 84533, upload-time = "2026-01-15T09:08:16.788Z" },
+    { url = "https://files.pythonhosted.org/packages/09/dc/f3dfb7488b770f3f67e6545085bf2abea5172e88f57b8ad25ef860ca704c/myst_parser-5.1.0-py3-none-any.whl", hash = "sha256:9c91c52b3cdb4d94a6506e4fab4e2f296c7623a0da0dcbe6de1565c3dad67a8a", size = 85817, upload-time = "2026-05-13T09:38:17.904Z" },
 ]
 
 [[package]]
@@ -4782,14 +4782,28 @@ wheels = [
 
 [[package]]
 name = "sphinx-docsearch"
-version = "0.3.0"
+version = "0.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a5/05/5ac17452f431536ca7810745e6368232744ea24f7b255e13846e085d69a5/sphinx_docsearch-0.3.0.tar.gz", hash = "sha256:24e131a6cd1c7f3bb28080576a31f767c7bb8d84a9dc947de1fa1ed7aaf69e70", size = 246351, upload-time = "2026-01-20T08:26:14.646Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/96/d9/9d98b370123d7da50e0297c971dc1f968c6dc360c21318e0fe9180a2f5d6/sphinx_docsearch-0.3.1.tar.gz", hash = "sha256:b7c7f1a3ebab20964ca0fa611d16a563ade5fee69182193fc5afb755d06bddf6", size = 141588, upload-time = "2026-07-31T10:50:56.409Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/c5/5914fb7e854180bde310117c227e986b1491933c3061bd063594c51d5d17/sphinx_docsearch-0.3.0-py3-none-any.whl", hash = "sha256:fa7abbdfcf5f65c529bb49be0e663fb4687982fa0f32d614e2ad1687f6a65d23", size = 141598, upload-time = "2026-01-20T08:26:13.121Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/e2/77848ba0f0a524e623f7c46413b7adb709a9953a22d0f6e5cd709fadc40e/sphinx_docsearch-0.3.1-py3-none-any.whl", hash = "sha256:3f982fdf9c1d78b9fc618a887c74a6a0e57db2130c74def4b99e5274b0bb274c", size = 144283, upload-time = "2026-07-31T10:50:55.171Z" },
+]
+
+[[package]]
+name = "sphinx-favicon"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "imagesize" },
+    { name = "requests", version = "2.34.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "sphinx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/2c/26/e7ca2321e6286d6ed6a2e824a0ee35ae660ec9a45a4719e33a627ce9e4d2/sphinx_favicon-1.1.0.tar.gz", hash = "sha256:6f65939fc2a6ac4259c88b09169f0b72681cd4c03dd1d0cf91c57a1fa314e50b", size = 8744, upload-time = "2026-02-12T20:55:41.294Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c8/99/c85bc52d785557abddc4d8fdacfbcbda56fb3e715f76b9675fb9c2018aa5/sphinx_favicon-1.1.0-py3-none-any.whl", hash = "sha256:3ca71506fbb4d9a30bddc60a29e3fb8854f3e237ad95abad5a5c15f857d987b2", size = 7241, upload-time = "2026-02-12T20:55:40.312Z" },
 ]
 
 [[package]]
@@ -4802,6 +4816,34 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/03/fd/de1685b6dab173dff31da24e0d3b29f02873fc24a1cdbb7678721ddc8581/sphinx_last_updated_by_git-0.3.8.tar.gz", hash = "sha256:c145011f4609d841805b69a9300099fc02fed8f5bb9e5bcef77d97aea97b7761", size = 10785, upload-time = "2024-08-11T07:15:54.601Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e1/fb/e496f16fa11fbe2dbdd0b5e306ede153dfed050aae4766fc89d500720dc7/sphinx_last_updated_by_git-0.3.8-py3-none-any.whl", hash = "sha256:6382c8285ac1f222483a58569b78c0371af5e55f7fbf9c01e5e8a72d6fdfa499", size = 8580, upload-time = "2024-08-11T07:15:53.244Z" },
+]
+
+[[package]]
+name = "sphinx-llm"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "markdown-it-py" },
+    { name = "sphinx" },
+    { name = "sphinx-markdown-builder" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9b/2b/2529cb0b1acb85489167904649387ea7b17e3172ac3286fc0c8af2887bc5/sphinx_llm-1.1.0.tar.gz", hash = "sha256:5f3b41c0d7888c75a6fe9f92b1a965c50ee233eaf38673c0ef3501072599c617", size = 408770, upload-time = "2026-09-21T10:15:26.81Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cb/06/8db70029d13ae3b5ef4dabd7496e15941f0f700b9e2f1fb77859bef97263/sphinx_llm-1.1.0-py3-none-any.whl", hash = "sha256:40cfadbfeb4483f4fd5b6c1c0b1a48152847f30febfa94fc413bbbe09c137953", size = 85878, upload-time = "2026-09-21T10:15:25.627Z" },
+]
+
+[[package]]
+name = "sphinx-markdown-builder"
+version = "0.6.11"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "docutils" },
+    { name = "sphinx" },
+    { name = "tabulate" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ad/13/102d7134743120db25e636ffb57a30818e95a416583dca83aadac9c5dd87/sphinx_markdown_builder-0.6.11.tar.gz", hash = "sha256:ba3bf33e0e42ff30ae686ac73957a95e6d045790dcfbaca012dd8ae01794e577", size = 24020, upload-time = "2026-08-16T06:51:38.158Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c9/71/06b415631c2e494c80546073b46013d1715dceb3abe30bd63b34b4e7d9ca/sphinx_markdown_builder-0.6.11-py3-none-any.whl", hash = "sha256:acfb94d6ee66c7a47da0ca0420578fa16f115812af25b8fd21755d5909aacf51", size = 18088, upload-time = "2026-08-16T06:51:36.81Z" },
 ]
 
 [[package]]
@@ -4818,15 +4860,15 @@ wheels = [
 
 [[package]]
 name = "sphinxawesome-theme"
-version = "6.0.2"
+version = "6.0.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "sphinx" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3c/15/96d7b46d987d9894d5fc69328f05596f6c9ca3a8cafc28ea73a250ba4c1c/sphinxawesome_theme-6.0.2.tar.gz", hash = "sha256:984c1a107584eb6a913ba4c2e4c74b23212fbffeee9ef60688810b46823ade25", size = 344034, upload-time = "2026-04-16T04:40:30.533Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/9a/3f/ba7f8dc2837c0ac362127c6cd491578c23ac4d4e8cc6a37726531be29256/sphinxawesome_theme-6.0.5.tar.gz", hash = "sha256:ed3d82b7f0e30e3d6f38f5245d89775e9472a80a45ffd73d6a0a4b9d05ac5736", size = 343775, upload-time = "2026-06-15T15:09:36.094Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/17/d4/6bcc860549d4894fc30c79be0224f60ee190e37bdcb59a715c247358bbe6/sphinxawesome_theme-6.0.2-py3-none-any.whl", hash = "sha256:a35dcabe3b0906aff270e1d18948f93040769e76551a2eb26cf26b29e06d1e51", size = 377296, upload-time = "2026-04-16T04:40:28.88Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/5c/31521b6a35410cdced12af394b715387537a262bdd1bcf08b2a34a9a4df9/sphinxawesome_theme-6.0.5-py3-none-any.whl", hash = "sha256:c18e60b06f164f181e3ef7540a4a237f1cf4e82d8909a964e5c65e6e8293f51c", size = 376755, upload-time = "2026-06-15T15:09:34.523Z" },
 ]
 
 [[package]]
@@ -4900,6 +4942,15 @@ name = "stringcase"
 version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f3/1f/1241aa3d66e8dc1612427b17885f5fcd9c9ee3079fc0d28e9a3aeeb36fa3/stringcase-1.2.0.tar.gz", hash = "sha256:48a06980661908efe8d9d34eab2b6c13aefa2163b3ced26972902e3bdfd87008", size = 2958, upload-time = "2017-08-06T01:40:57.021Z" }
+
+[[package]]
+name = "tabulate"
+version = "0.10.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/46/58/8c37dea7bbf769b20d58e7ace7e5edfe65b849442b00ffcdd56be88697c6/tabulate-0.10.0.tar.gz", hash = "sha256:e2cfde8f79420f6deeffdeda9aaec3b6bc5abce947655d17ac662b126e48a60d", size = 91754, upload-time = "2026-03-04T18:55:34.402Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/99/55/db07de81b5c630da5cbf5c7df646580ca26dfaefa593667fc6f2fe016d2e/tabulate-0.10.0-py3-none-any.whl", hash = "sha256:f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3", size = 39814, upload-time = "2026-03-04T18:55:31.284Z" },
+]
 
 [[package]]
 name = "tokenize-rt"
@@ -6005,6 +6056,8 @@ dev = [
     { name = "sphinx", marker = "python_full_version >= '3.12'" },
     { name = "sphinx-design", marker = "python_full_version >= '3.12'" },
     { name = "sphinx-docsearch", marker = "python_full_version >= '3.12'" },
+    { name = "sphinx-favicon", marker = "python_full_version >= '3.12'" },
+    { name = "sphinx-llm", marker = "python_full_version >= '3.12'" },
     { name = "sphinx-sitemap", marker = "python_full_version >= '3.12'" },
     { name = "sphinxawesome-theme", marker = "python_full_version >= '3.12'" },
     { name = "sphinxext-opengraph", marker = "python_full_version >= '3.12'" },
@@ -6024,6 +6077,8 @@ docs = [
     { name = "sphinx", marker = "python_full_version >= '3.12'" },
     { name = "sphinx-design", marker = "python_full_version >= '3.12'" },
     { name = "sphinx-docsearch", marker = "python_full_version >= '3.12'" },
+    { name = "sphinx-favicon", marker = "python_full_version >= '3.12'" },
+    { name = "sphinx-llm", marker = "python_full_version >= '3.12'" },
     { name = "sphinx-sitemap", marker = "python_full_version >= '3.12'" },
     { name = "sphinxawesome-theme", marker = "python_full_version >= '3.12'" },
     { name = "sphinxext-opengraph", marker = "python_full_version >= '3.12'" },
@@ -6088,7 +6143,7 @@ codegen = [
 dev = [
     { name = "betterproto", extras = ["compiler"], specifier = ">=1.2.5,<3" },
     { name = "coverage" },
-    { name = "myst-parser", marker = "python_full_version >= '3.12'", specifier = "==5.0.0" },
+    { name = "myst-parser", marker = "python_full_version >= '3.12'", specifier = "==5.1.0" },
     { name = "orjson" },
     { name = "pydantic-core" },
     { name = "pyrefly", specifier = "==1.3.2" },
@@ -6098,9 +6153,11 @@ dev = [
     { name = "ruff", specifier = "==0.16.10" },
     { name = "sphinx", marker = "python_full_version >= '3.12'", specifier = "==9.1.0" },
     { name = "sphinx-design", marker = "python_full_version >= '3.12'", specifier = "==0.7.0" },
-    { name = "sphinx-docsearch", marker = "python_full_version >= '3.12'", specifier = "==0.3.0" },
+    { name = "sphinx-docsearch", marker = "python_full_version >= '3.12'", specifier = "==0.3.1" },
+    { name = "sphinx-favicon", marker = "python_full_version >= '3.12'", specifier = "==1.1.0" },
+    { name = "sphinx-llm", marker = "python_full_version >= '3.12'", specifier = "==1.1.0" },
     { name = "sphinx-sitemap", marker = "python_full_version >= '3.12'", specifier = "==2.9.0" },
-    { name = "sphinxawesome-theme", marker = "python_full_version >= '3.12'", specifier = "==6.0.2" },
+    { name = "sphinxawesome-theme", marker = "python_full_version >= '3.12'", specifier = "==6.0.5" },
     { name = "sphinxext-opengraph", marker = "python_full_version >= '3.12'", specifier = "==0.13.0" },
     { name = "types-aiofiles" },
     { name = "types-requests" },
@@ -6108,12 +6165,14 @@ dev = [
     { name = "unasync" },
 ]
 docs = [
-    { name = "myst-parser", marker = "python_full_version >= '3.12'", specifier = "==5.0.0" },
+    { name = "myst-parser", marker = "python_full_version >= '3.12'", specifier = "==5.1.0" },
     { name = "sphinx", marker = "python_full_version >= '3.12'", specifier = "==9.1.0" },
     { name = "sphinx-design", marker = "python_full_version >= '3.12'", specifier = "==0.7.0" },
-    { name = "sphinx-docsearch", marker = "python_full_version >= '3.12'", specifier = "==0.3.0" },
+    { name = "sphinx-docsearch", marker = "python_full_version >= '3.12'", specifier = "==0.3.1" },
+    { name = "sphinx-favicon", marker = "python_full_version >= '3.12'", specifier = "==1.1.0" },
+    { name = "sphinx-llm", marker = "python_full_version >= '3.12'", specifier = "==1.1.0" },
     { name = "sphinx-sitemap", marker = "python_full_version >= '3.12'", specifier = "==2.9.0" },
-    { name = "sphinxawesome-theme", marker = "python_full_version >= '3.12'", specifier = "==6.0.2" },
+    { name = "sphinxawesome-theme", marker = "python_full_version >= '3.12'", specifier = "==6.0.5" },
     { name = "sphinxext-opengraph", marker = "python_full_version >= '3.12'", specifier = "==0.13.0" },
 ]
 lint = [
