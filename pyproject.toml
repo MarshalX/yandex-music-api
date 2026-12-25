@@ -145,12 +145,20 @@ python-platform = "all"
 strict-callable-subtyping = true
 infer-with-first-use = false
 permissive-ignores = false
-search-path = [".", "examples/radio_example"]
-project-includes = ["yandex_music", "tests", "examples", "docs/generate_client_docs.py", "docs/generate_openapi.py", "generate_sync_version.py", "generate_camel_case_aliases.py", "release_guard.py"]
+search-path = [".", "docs", "examples/radio_example"]
+project-includes = ["yandex_music", "tests", "examples", "docs/generate_client_docs.py", "docs/generate_openapi.py", "docs/openapi_generator", "generate_sync_version.py", "generate_camel_case_aliases.py", "release_guard.py"]
 
 [[tool.pyrefly.sub-config]]
 matches = "docs/generate_openapi.py"
 errors = { explicit-any = false }
+
+[[tool.pyrefly.sub-config]]
+matches = "docs/openapi_generator/*"
+errors = { explicit-any = false, unknown-argument-type = false, unknown-variable-type = false }
+
+[[tool.pyrefly.sub-config]]
+matches = "tests/test_openapi_spec.py"
+errors = { explicit-any = false, no-any-return-implicit = false, unknown-argument-type = false, unknown-variable-type = false }
 
 [[tool.pyrefly.sub-config]]
 matches = "yandex_music/base.py"
@@ -260,6 +268,7 @@ ignore = [
 "docs/source/conf.py" = ["INP001"]
 "docs/generate_client_docs.py" = ["INP001", "T201"]
 "docs/generate_openapi.py" = ["INP001", "T201"]
+"docs/openapi_generator/*.py" = ["PLR0911"] # type dispatch
 "examples/*.py" = ["T201", "S311", "ERA001", "INP001", "S106", "BLE001", "S603", "ANN", "D"]
 
 [tool.ruff.lint.flake8-quotes]
