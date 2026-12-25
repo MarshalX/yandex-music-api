@@ -32865,6 +32865,10 @@
           "cutoutCover": {
             "$ref": "#/components/schemas/Cover",
             "description": "Вырезанная обложка."
+          },
+          "contentRestrictions": {
+            "$ref": "#/components/schemas/ContentRestrictions",
+            "description": "Ограничения контента."
           }
         },
         "required": [

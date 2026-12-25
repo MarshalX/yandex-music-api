@@ -1,12 +1,46 @@
 """Операции изменения плейлиста."""
 
 from enum import Enum
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional, Sequence, Union
 
+from yandex_music import TrackId, TrackShort
+from yandex_music.exceptions import IdMissingError
 from yandex_music.utils.json_backend import JsonBackend, get_default_json_backend
 
 TrackIdData = Dict[str, Union[str, int]]
+TrackIdSource = Union[TrackIdData, TrackId, TrackShort, str]
 OperationData = Dict[str, Union[str, int, List[TrackIdData]]]
+
+
+def _get_album_id(track: TrackShort) -> Union[str, int]:
+    if track.album_id is not None and track.album_id != '':
+        return track.album_id
+
+    if track.track is not None and len(track.track.albums) > 0 and track.track.albums[0].id is not None:
+        return track.track.albums[0].id
+
+    raise IdMissingError('Album ID is required')
+
+
+def _to_track_id_data(track: TrackIdSource) -> TrackIdData:
+    if isinstance(track, str):
+        track_id, _, album_id = track.partition(':')
+        if track_id == '' or album_id == '':
+            raise IdMissingError(f'Expected track ID in format "id:album_id", got "{track}"')
+
+        return {'id': track_id, 'albumId': album_id}
+
+    if isinstance(track, TrackId):
+        track_number = track.track_id if track.track_id is not None and track.track_id != 0 else track.id
+        if track_number is None or track.album_id is None:
+            raise IdMissingError('Both track ID and album ID are required')
+
+        return {'id': track_number, 'albumId': track.album_id}
+
+    if isinstance(track, TrackShort):
+        return {'id': track.id, 'albumId': _get_album_id(track)}
+
+    return {'id': track['id'], 'albumId': track['album_id']}
 
 
 class Operation(Enum):
@@ -25,6 +59,8 @@ class Difference:
 
     Note:
         Результатом является перечень (массив) операций, которые будут применены к плейлисту.
+
+        Индексы во всех операциях считаются по исходному плейлисту: предыдущие операции их не сдвигают.
 
         Конечной разницей (набором операций) является JSON, который будет отправлен в теле запроса.
 
@@ -66,31 +102,35 @@ class Difference:
         self.operations.append(operation)
         return self
 
-    def add_insert(self, at: int, tracks: Union[TrackIdData, List[TrackIdData]]) -> 'Difference':
+    def add_insert(self, at: int, tracks: Union[TrackIdSource, Sequence[TrackIdSource]]) -> 'Difference':
         """Добавление операции вставки.
 
         Note:
-            В `tracks` передаётся словарь с двумя ключами: `id`, `album_id`. Это нужно для формирования операции.
+            Трек передаётся как словарь с ключами `id` и `album_id`, как :obj:`yandex_music.TrackId`,
+            как :obj:`yandex_music.TrackShort` или как строка `id:album_id`.
+
+            Повторная вставка с тем же `at` дополняет прежнюю операцию: треки идут в порядке добавления.
 
         Args:
             at (:obj:`int`): Индекс для вставки.
-            tracks (:obj:`dict` | :obj:`list: из :obj:`dict`): Словарь уникальными идентификаторами треков.
+            tracks (:obj:`dict` | :obj:`yandex_music.TrackId` | :obj:`str` | :obj:`list`): Трек или список треков.
 
         Returns:
             :obj:`yandex_music.utils.difference.Difference`: Набор операций над плейлистом.
+
+        Raises:
+            :class:`yandex_music.exceptions.IdMissingError`: Если в строке, в :obj:`yandex_music.TrackId`
+                или в :obj:`yandex_music.TrackShort` нет ID трека или альбома.
         """
-        # TODO(MarshalX): принимать TrackId, а так же строку и сплитить её по ":".
-        #  При отсутствии album_id кидать исключение.
-        #  https://github.com/MarshalX/yandex-music-api/issues/558
-        if not isinstance(tracks, list):
-            tracks = [tracks]
+        sources = tracks if isinstance(tracks, Sequence) and not isinstance(tracks, str) else [tracks]
+        operation_tracks = [_to_track_id_data(track) for track in sources]
+        for existing in self.operations:
+            existing_tracks = existing.get('tracks')
+            if existing.get('at') == at and isinstance(existing_tracks, list):
+                existing_tracks.extend(operation_tracks)
+                return self
 
-        operation_tracks: List[TrackIdData] = []
         operation: OperationData = {'op': Operation.INSERT.value, 'at': at, 'tracks': operation_tracks}
-
-        # TODO(MarshalX): replace to normal TrackId object
-        #  https://github.com/MarshalX/yandex-music-api/issues/558
-        operation_tracks.extend({'id': track['id'], 'albumId': track['album_id']} for track in tracks)
 
         self.operations.append(operation)
         return self

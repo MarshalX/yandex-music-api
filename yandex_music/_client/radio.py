@@ -404,7 +404,8 @@ class RadioMixin(ClientBase):
 
             Доступные значения для `diversity`: `favorite`, `popular`, `discover`, `default`.
 
-            Доступные значения для `language`: `not-russian`, `russian`, `any`.
+            Доступные значения для `language`: `not-russian`, `russian`, `any`, `without-words`. По умолчанию
+            выбирается `not-russian`, а не `any`, как у новой станции.
 
             Доступные значения для `type_`: `rotor`, `generative`.
 
