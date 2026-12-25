@@ -96,7 +96,10 @@
 - В документации описаны свой плеер Ynison, управление очередью, потоковая загрузка и новые разделы моделей ([#781](https://github.com/MarshalX/yandex-music-api/pull/781)).
 - README и документация переработаны: добавлены рецепты, страницы о загрузке треков и настройке клиента, волна в своём плеере ([#783](https://github.com/MarshalX/yandex-music-api/pull/783)).
 - Документация для ИИ-агентов: `llms.txt`, Markdown-копия каждой страницы, кнопки для ChatGPT и Claude ([#783](https://github.com/MarshalX/yandex-music-api/pull/783)).
-- Справочник OpenAPI: 297 методов на 289 эндпоинтах и 489 схем моделей ([#781](https://github.com/MarshalX/yandex-music-api/pull/781)).
+- Справочник OpenAPI: 299 методов на 291 эндпоинте и 517 схем ([#781](https://github.com/MarshalX/yandex-music-api/pull/781), [#785](https://github.com/MarshalX/yandex-music-api/pull/785)):
+    - Генератор переписан: типы параметров и тел запросов стали точными, указаны обязательные поля, `null` и схемы ответов.
+    - Параметры пути теперь в camelCase. Это важно, если вы генерируете свой клиент по спецификации.
+    - В примерах кода показаны необязательные аргументы, обновлена страница справочника.
 - Внутренние модули больше не попадают в документацию ([#759](https://github.com/MarshalX/yandex-music-api/pull/759)).
 - Тесты в CI запускаются параллельно через `pytest-xdist` ([#778](https://github.com/MarshalX/yandex-music-api/pull/778)).
 
