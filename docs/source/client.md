@@ -248,6 +248,12 @@ client = Client().init()
 
       ``wheel``, ``wheel_feedbacks``
 
+   .. grid-item-card:: Выбор любимых исполнителей
+      :link: yandex_music._client.wizard
+      :link-type: doc
+
+      ``wizard_close``, ``wizard_finish``, ``wizard_initial_artists``, ``wizard_like``, ``wizard_similar_artists``, ``wizard_similar_artists_by_tap``, ``wizard_status``, ``wizard_unlike``
+
    .. grid-item-card:: Карточки со словами
       :link: yandex_music._client.words
       :link-type: doc
@@ -297,5 +303,6 @@ client = Client().init()
    yandex_music._client.wave
    yandex_music._client.wave_rooms
    yandex_music._client.wheel
+   yandex_music._client.wizard
    yandex_music._client.words
 ```

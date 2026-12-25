@@ -272,6 +272,12 @@ await full_track.download()
 
       ``wheel``, ``wheel_feedbacks``
 
+   .. grid-item-card:: Выбор любимых исполнителей
+      :link: yandex_music._client_async.wizard
+      :link-type: doc
+
+      ``wizard_close``, ``wizard_finish``, ``wizard_initial_artists``, ``wizard_like``, ``wizard_similar_artists``, ``wizard_similar_artists_by_tap``, ``wizard_status``, ``wizard_unlike``
+
    .. grid-item-card:: Карточки со словами
       :link: yandex_music._client_async.words
       :link-type: doc
@@ -321,5 +327,6 @@ await full_track.download()
    yandex_music._client_async.wave
    yandex_music._client_async.wave_rooms
    yandex_music._client_async.wheel
+   yandex_music._client_async.wizard
    yandex_music._client_async.words
 ```

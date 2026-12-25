@@ -275,7 +275,15 @@ from .wave.collection_wave_data import CollectionWaveData
 from .wave.collection_wave_item import CollectionWaveItem
 from .wave.collection_waves import CollectionWaves
 
+from .wizard.wizard_status import WizardStatus
+from .wizard.wizard_coordinate import WizardCoordinate
+from .wizard.wizard_artist import WizardArtist
+from .wizard.wizard_selected_artist import WizardSelectedArtist
 from .wizard.wizard_genre import WizardGenre
+from .wizard.wizard_progress import WizardProgress
+from .wizard.wizard_initial_artists import WizardInitialArtists
+from .wizard.wizard_similar_artists import WizardSimilarArtists
+from .wizard.wizard_likes import WizardLikes
 
 from .radio_region.radio_region import RadioRegion
 from .radio_region.radio_regions import RadioRegions
@@ -999,7 +1007,15 @@ __all__ = [
     'WheelItem',
     'WheelItemData',
     'WheelResumeFrom',
+    'WizardArtist',
+    'WizardCoordinate',
     'WizardGenre',
+    'WizardInitialArtists',
+    'WizardLikes',
+    'WizardProgress',
+    'WizardSelectedArtist',
+    'WizardSimilarArtists',
+    'WizardStatus',
     'WordsActionPayload',
     'WordsActionPayloadData',
     'WordsAnalyticPayload',
