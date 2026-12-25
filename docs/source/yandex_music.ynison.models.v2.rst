@@ -1,0 +1,92 @@
+Модели Ynison v2
+================
+
+.. automodule:: yandex_music.ynison.models.v2
+
+Содержимое
+----------
+
+.. toctree::
+   :maxdepth: 4
+
+   yandex_music.ynison.models.v2.active_device_command
+   yandex_music.ynison.models.v2.active_device_update
+   yandex_music.ynison.models.v2.activity_interception_type
+   yandex_music.ynison.models.v2.add_tracks_to_queue_command
+   yandex_music.ynison.models.v2.album
+   yandex_music.ynison.models.v2.album_type
+   yandex_music.ynison.models.v2.analytics_context
+   yandex_music.ynison.models.v2.api_version
+   yandex_music.ynison.models.v2.artist
+   yandex_music.ynison.models.v2.connect_command
+   yandex_music.ynison.models.v2.connection_type
+   yandex_music.ynison.models.v2.device
+   yandex_music.ynison.models.v2.device_capabilities
+   yandex_music.ynison.models.v2.device_info
+   yandex_music.ynison.models.v2.device_snapshot
+   yandex_music.ynison.models.v2.device_states_update
+   yandex_music.ynison.models.v2.device_type
+   yandex_music.ynison.models.v2.device_volume
+   yandex_music.ynison.models.v2.empty_queue
+   yandex_music.ynison.models.v2.entity_context
+   yandex_music.ynison.models.v2.fallback_playable_meta
+   yandex_music.ynison.models.v2.fm_radio_queue
+   yandex_music.ynison.models.v2.full_state
+   yandex_music.ynison.models.v2.generative_queue
+   yandex_music.ynison.models.v2.infinite_playable
+   yandex_music.ynison.models.v2.message
+   yandex_music.ynison.models.v2.move_playable_in_queue_command
+   yandex_music.ynison.models.v2.next_command
+   yandex_music.ynison.models.v2.pause_command
+   yandex_music.ynison.models.v2.perform_playback_request_command
+   yandex_music.ynison.models.v2.phonoteka_source
+   yandex_music.ynison.models.v2.phonoteka_start_options
+   yandex_music.ynison.models.v2.play_album_request
+   yandex_music.ynison.models.v2.play_artist_request
+   yandex_music.ynison.models.v2.play_command
+   yandex_music.ynison.models.v2.play_fm_radio_request
+   yandex_music.ynison.models.v2.play_generative_request
+   yandex_music.ynison.models.v2.play_item_command
+   yandex_music.ynison.models.v2.play_playlist_request
+   yandex_music.ynison.models.v2.play_video_clips_request
+   yandex_music.ynison.models.v2.play_wave_request
+   yandex_music.ynison.models.v2.player_command
+   yandex_music.ynison.models.v2.player_options
+   yandex_music.ynison.models.v2.player_queue
+   yandex_music.ynison.models.v2.player_state
+   yandex_music.ynison.models.v2.player_state_command
+   yandex_music.ynison.models.v2.player_state_snapshot
+   yandex_music.ynison.models.v2.player_state_version
+   yandex_music.ynison.models.v2.playing_status
+   yandex_music.ynison.models.v2.playlist
+   yandex_music.ynison.models.v2.prev_command
+   yandex_music.ynison.models.v2.put_ynison_state_request
+   yandex_music.ynison.models.v2.put_ynison_state_response
+   yandex_music.ynison.models.v2.recommendation_type
+   yandex_music.ynison.models.v2.remove_playable_from_queue_command
+   yandex_music.ynison.models.v2.repeat_mode
+   yandex_music.ynison.models.v2.seek_command
+   yandex_music.ynison.models.v2.session
+   yandex_music.ynison.models.v2.session_params_command
+   yandex_music.ynison.models.v2.set_playback_speed_command
+   yandex_music.ynison.models.v2.set_repeat_mode_command
+   yandex_music.ynison.models.v2.set_shuffle_mode_command
+   yandex_music.ynison.models.v2.shuffle
+   yandex_music.ynison.models.v2.shuffle_mode
+   yandex_music.ynison.models.v2.source_track
+   yandex_music.ynison.models.v2.source_type
+   yandex_music.ynison.models.v2.start_from_index
+   yandex_music.ynison.models.v2.start_from_last_playable
+   yandex_music.ynison.models.v2.start_from_recommended_track
+   yandex_music.ynison.models.v2.track
+   yandex_music.ynison.models.v2.track_playable
+   yandex_music.ynison.models.v2.track_source
+   yandex_music.ynison.models.v2.track_source_with_key
+   yandex_music.ynison.models.v2.video_clip_playable
+   yandex_music.ynison.models.v2.video_clip_source
+   yandex_music.ynison.models.v2.video_clip_source_with_key
+   yandex_music.ynison.models.v2.video_wave_queue
+   yandex_music.ynison.models.v2.volume_command
+   yandex_music.ynison.models.v2.wave_queue
+   yandex_music.ynison.models.v2.wave_session
+   yandex_music.ynison.models.v2.wave_source
