@@ -15,6 +15,7 @@
 ```{toctree}
 examples.wave_radio.md
 examples.ynison_remote.md
+examples.ynison_player.md
 examples.chart.md
 examples.daily_playlist_updater.md
 examples.device_auth.md
