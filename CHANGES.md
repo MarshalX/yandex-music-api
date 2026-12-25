@@ -43,6 +43,7 @@
 
 **Незначительные изменения и/или исправления**
 
+- `Track.download`, `download_bytes` и их асинхронные версии с токеном загружают MP3 в 192 и 320 кбит/с через `get-file-info`. Старый метод API некоторым аккаунтам отдаёт короткую заглушку вместо трека. Без токена и для AAC загрузка работает по-прежнему ([#784](https://github.com/MarshalX/yandex-music-api/pull/784)).
 - Клиент Ynison больше не перестаёт получать обновления из-за незнакомого значения перечисления или кадра, который не удалось разобрать: такой кадр пропускается и передаётся в `on_error`. Незнакомые поля сохраняются и возвращаются серверу ([#760](https://github.com/MarshalX/yandex-music-api/pull/760)).
 - Добавлены новые поля сообщений Ynison ([#760](https://github.com/MarshalX/yandex-music-api/pull/760)):
     - `PlayerQueueQueueWaveQueueEntityOptionsAlbumId`: `album_type`.
@@ -83,6 +84,7 @@
 - `client.request.get` возвращает массив из корня ответа, раньше возвращал `None` ([#761](https://github.com/MarshalX/yandex-music-api/pull/761)).
 - Текст `InvalidBitrateError` изменился, класс прежний ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
 - `Difference.add_insert` выбрасывает `IdMissingError`, если номер трека или альбома неизвестен ([#780](https://github.com/MarshalX/yandex-music-api/pull/780)).
+- `Track.download` и `download_bytes` при загрузке MP3 с токеном больше не заполняют `Track.download_info`. Если нужен список вариантов, вызовите `get_download_info` ([#784](https://github.com/MarshalX/yandex-music-api/pull/784)).
 - Загрузка через `FileDownloadInfo` без единой ссылки завершается `YandexMusicError` до запроса ([#762](https://github.com/MarshalX/yandex-music-api/pull/762)).
 - Незнакомое строковое значение перечисления Ynison даёт `UnknownEnumValue` вместо `ValueError`, а `to_dict` сообщений включает незнакомые поля. Поле неверного типа вызывает `TypeError` ([#760](https://github.com/MarshalX/yandex-music-api/pull/760)).
 - После ошибки перебалансировки клиент Ynison сам подключается заново, раньше соединение оставалось открытым. Число попыток ограничивает `max_reconnect_attempts` ([#777](https://github.com/MarshalX/yandex-music-api/pull/777)).
@@ -92,6 +94,8 @@
 **Ведение проекта**
 
 - В документации описаны свой плеер Ynison, управление очередью, потоковая загрузка и новые разделы моделей ([#781](https://github.com/MarshalX/yandex-music-api/pull/781)).
+- README и документация переработаны: добавлены рецепты, страницы о загрузке треков и настройке клиента, волна в своём плеере ([#783](https://github.com/MarshalX/yandex-music-api/pull/783)).
+- Документация для ИИ-агентов: `llms.txt`, Markdown-копия каждой страницы, кнопки для ChatGPT и Claude ([#783](https://github.com/MarshalX/yandex-music-api/pull/783)).
 - Справочник OpenAPI: 297 методов на 289 эндпоинтах и 489 схем моделей ([#781](https://github.com/MarshalX/yandex-music-api/pull/781)).
 - Внутренние модули больше не попадают в документацию ([#759](https://github.com/MarshalX/yandex-music-api/pull/759)).
 - Тесты в CI запускаются параллельно через `pytest-xdist` ([#778](https://github.com/MarshalX/yandex-music-api/pull/778)).
