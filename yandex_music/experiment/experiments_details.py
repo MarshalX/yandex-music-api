@@ -15,15 +15,15 @@ class ExperimentsDetails(YandexMusicModel):
     """Класс, представляющий детальные значения экспериментальных функций аккаунта.
 
     Note:
-        API возвращает словарь, где ключи — названия экспериментов (например,
-        ``AliceTest`` или ``3dsRubilnik``), а значения — объекты
+        API возвращает словарь, где ключи это названия экспериментов (например,
+        ``AliceTest`` или ``3dsRubilnik``), а значения это объекты
         :class:`yandex_music.ExperimentDetail` с названием выбранной группы и её
         параметрами. Набор экспериментов заранее неизвестен и может меняться от
         запроса к запросу, поэтому хранится в :attr:`experiments`.
 
     Attributes:
         experiments (:obj:`dict` из :obj:`str` в :obj:`yandex_music.ExperimentDetail`):
-            Словарь экспериментов, ключ — название эксперимента.
+            Словарь экспериментов, ключ: название эксперимента.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 

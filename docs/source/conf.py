@@ -77,7 +77,7 @@ if DOCSEARCH_APP_ID and DOCSEARCH_API_KEY and DOCSEARCH_INDEX_NAME:
     )
 else:
     print(  # noqa: T201
-        '[conf.py] DocSearch env vars missing — built-in Sphinx search will be used',
+        '[conf.py] DocSearch env vars missing, built-in Sphinx search will be used',
         file=sys.stderr,
     )
 
@@ -138,7 +138,7 @@ ogp_enable_meta_description = True
 # autodoc options
 autodoc_default_options = {
     'members': True,
-    # show-inheritance намеренно убран — Bases: шумит на каждой модели
+    # show-inheritance намеренно убран: Bases шумит на каждой модели
 }
 autodoc_member_order = 'bysource'
 autodoc_typehints = 'none'
@@ -280,7 +280,7 @@ def autodoc_skip_member(_app, what, name, _obj, skip, _options) -> bool:  # noqa
 
 
 def autodoc_process_signature(_app, what, _name, _obj, _options, signature, return_annotation):  # noqa: ANN001 ANN201
-    """Скрыть сигнатуру dataclass-классов — поля и так перечислены ниже."""
+    """Скрыть сигнатуру dataclass-классов: поля и так перечислены ниже."""
     if what == 'class' and signature is not None:
         return ('', return_annotation)
     return None

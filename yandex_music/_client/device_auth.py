@@ -51,11 +51,11 @@ class DeviceAuthMixin(ClientBase):
 
         Args:
             device_id (:obj:`str`, optional): Идентификатор устройства.
-                По умолчанию — случайная строка из 10 символов.
+                По умолчанию случайная строка из 10 символов.
             device_name (:obj:`str`, optional): Человекочитаемое имя устройства.
-                По умолчанию — ``YandexMusicAPI``.
+                По умолчанию ``YandexMusicAPI``.
             client_id (:obj:`str`, optional): OAuth client_id.
-                По умолчанию — встроенный client_id Android-приложения Яндекс.Музыки.
+                По умолчанию встроенный client_id Android-приложения Яндекс.Музыки.
 
         Returns:
             :obj:`yandex_music.DeviceCode`: Код устройства.
@@ -143,13 +143,13 @@ class DeviceAuthMixin(ClientBase):
 
         Args:
             on_code (:obj:`Callable`): Обязательный коллбек. Вызывается сразу после
-                получения :class:`yandex_music.DeviceCode` — чтобы вызывающий код мог
+                получения :class:`yandex_music.DeviceCode`, чтобы вызывающий код мог
                 показать пользователю ``user_code`` и ``verification_url``.
                 В асинхронном клиенте допустимо передать корутину.
             poll_interval (:obj:`float`, optional): Интервал опроса токена в секундах.
-                По умолчанию — ``code.interval``, рекомендованный сервером.
+                По умолчанию ``code.interval``, рекомендованный сервером.
             timeout (:obj:`float`, optional): Общий таймаут ожидания в секундах.
-                По умолчанию — ``code.expires_in``, возвращённый сервером.
+                По умолчанию ``code.expires_in``, возвращённый сервером.
             should_cancel (:obj:`Callable`, optional): Коллбек без аргументов, проверяемый
                 на каждой итерации. Если вернёт ``True``, метод бросит
                 :class:`yandex_music.exceptions.DeviceAuthError`.
