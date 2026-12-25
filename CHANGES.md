@@ -242,7 +242,7 @@
 **Переломные изменения**
 
 - Прекращена поддержка `Python 3.7`.
-- Асинхронные зависимости (`aiohttp`, `aiofiles`) вынесены в опциональный экстра — теперь устанавливаются через `pip install yandex-music[async]`. Синхронный клиент работает без них.
+- Асинхронные зависимости (`aiohttp`, `aiofiles`) вынесены в опциональный экстра и теперь устанавливаются через `pip install yandex-music[async]`. Синхронный клиент работает без них.
 - Модель `Label` перемещена из подпакета `yandex_music.album` в новый подпакет `yandex_music.label` и расширена полями `description`, `description_formatted`, `image`, `links`, `type`. Публичный импорт `from yandex_music import Label` продолжает работать; сломаются только прямые импорты из подмодуля `yandex_music.album.label`.
 
 **Крупные изменения**
