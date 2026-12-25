@@ -358,6 +358,7 @@ def test_wheel_feedbacks() -> None:
                 }
             ]
         },
+        allow_empty=True,
     )
 
 
@@ -396,5 +397,7 @@ def test_wheel_partial_feedback() -> None:
 
     assert asyncio.run(client.wheel_feedbacks([WheelFeedback('fake-wheel-id', item=WheelFeedbackItem('WAVE'))])) is True
     post.assert_awaited_once_with(
-        f'{BASE}/wheel/feedbacks', json={'feedbacks': [{'wheelId': 'fake-wheel-id', 'item': {'type': 'WAVE'}}]}
+        f'{BASE}/wheel/feedbacks',
+        json={'feedbacks': [{'wheelId': 'fake-wheel-id', 'item': {'type': 'WAVE'}}]},
+        allow_empty=True,
     )

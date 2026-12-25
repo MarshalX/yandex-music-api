@@ -97,7 +97,7 @@ class WheelMixin(ClientBase):
 
         body: Dict[str, Any] = {'feedbacks': [_feedback_body(feedback) for feedback in feedbacks]}
 
-        _ = await self._request.post(url, json=body, **kwargs)
+        _ = await self._request.post(url, json=body, allow_empty=True, **kwargs)
 
         return True
 
