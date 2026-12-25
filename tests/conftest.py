@@ -183,6 +183,7 @@ from yandex_music import (
     LandingItem,
     LandingItemData,
     LandingItems,
+    LandingItemStyle,
     LandingItemsWeb,
     LandingItemsWebMeta,
     LibraryIds,
@@ -288,7 +289,9 @@ from yandex_music import (
     Promotion,
     PromotionPreview,
     PromoUtm,
+    Q2vSuggestion,
     Q2vSuggestionFeedback,
+    Q2vSuggestions,
     RadioRegion,
     RadioRegions,
     RadioUserRegion,
@@ -359,12 +362,40 @@ from yandex_music import (
     SimilarEntityData,
     SimilarEntityItem,
     Skeleton,
+    SkeletonArtistLink,
+    SkeletonArtistPick,
+    SkeletonArtistRelease,
+    SkeletonBanner,
     SkeletonBlock,
     SkeletonBlockData,
+    SkeletonCollection,
+    SkeletonCollectionCard,
+    SkeletonConcertMap,
+    SkeletonConcertPlace,
+    SkeletonConcerts,
+    SkeletonContentTab,
+    SkeletonContentTabs,
+    SkeletonInStyle,
+    SkeletonInStyleTab,
+    SkeletonLikesAndHistory,
+    SkeletonMetroStation,
+    SkeletonNewReleases,
+    SkeletonOpenPlaylist,
+    SkeletonPlaylistSummary,
+    SkeletonPromotion,
+    SkeletonPromotions,
+    SkeletonRelease,
     SkeletonShowCondition,
     SkeletonSource,
+    SkeletonSpecial,
+    SkeletonSpecialTheme,
     SkeletonTab,
+    SkeletonUnknownBlock,
     SkeletonViewAllAction,
+    SkeletonWave,
+    SkeletonWaves,
+    SkeletonWavesTab,
+    SkeletonWavesTabs,
     SmartPreviewParams,
     SpecialHeader,
     SpecialHeaderButton,
@@ -598,6 +629,7 @@ from . import (
     TestLandingItem,
     TestLandingItemData,
     TestLandingItems,
+    TestLandingItemStyle,
     TestLandingItemsWebMeta,
     TestLibraryIds,
     TestLicenceTextPart,
@@ -677,7 +709,9 @@ from . import (
     TestPromoPlaybackParams,
     TestPromotion,
     TestPromoUtm,
+    TestQ2vSuggestion,
     TestQ2vSuggestionFeedback,
+    TestQ2vSuggestions,
     TestR128,
     TestRadioRegion,
     TestRatings,
@@ -741,12 +775,28 @@ from . import (
     TestSimilarArtistItem,
     TestSimilarEntityItem,
     TestSkeleton,
+    TestSkeletonArtistRelease,
+    TestSkeletonBanner,
     TestSkeletonBlock,
     TestSkeletonBlockData,
+    TestSkeletonCollectionCard,
+    TestSkeletonConcertMap,
+    TestSkeletonConcertPlace,
+    TestSkeletonContentTab,
+    TestSkeletonInStyleTab,
+    TestSkeletonMetroStation,
+    TestSkeletonPlaylistSummary,
+    TestSkeletonPromotion,
+    TestSkeletonRelease,
     TestSkeletonShowCondition,
     TestSkeletonSource,
+    TestSkeletonSpecial,
+    TestSkeletonSpecialTheme,
     TestSkeletonTab,
+    TestSkeletonUnknownBlock,
     TestSkeletonViewAllAction,
+    TestSkeletonWave,
+    TestSkeletonWavesTab,
     TestSmartPreviewParams,
     TestSpecialHeader,
     TestSpecialHeaderButton,
@@ -4827,6 +4877,11 @@ def landing_item_data(
     playlist: Playlist,
     skeleton_view_all_action: SkeletonViewAllAction,
     track: Track,
+    clip: Clip,
+    wave: Wave,
+    wave_agent: WaveAgent,
+    wave_room: WaveRoom,
+    landing_item_style: LandingItemStyle,
 ) -> LandingItemData:
     return LandingItemData(
         id=TestLandingItemData.id,
@@ -4845,14 +4900,32 @@ def landing_item_data(
         trailer=album_trailer_status,
         action=skeleton_view_all_action,
         covers=[cover],
+        clip=clip,
+        wave=wave,
+        agent=wave_agent,
+        room=wave_room,
+        cover=cover,
+        style=landing_item_style,
+        view_all_action=skeleton_view_all_action,
+        notify=TestLandingItemData.notify,
+        id_for_from=TestLandingItemData.id_for_from,
+        generated_playlist_type=TestLandingItemData.generated_playlist_type,
+        release_date=TestLandingItemData.release_date,
+        presave_date=TestLandingItemData.presave_date,
+        milliseconds_until_release=TestLandingItemData.milliseconds_until_release,
     )
 
 
 @pytest.fixture(scope='session')
-def landing_item(landing_item_data: LandingItemData) -> LandingItem:
+def landing_item(landing_item_data: LandingItemData, landing_item_style: LandingItemStyle) -> LandingItem:
     return LandingItem(
         type=TestLandingItem.type,
         data=landing_item_data,
+        style=landing_item_style,
+        title=TestLandingItem.title,
+        station_id=TestLandingItem.station_id,
+        image_url=TestLandingItem.image_url,
+        like_timestamp=TestLandingItem.like_timestamp,
     )
 
 
@@ -5951,4 +6024,297 @@ def words_action_payload(words_action_payload_data: WordsActionPayloadData) -> W
     return WordsActionPayload(
         type=TestWordsActionPayload.type,
         data=words_action_payload_data,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_release(
+    album: Album, artist: Artist, cover: Cover, album_trailer_status: AlbumTrailerStatus
+) -> SkeletonRelease:
+    return SkeletonRelease(
+        album=album,
+        artists=[artist],
+        cover=cover,
+        release_date=TestSkeletonRelease.release_date,
+        trailer=album_trailer_status,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_new_releases(skeleton_release: SkeletonRelease) -> SkeletonNewReleases:
+    return SkeletonNewReleases(
+        new_releases=[skeleton_release],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_artist_release(skeleton_release: SkeletonRelease) -> SkeletonArtistRelease:
+    return SkeletonArtistRelease(
+        release=skeleton_release,
+        presaved=TestSkeletonArtistRelease.presaved,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_concerts(concert_feed_item_data: ConcertFeedItemData) -> SkeletonConcerts:
+    return SkeletonConcerts(
+        concerts=[concert_feed_item_data],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_promotion(skeleton_view_all_action: SkeletonViewAllAction) -> SkeletonPromotion:
+    return SkeletonPromotion(
+        feature_id=TestSkeletonPromotion.feature_id,
+        heading=TestSkeletonPromotion.heading,
+        title=TestSkeletonPromotion.title,
+        subtitle=TestSkeletonPromotion.subtitle,
+        image_url=TestSkeletonPromotion.image_url,
+        adv_disclaimer=TestSkeletonPromotion.adv_disclaimer,
+        action=skeleton_view_all_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_promotions(skeleton_promotion: SkeletonPromotion) -> SkeletonPromotions:
+    return SkeletonPromotions(
+        promotions=[skeleton_promotion],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_playlist_summary() -> SkeletonPlaylistSummary:
+    return SkeletonPlaylistSummary(
+        count=TestSkeletonPlaylistSummary.count,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_open_playlist(
+    playlist: Playlist, track: Track, cover: Cover, skeleton_playlist_summary: SkeletonPlaylistSummary
+) -> SkeletonOpenPlaylist:
+    return SkeletonOpenPlaylist(
+        playlist=playlist,
+        tracks=[track],
+        cover=cover,
+        summary=skeleton_playlist_summary,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_artist_pick(playlist: Playlist, artist: Artist) -> SkeletonArtistPick:
+    return SkeletonArtistPick(
+        playlist=playlist,
+        artists=[artist],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_collection_card(cover: Cover) -> SkeletonCollectionCard:
+    return SkeletonCollectionCard(
+        title=TestSkeletonCollectionCard.title,
+        count=TestSkeletonCollectionCard.count,
+        playlist_uuid=TestSkeletonCollectionCard.playlist_uuid,
+        cover=cover,
+        track_covers=[cover],
+        subtitle_elements=TestSkeletonCollectionCard.subtitle_elements,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_likes_and_history(skeleton_collection_card: SkeletonCollectionCard) -> SkeletonLikesAndHistory:
+    return SkeletonLikesAndHistory(
+        favorites=skeleton_collection_card,
+        history=skeleton_collection_card,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_wave(wave_colors: WaveColors, wave_agent: WaveAgent, wave: Wave) -> SkeletonWave:
+    return SkeletonWave(
+        title=TestSkeletonWave.title,
+        header=TestSkeletonWave.header,
+        station_id=TestSkeletonWave.station_id,
+        seeds=TestSkeletonWave.seeds,
+        animation_url=TestSkeletonWave.animation_url,
+        background_image_url=TestSkeletonWave.background_image_url,
+        compact_image_url=TestSkeletonWave.compact_image_url,
+        colors=wave_colors,
+        agent=wave_agent,
+        wave=wave,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_waves(skeleton_wave: SkeletonWave) -> SkeletonWaves:
+    return SkeletonWaves(
+        items=[skeleton_wave],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_waves_tab(skeleton_wave: SkeletonWave) -> SkeletonWavesTab:
+    return SkeletonWavesTab(
+        id=TestSkeletonWavesTab.id,
+        title=TestSkeletonWavesTab.title,
+        items=[skeleton_wave],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_waves_tabs(skeleton_waves_tab: SkeletonWavesTab) -> SkeletonWavesTabs:
+    return SkeletonWavesTabs(
+        waves=[skeleton_waves_tab],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_in_style_tab(cover: Cover, skeleton_release: SkeletonRelease) -> SkeletonInStyleTab:
+    return SkeletonInStyleTab(
+        id=TestSkeletonInStyleTab.id,
+        title=TestSkeletonInStyleTab.title,
+        cover=cover,
+        items=[skeleton_release],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_in_style(skeleton_in_style_tab: SkeletonInStyleTab) -> SkeletonInStyle:
+    return SkeletonInStyle(
+        in_style_tabs=[skeleton_in_style_tab],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_content_tab(landing_item: LandingItem) -> SkeletonContentTab:
+    return SkeletonContentTab(
+        id=TestSkeletonContentTab.id,
+        type=TestSkeletonContentTab.type,
+        title=TestSkeletonContentTab.title,
+        subtitle=TestSkeletonContentTab.subtitle,
+        covers=TestSkeletonContentTab.covers,
+        items=[landing_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_content_tabs(skeleton_content_tab: SkeletonContentTab) -> SkeletonContentTabs:
+    return SkeletonContentTabs(
+        tabs=[skeleton_content_tab],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_collection(landing_item: LandingItem) -> SkeletonCollection:
+    return SkeletonCollection(
+        liked_albums=[landing_item],
+        liked_artists=[landing_item],
+        liked_playlists=[landing_item],
+        created_playlists=[landing_item],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_special_theme() -> SkeletonSpecialTheme:
+    return SkeletonSpecialTheme(
+        bg_image_url=TestSkeletonSpecialTheme.bg_image_url,
+        image_url=TestSkeletonSpecialTheme.image_url,
+        text_color=TestSkeletonSpecialTheme.text_color,
+        button_color=TestSkeletonSpecialTheme.button_color,
+        button_text_color=TestSkeletonSpecialTheme.button_text_color,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_special(
+    skeleton_view_all_action: SkeletonViewAllAction, skeleton_special_theme: SkeletonSpecialTheme
+) -> SkeletonSpecial:
+    return SkeletonSpecial(
+        id=TestSkeletonSpecial.id,
+        title=TestSkeletonSpecial.title,
+        subtitle=TestSkeletonSpecial.subtitle,
+        button_title=TestSkeletonSpecial.button_title,
+        image_url=TestSkeletonSpecial.image_url,
+        align=TestSkeletonSpecial.align,
+        adv_disclaimer=TestSkeletonSpecial.adv_disclaimer,
+        action=skeleton_view_all_action,
+        light_theme=skeleton_special_theme,
+        dark_theme=skeleton_special_theme,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_banner(skeleton_view_all_action: SkeletonViewAllAction) -> SkeletonBanner:
+    return SkeletonBanner(
+        id=TestSkeletonBanner.id,
+        text=TestSkeletonBanner.text,
+        button_text=TestSkeletonBanner.button_text,
+        action=skeleton_view_all_action,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_artist_link(artist_link: ArtistLink) -> SkeletonArtistLink:
+    return SkeletonArtistLink(
+        link=artist_link,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_metro_station() -> SkeletonMetroStation:
+    return SkeletonMetroStation(
+        title=TestSkeletonMetroStation.title,
+        line_color=TestSkeletonMetroStation.line_color,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_concert_map() -> SkeletonConcertMap:
+    return SkeletonConcertMap(
+        image_url=TestSkeletonConcertMap.image_url,
+        url=TestSkeletonConcertMap.url,
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_concert_place(
+    skeleton_metro_station: SkeletonMetroStation, skeleton_concert_map: SkeletonConcertMap
+) -> SkeletonConcertPlace:
+    return SkeletonConcertPlace(
+        place=TestSkeletonConcertPlace.place,
+        city=TestSkeletonConcertPlace.city,
+        address=TestSkeletonConcertPlace.address,
+        metro_stations=[skeleton_metro_station],
+        map=skeleton_concert_map,
+    )
+
+
+@pytest.fixture(scope='session')
+def landing_item_style() -> LandingItemStyle:
+    return LandingItemStyle(
+        images_layout_type=TestLandingItemStyle.images_layout_type,
+        background_color=TestLandingItemStyle.background_color,
+        title_color=TestLandingItemStyle.title_color,
+    )
+
+
+@pytest.fixture(scope='session')
+def q2v_suggestion() -> Q2vSuggestion:
+    return Q2vSuggestion(
+        query=TestQ2vSuggestion.query,
+    )
+
+
+@pytest.fixture(scope='session')
+def q2v_suggestions(q2v_suggestion: Q2vSuggestion) -> Q2vSuggestions:
+    return Q2vSuggestions(
+        suggestions_request_id=TestQ2vSuggestions.suggestions_request_id,
+        items=[q2v_suggestion],
+    )
+
+
+@pytest.fixture(scope='session')
+def skeleton_unknown_block() -> SkeletonUnknownBlock:
+    return SkeletonUnknownBlock(
+        data=TestSkeletonUnknownBlock.data,
     )

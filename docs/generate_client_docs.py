@@ -13,7 +13,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple, get_args
 
 DOCS_SOURCE = Path(__file__).parent / 'source'
 YANDEX_MUSIC = Path(__file__).parent.parent / 'yandex_music'
@@ -437,12 +437,31 @@ UPLOAD_FILE_TYPE_BLOCK = """
    - файл, открытый в двоичном режиме.
 """
 
+SKELETON_BLOCK_CONTENT_BLOCK = """
+.. py:data:: SkeletonBlockContent
+   :module: yandex_music
+   :canonical: yandex_music.skeleton.skeleton_block_content.SkeletonBlockContent
+
+   Содержимое блока скелетона. Класс зависит от типа блока:
+
+{classes}
+"""
+
 
 def fix_upload_file_rst() -> None:
     """Исключить поля именованных кортежей, описанные в их классах, и добавить описание UploadFileType."""
     module = 'yandex_music.utils.upload_file'
     exclude_members(module, 'name, content, content_type, body')
     append_block(module, UPLOAD_FILE_TYPE_BLOCK)
+
+
+def describe_skeleton_block_content() -> None:
+    """Добавить описание SkeletonBlockContent со ссылками на все классы содержимого."""
+    from yandex_music import SkeletonBlockContent
+
+    names = [f'   - :obj:`yandex_music.{cls.__name__}`' for cls in get_args(SkeletonBlockContent)]
+    classes = ';\n'.join(names) + '.'
+    append_block('yandex_music.skeleton.skeleton_block_content', SKELETON_BLOCK_CONTENT_BLOCK.format(classes=classes))
 
 
 def append_block(module: str, block: str) -> None:
@@ -673,6 +692,7 @@ def generate() -> None:
     build_models_toctree()
     fix_utils_request_rst()
     fix_upload_file_rst()
+    describe_skeleton_block_content()
     fix_ynison_rst()
     generate_redirects_map()
 

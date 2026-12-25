@@ -20477,6 +20477,169 @@
           }
         ]
       }
+    },
+    "/{source}": {
+      "get": {
+        "operationId": "skeleton_block",
+        "summary": "Получение содержимого блока скелетона.",
+        "description": "Метод библиотеки: [`Client.skeleton_block`](https://ym.marshal.dev/yandex_music._client.landing/#yandex_music._client.landing.LandingMixin.skeleton_block)",
+        "tags": [
+          "Лендинг и фид"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/X-Yandex-Music-Client"
+          },
+          {
+            "$ref": "#/components/parameters/Accept-Language"
+          },
+          {
+            "name": "source",
+            "in": "path",
+            "required": true,
+            "description": "Источник данных блока или его URI (например, `/landing-blocks/recently-played`).",
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SkeletonSource"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "name": "count",
+            "in": "query",
+            "required": false,
+            "description": "Количество элементов.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный ответ.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "invocationInfo": {
+                      "$ref": "#/components/schemas/InvocationInfo"
+                    },
+                    "result": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/ArtistDonations"
+                        },
+                        {
+                          "$ref": "#/components/schemas/ArtistFamiliarYou"
+                        },
+                        {
+                          "$ref": "#/components/schemas/ArtistTracks"
+                        },
+                        {
+                          "$ref": "#/components/schemas/ChartInfo"
+                        },
+                        {
+                          "$ref": "#/components/schemas/CollectionWaveData"
+                        },
+                        {
+                          "$ref": "#/components/schemas/ContinueListen"
+                        },
+                        {
+                          "$ref": "#/components/schemas/DynamicPageScreen"
+                        },
+                        {
+                          "$ref": "#/components/schemas/FeedWizardEntryBlock"
+                        },
+                        {
+                          "$ref": "#/components/schemas/LandingItems"
+                        },
+                        {
+                          "$ref": "#/components/schemas/PersonalTopArtists"
+                        },
+                        {
+                          "$ref": "#/components/schemas/PromoBanners"
+                        },
+                        {
+                          "$ref": "#/components/schemas/Q2vSuggestions"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonArtistLink"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonArtistPick"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonArtistRelease"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonBanner"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonCollection"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonConcertPlace"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonConcerts"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonContentTabs"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonInStyle"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonLikesAndHistory"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonNewReleases"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonOpenPlaylist"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonPromotions"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonSpecial"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonUnknownBlock"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonWaves"
+                        },
+                        {
+                          "$ref": "#/components/schemas/SkeletonWavesTabs"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "yandex-music",
+            "source": "# pip install yandex-music\nfrom yandex_music import Client\n\nclient = Client('TOKEN').init()\nclient.skeleton_block(source=...)"
+          },
+          {
+            "lang": "python",
+            "label": "yandex-music (async)",
+            "source": "# pip install yandex-music\nfrom yandex_music import ClientAsync\n\nclient = await ClientAsync('TOKEN').init()\nawait client.skeleton_block(source=...)"
+          }
+        ]
+      }
     }
   },
   "components": {
@@ -25990,6 +26153,26 @@
           "data": {
             "$ref": "#/components/schemas/LandingItemData",
             "description": "Данные элемента."
+          },
+          "title": {
+            "type": "string",
+            "description": "Название станции."
+          },
+          "stationId": {
+            "type": "string",
+            "description": "Идентификатор станции."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение станции."
+          },
+          "style": {
+            "$ref": "#/components/schemas/LandingItemStyle",
+            "description": "Оформление станции."
+          },
+          "likeTimestamp": {
+            "type": "string",
+            "description": "Дата и время отметки «Мне нравится»."
           }
         }
       },
@@ -26066,6 +26249,76 @@
               "$ref": "#/components/schemas/Cover"
             },
             "description": "Обложки подборки."
+          },
+          "clip": {
+            "$ref": "#/components/schemas/Clip",
+            "description": "Клип."
+          },
+          "wave": {
+            "$ref": "#/components/schemas/Wave",
+            "description": "Волна."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Агент волны."
+          },
+          "room": {
+            "$ref": "#/components/schemas/WaveRoom",
+            "description": "Комната для совместного прослушивания волны."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка элемента."
+          },
+          "style": {
+            "$ref": "#/components/schemas/LandingItemStyle",
+            "description": "Оформление подборки."
+          },
+          "idForFrom": {
+            "type": "string",
+            "description": "Идентификатор персонального плейлиста для параметра `from`."
+          },
+          "notify": {
+            "type": "boolean",
+            "description": "Есть ли у персонального плейлиста обновление."
+          },
+          "generatedPlaylistType": {
+            "type": "string",
+            "description": "Тип сгенерированного плейлиста."
+          },
+          "releaseDate": {
+            "type": "string",
+            "description": "Дата релиза."
+          },
+          "presaveDate": {
+            "type": "string",
+            "description": "Дата сохранения будущего релиза."
+          },
+          "millisecondsUntilRelease": {
+            "type": "integer",
+            "description": "Время до релиза в миллисекундах."
+          },
+          "viewAllAction": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие «Показать все»."
+          }
+        }
+      },
+      "LandingItemStyle": {
+        "type": "object",
+        "description": "Класс, представляющий оформление элемента блока лендинга.",
+        "properties": {
+          "imagesLayoutType": {
+            "type": "string",
+            "description": "Расположение изображений."
+          },
+          "backgroundColor": {
+            "type": "string",
+            "description": "Цвет фона."
+          },
+          "titleColor": {
+            "type": "string",
+            "description": "Цвет заголовка."
           }
         }
       },
@@ -28872,6 +29125,33 @@
           }
         }
       },
+      "Q2vSuggestion": {
+        "type": "object",
+        "description": "Класс, представляющий подсказку для создания волны по запросу.",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Текст запроса."
+          }
+        }
+      },
+      "Q2vSuggestions": {
+        "type": "object",
+        "description": "Класс, представляющий подсказки для создания волны по запросу.",
+        "properties": {
+          "suggestionsRequestId": {
+            "type": "string",
+            "description": "Уникальный идентификатор запроса подсказок."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Q2vSuggestion"
+            },
+            "description": "Подсказки."
+          }
+        }
+      },
       "Queue": {
         "type": "object",
         "description": "Класс, представляющий очередь треков.",
@@ -30819,6 +31099,69 @@
           }
         }
       },
+      "SkeletonArtistLink": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона со ссылкой на страницу исполнителя.",
+        "properties": {
+          "link": {
+            "$ref": "#/components/schemas/ArtistLink",
+            "description": "Ссылка."
+          }
+        }
+      },
+      "SkeletonArtistPick": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с плейлистом, который рекомендует исполнитель.",
+        "properties": {
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          }
+        }
+      },
+      "SkeletonArtistRelease": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с релизом исполнителя.",
+        "properties": {
+          "release": {
+            "$ref": "#/components/schemas/SkeletonRelease",
+            "description": "Релиз."
+          },
+          "presaved": {
+            "type": "boolean",
+            "description": "Сохранён ли будущий релиз."
+          }
+        }
+      },
+      "SkeletonBanner": {
+        "type": "object",
+        "description": "Класс, представляющий баннер в блоке скелетона.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор баннера."
+          },
+          "text": {
+            "type": "string",
+            "description": "Текст."
+          },
+          "buttonText": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          }
+        }
+      },
       "SkeletonBlock": {
         "type": "object",
         "description": "Класс, представляющий блок скелетона.",
@@ -30913,6 +31256,371 @@
           }
         }
       },
+      "SkeletonCollection": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с элементами коллекции.",
+        "properties": {
+          "likedAlbums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LandingItem"
+            },
+            "description": "Альбомы с отметкой «Мне нравится»."
+          },
+          "likedArtists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LandingItem"
+            },
+            "description": "Исполнители с отметкой «Мне нравится»."
+          },
+          "likedPlaylists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LandingItem"
+            },
+            "description": "Плейлисты с отметкой «Мне нравится»."
+          },
+          "createdPlaylists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LandingItem"
+            },
+            "description": "Созданные плейлисты."
+          }
+        }
+      },
+      "SkeletonCollectionCard": {
+        "type": "object",
+        "description": "Класс, представляющий карточку коллекции в блоке скелетона.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "count": {
+            "type": "integer",
+            "description": "Количество треков."
+          },
+          "playlistUuid": {
+            "type": "string",
+            "description": "Уникальный идентификатор плейлиста."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "trackCovers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Cover"
+            },
+            "description": "Обложки треков."
+          },
+          "subtitleElements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Части подзаголовка."
+          }
+        }
+      },
+      "SkeletonConcertMap": {
+        "type": "object",
+        "description": "Класс, представляющий карту с местом концерта.",
+        "properties": {
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение карты."
+          },
+          "url": {
+            "type": "string",
+            "description": "Ссылка на карту."
+          }
+        }
+      },
+      "SkeletonConcertPlace": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с местом концерта.",
+        "properties": {
+          "place": {
+            "type": "string",
+            "description": "Название места."
+          },
+          "city": {
+            "type": "string",
+            "description": "Город."
+          },
+          "address": {
+            "type": "string",
+            "description": "Адрес."
+          },
+          "metroStations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonMetroStation"
+            },
+            "description": "Станции метро."
+          },
+          "map": {
+            "$ref": "#/components/schemas/SkeletonConcertMap",
+            "description": "Карта."
+          }
+        }
+      },
+      "SkeletonConcerts": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с концертами.",
+        "properties": {
+          "concerts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConcertFeedItemData"
+            },
+            "description": "Концерты и минимальные цены билетов."
+          }
+        }
+      },
+      "SkeletonContentTab": {
+        "type": "object",
+        "description": "Класс, представляющий вкладку с содержимым.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор вкладки."
+          },
+          "type": {
+            "type": "string",
+            "description": "Тип вкладки."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "covers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ссылки на обложки."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LandingItem"
+            },
+            "description": "Элементы."
+          }
+        }
+      },
+      "SkeletonContentTabs": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с вкладками.",
+        "properties": {
+          "tabs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonContentTab"
+            },
+            "description": "Вкладки."
+          }
+        }
+      },
+      "SkeletonInStyle": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с альбомами в стиле исполнителей.",
+        "properties": {
+          "inStyleTabs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonInStyleTab"
+            },
+            "description": "Вкладки."
+          }
+        }
+      },
+      "SkeletonInStyleTab": {
+        "type": "object",
+        "description": "Класс, представляющий вкладку с альбомами в стиле исполнителя.",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Уникальный идентификатор исполнителя."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonRelease"
+            },
+            "description": "Альбомы."
+          }
+        }
+      },
+      "SkeletonLikesAndHistory": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с любимыми треками и историей прослушивания.",
+        "properties": {
+          "favorites": {
+            "$ref": "#/components/schemas/SkeletonCollectionCard",
+            "description": "Карточка любимых треков."
+          },
+          "history": {
+            "$ref": "#/components/schemas/SkeletonCollectionCard",
+            "description": "Карточка истории прослушивания."
+          }
+        }
+      },
+      "SkeletonMetroStation": {
+        "type": "object",
+        "description": "Класс, представляющий станцию метро рядом с местом концерта.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Название."
+          },
+          "lineColor": {
+            "type": "string",
+            "description": "Цвет линии."
+          }
+        }
+      },
+      "SkeletonNewReleases": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с новыми релизами.",
+        "properties": {
+          "newReleases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonRelease"
+            },
+            "description": "Релизы."
+          }
+        }
+      },
+      "SkeletonOpenPlaylist": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с плейлистом и его треками.",
+        "properties": {
+          "playlist": {
+            "$ref": "#/components/schemas/Playlist",
+            "description": "Плейлист."
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "description": "Треки."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "summary": {
+            "$ref": "#/components/schemas/SkeletonPlaylistSummary",
+            "description": "Сводка по плейлисту."
+          }
+        }
+      },
+      "SkeletonPlaylistSummary": {
+        "type": "object",
+        "description": "Класс, представляющий сводку по плейлисту в блоке скелетона.",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "Количество треков."
+          }
+        }
+      },
+      "SkeletonPromotion": {
+        "type": "object",
+        "description": "Класс, представляющий промо в блоке скелетона.",
+        "properties": {
+          "featureId": {
+            "type": "string",
+            "description": "Уникальный идентификатор промо."
+          },
+          "heading": {
+            "type": "string",
+            "description": "Надзаголовок."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "advDisclaimer": {
+            "type": "string",
+            "description": "Рекламный дисклеймер."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          }
+        }
+      },
+      "SkeletonPromotions": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с промо.",
+        "properties": {
+          "promotions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonPromotion"
+            },
+            "description": "Список промо."
+          }
+        }
+      },
+      "SkeletonRelease": {
+        "type": "object",
+        "description": "Класс, представляющий релиз в блоке скелетона.",
+        "properties": {
+          "album": {
+            "$ref": "#/components/schemas/Album",
+            "description": "Альбом."
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Artist"
+            },
+            "description": "Исполнители."
+          },
+          "cover": {
+            "$ref": "#/components/schemas/Cover",
+            "description": "Обложка."
+          },
+          "releaseDate": {
+            "type": "string",
+            "description": "Дата релиза."
+          },
+          "trailer": {
+            "$ref": "#/components/schemas/AlbumTrailerStatus",
+            "description": "Доступность трейлера."
+          }
+        }
+      },
       "SkeletonShowCondition": {
         "type": "object",
         "description": "Класс, представляющий условие показа блока скелетона.",
@@ -30945,6 +31653,78 @@
           }
         }
       },
+      "SkeletonSpecial": {
+        "type": "object",
+        "description": "Класс, представляющий специальный блок скелетона.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор блока."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "subtitle": {
+            "type": "string",
+            "description": "Подзаголовок."
+          },
+          "buttonTitle": {
+            "type": "string",
+            "description": "Текст кнопки."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "align": {
+            "type": "string",
+            "description": "Выравнивание."
+          },
+          "advDisclaimer": {
+            "type": "string",
+            "description": "Рекламный дисклеймер."
+          },
+          "action": {
+            "$ref": "#/components/schemas/SkeletonViewAllAction",
+            "description": "Действие при нажатии."
+          },
+          "lightTheme": {
+            "$ref": "#/components/schemas/SkeletonSpecialTheme",
+            "description": "Оформление для светлой темы."
+          },
+          "darkTheme": {
+            "$ref": "#/components/schemas/SkeletonSpecialTheme",
+            "description": "Оформление для тёмной темы."
+          }
+        }
+      },
+      "SkeletonSpecialTheme": {
+        "type": "object",
+        "description": "Класс, представляющий оформление специального блока скелетона.",
+        "properties": {
+          "bgImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "imageUrl": {
+            "type": "string",
+            "description": "Ссылка на изображение."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "Цвет текста."
+          },
+          "buttonColor": {
+            "type": "string",
+            "description": "Цвет кнопки."
+          },
+          "buttonTextColor": {
+            "type": "string",
+            "description": "Цвет текста кнопки."
+          }
+        }
+      },
       "SkeletonTab": {
         "type": "object",
         "description": "Класс, представляющий вкладку скелетона.",
@@ -30966,6 +31746,83 @@
           }
         }
       },
+      "SkeletonUnknownBlock": {
+        "type": "object",
+        "description": "Класс, представляющий содержимое блока скелетона неизвестного вида.",
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": {}
+                    },
+                    {
+                      "type": "array",
+                      "items": {}
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": {}
+                    },
+                    {
+                      "type": "array",
+                      "items": {}
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "boolean"
+                    }
+                  ]
+                }
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ],
+            "description": "Содержимое блока."
+          }
+        }
+      },
       "SkeletonViewAllAction": {
         "type": "object",
         "description": "Класс, представляющий действие «Показать все» в блоке скелетона.",
@@ -30977,6 +31834,102 @@
           "weblink": {
             "type": "string",
             "description": "Ссылка для веб-версии."
+          }
+        }
+      },
+      "SkeletonWave": {
+        "type": "object",
+        "description": "Класс, представляющий волну в блоке скелетона.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Название."
+          },
+          "header": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "stationId": {
+            "type": "string",
+            "description": "Идентификатор станции (например, `genre:rock`)."
+          },
+          "seeds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Сиды волны."
+          },
+          "animationUrl": {
+            "type": "string",
+            "description": "Ссылка на анимацию."
+          },
+          "backgroundImageUrl": {
+            "type": "string",
+            "description": "Ссылка на фоновое изображение."
+          },
+          "compactImageUrl": {
+            "type": "string",
+            "description": "Ссылка на компактное изображение."
+          },
+          "colors": {
+            "$ref": "#/components/schemas/WaveColors",
+            "description": "Цвета."
+          },
+          "agent": {
+            "$ref": "#/components/schemas/WaveAgent",
+            "description": "Агент волны."
+          },
+          "wave": {
+            "$ref": "#/components/schemas/Wave",
+            "description": "Волна."
+          }
+        }
+      },
+      "SkeletonWaves": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона со списком волн.",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonWave"
+            },
+            "description": "Волны."
+          }
+        }
+      },
+      "SkeletonWavesTab": {
+        "type": "object",
+        "description": "Класс, представляющий вкладку с волнами.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор вкладки."
+          },
+          "title": {
+            "type": "string",
+            "description": "Заголовок."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonWave"
+            },
+            "description": "Волны."
+          }
+        }
+      },
+      "SkeletonWavesTabs": {
+        "type": "object",
+        "description": "Класс, представляющий блок скелетона с волнами по вкладкам.",
+        "properties": {
+          "waves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SkeletonWavesTab"
+            },
+            "description": "Вкладки."
           }
         }
       },
@@ -32148,6 +33101,10 @@
           "originalShuffleIndex": {
             "type": "integer",
             "description": "Индекс в перемешанном плейлисте."
+          },
+          "contentRestrictions": {
+            "$ref": "#/components/schemas/ContentRestrictions",
+            "description": "Ограничения контента."
           }
         },
         "required": [

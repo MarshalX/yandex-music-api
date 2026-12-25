@@ -63,6 +63,13 @@ class TestClip:
         assert clip.disclaimers == self.disclaimers
         assert clip.explicit == self.explicit
 
+    def test_de_json_block_id(self, client: Client) -> None:
+        clip = Clip.de_json({'id': self.clip_id, 'title': self.title}, client)
+        assert clip is not None
+
+        assert clip.clip_id == self.clip_id
+        assert clip.title == self.title
+
     def test_equality(self) -> None:
         a = Clip(clip_id=self.clip_id)
         b = Clip(clip_id=99999)

@@ -84,6 +84,12 @@
 
       Класс, представляющий данные элемента блока лендинга
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingItemStyle
+      :link: yandex_music.landing.landing_item_style
+      :link-type: doc
+
+      Класс, представляющий оформление элемента блока лендинга
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` LandingItems
       :link: yandex_music.landing.landing_items
       :link-type: doc
@@ -204,6 +210,7 @@
    yandex_music.landing.landing
    yandex_music.landing.landing_item
    yandex_music.landing.landing_item_data
+   yandex_music.landing.landing_item_style
    yandex_music.landing.landing_items
    yandex_music.landing.landing_items_web
    yandex_music.landing.landing_items_web_meta

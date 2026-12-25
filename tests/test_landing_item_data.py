@@ -6,12 +6,17 @@ from yandex_music import (
     Artist,
     ChartPosition,
     Client,
+    Clip,
     Cover,
     JSONType,
     LandingItemData,
+    LandingItemStyle,
     Playlist,
     SkeletonViewAllAction,
     Track,
+    Wave,
+    WaveAgent,
+    WaveRoom,
 )
 
 
@@ -23,6 +28,12 @@ class TestLandingItemData:
     likes_count = 21
     track_count = 21
     bookmate_option_required = True
+    id_for_from = 'fake-id-for-from'
+    notify = True
+    generated_playlist_type = 'fake-generated-type'
+    release_date = '2020-01-01T00:00:00+03:00'
+    presave_date = '2019-12-01T00:00:00+03:00'
+    milliseconds_until_release = 1000
 
     def test_expected_values(
         self,
@@ -35,6 +46,11 @@ class TestLandingItemData:
         playlist: Playlist,
         skeleton_view_all_action: SkeletonViewAllAction,
         track: Track,
+        clip: Clip,
+        wave: Wave,
+        wave_agent: WaveAgent,
+        wave_room: WaveRoom,
+        landing_item_style: LandingItemStyle,
     ) -> None:
         assert landing_item_data.id == self.id
         assert landing_item_data.title == self.title
@@ -52,6 +68,19 @@ class TestLandingItemData:
         assert landing_item_data.trailer == album_trailer_status
         assert landing_item_data.action == skeleton_view_all_action
         assert landing_item_data.covers == [cover]
+        assert landing_item_data.clip == clip
+        assert landing_item_data.wave == wave
+        assert landing_item_data.agent == wave_agent
+        assert landing_item_data.room == wave_room
+        assert landing_item_data.cover == cover
+        assert landing_item_data.style == landing_item_style
+        assert landing_item_data.view_all_action == skeleton_view_all_action
+        assert landing_item_data.notify is self.notify
+        assert landing_item_data.id_for_from == self.id_for_from
+        assert landing_item_data.generated_playlist_type == self.generated_playlist_type
+        assert landing_item_data.release_date == self.release_date
+        assert landing_item_data.presave_date == self.presave_date
+        assert landing_item_data.milliseconds_until_release == self.milliseconds_until_release
 
     def test_de_json_none(self, client: Client) -> None:
         assert LandingItemData.de_json({}, client) is None
@@ -70,6 +99,11 @@ class TestLandingItemData:
         playlist: Playlist,
         skeleton_view_all_action: SkeletonViewAllAction,
         track: Track,
+        clip: Clip,
+        wave: Wave,
+        wave_agent: WaveAgent,
+        wave_room: WaveRoom,
+        landing_item_style: LandingItemStyle,
     ) -> None:
         json_dict: Dict[str, JSONType] = {
             'id': self.id,
@@ -88,6 +122,19 @@ class TestLandingItemData:
             'trailer': album_trailer_status.to_dict(),
             'action': skeleton_view_all_action.to_dict(),
             'covers': [cover.to_dict()],
+            'clip': clip.to_dict(),
+            'wave': wave.to_dict(),
+            'agent': wave_agent.to_dict(),
+            'room': wave_room.to_dict(),
+            'cover': cover.to_dict(),
+            'style': landing_item_style.to_dict(),
+            'viewAllAction': skeleton_view_all_action.to_dict(),
+            'notify': self.notify,
+            'idForFrom': self.id_for_from,
+            'generatedPlaylistType': self.generated_playlist_type,
+            'releaseDate': self.release_date,
+            'presaveDate': self.presave_date,
+            'millisecondsUntilRelease': self.milliseconds_until_release,
         }
 
         result = LandingItemData.de_json(json_dict, client)
@@ -109,6 +156,19 @@ class TestLandingItemData:
         assert result.trailer == album_trailer_status
         assert result.action == skeleton_view_all_action
         assert result.covers == [cover]
+        assert result.clip == clip
+        assert result.wave == wave
+        assert result.agent == wave_agent
+        assert result.room == wave_room
+        assert result.cover == cover
+        assert result.style == landing_item_style
+        assert result.view_all_action == skeleton_view_all_action
+        assert result.notify is self.notify
+        assert result.id_for_from == self.id_for_from
+        assert result.generated_playlist_type == self.generated_playlist_type
+        assert result.release_date == self.release_date
+        assert result.presave_date == self.presave_date
+        assert result.milliseconds_until_release == self.milliseconds_until_release
 
     def test_equality(self, album: Album, artist: Artist, playlist: Playlist, track: Track) -> None:
         a = LandingItemData(id=self.id, title=self.title, album=album, artist=artist, playlist=playlist, track=track)
