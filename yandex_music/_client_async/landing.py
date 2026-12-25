@@ -15,12 +15,15 @@ from yandex_music import (
     PersonalTopArtists,
     PromotionPreview,
     Skeleton,
+    SkeletonBlockContent,
+    SkeletonSource,
     SpecialHeader,
     TagResult,
     TopByGenre,
 )
 from yandex_music._client_async import log
 from yandex_music._client_base import ClientBase, is_dict
+from yandex_music.skeleton.skeleton_block_content import de_block_content
 
 if TYPE_CHECKING:
     from yandex_music.utils.request_async import Request
@@ -311,6 +314,55 @@ class LandingMixin(ClientBase):
         result = await self._request.get(url, params, *args, **kwargs)
 
         return Skeleton.de_json(result, self)
+
+    @log
+    async def skeleton_block(
+        self,
+        source: Union[SkeletonSource, str],
+        count: Optional[int] = None,
+        *args: Any,
+        **kwargs: Any,
+    ) -> Optional[SkeletonBlockContent]:
+        """Получение содержимого блока скелетона.
+
+        Note:
+            Источник блока находится в поле `source` данных блока. Подходят скелетоны лендинга, исполнителя и концерта.
+
+            Класс результата зависит от вида блока. Для неизвестного вида возвращается
+            :obj:`yandex_music.SkeletonUnknownBlock` с исходными данными.
+
+            Если в ответе есть только пустой список `items`, всегда возвращается :obj:`yandex_music.LandingItems`.
+
+            Не все блоки учитывают `count`. Рекомендуемое количество находится в полях `count` и `count_web` источника,
+            само оно не подставляется.
+
+        Args:
+            source (:obj:`yandex_music.SkeletonSource` | :obj:`str`): Источник данных блока или его URI
+                (например, `/landing-blocks/recently-played`).
+            count (:obj:`int`, optional): Количество элементов.
+            *args: Произвольные аргументы (будут переданы в запрос).
+            **kwargs: Произвольные именованные аргументы (будут переданы в запрос).
+
+        Returns:
+            :obj:`yandex_music.SkeletonBlockContent` | :obj:`None`: Содержимое блока или :obj:`None`.
+
+        Raises:
+            :class:`ValueError`: Если URI не является путём относительно адреса API.
+            :class:`yandex_music.exceptions.YandexMusicError`: Базовое исключение библиотеки.
+        """
+        uri = source.uri if isinstance(source, SkeletonSource) else source
+        if uri is None or not uri.startswith('/') or uri.startswith('//'):
+            raise ValueError('source must be a path relative to the API base URL')
+
+        url = f'{self.base_url}{uri}'
+
+        params: Dict[str, Any] = {}
+        if count is not None:
+            params['count'] = count
+
+        result = await self._request.get(url, params, *args, **kwargs)
+
+        return de_block_content(result, self)
 
     @log
     async def landing_special_header(
@@ -737,6 +789,8 @@ class LandingMixin(ClientBase):
     landingBlockEntities = landing_block_entities
     #: Псевдоним для :attr:`landing_skeleton`
     landingSkeleton = landing_skeleton
+    #: Псевдоним для :attr:`skeleton_block`
+    skeletonBlock = skeleton_block
     #: Псевдоним для :attr:`landing_special_header`
     landingSpecialHeader = landing_special_header
     #: Псевдоним для :attr:`infinite_feed`

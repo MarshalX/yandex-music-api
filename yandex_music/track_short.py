@@ -4,7 +4,7 @@ from yandex_music import YandexMusicModel
 from yandex_music.utils import model
 
 if TYPE_CHECKING:
-    from yandex_music import Chart, ClientType, Track
+    from yandex_music import Chart, ClientType, ContentRestrictions, Track
 
 
 @model
@@ -24,6 +24,7 @@ class TrackShort(YandexMusicModel):
         track (:obj:`yandex_music.Track`, optional): Полная версия трека.
         original_index (:obj:`int`, optional): Индекс в плейлисте или альбоме. TODO уточнить про альбом.
         original_shuffle_index (:obj:`int`, optional): Индекс в перемешанном плейлисте.
+        content_restrictions (:obj:`yandex_music.ContentRestrictions`, optional): Ограничения контента.
         client (:obj:`yandex_music.Client`, optional): Клиент Yandex Music.
     """
 
@@ -36,6 +37,7 @@ class TrackShort(YandexMusicModel):
     track: Optional['Track'] = None
     original_index: Optional[int] = None
     original_shuffle_index: Optional[int] = None
+    content_restrictions: Optional['ContentRestrictions'] = None
     client: Optional['ClientType'] = None
 
     def __post_init__(self) -> None:

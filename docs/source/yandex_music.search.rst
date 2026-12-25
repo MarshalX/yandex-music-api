@@ -12,11 +12,23 @@
 
       Класс, представляющий лучший результат поиска
 
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Q2vSuggestion
+      :link: yandex_music.search.q2v_suggestion
+      :link-type: doc
+
+      Класс, представляющий подсказку для создания волны по запросу
+
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Q2vSuggestionFeedback
       :link: yandex_music.search.q2v_suggestion_feedback
       :link-type: doc
 
       Класс, представляющий действие пользователя с подсказкой запроса для волны
+
+   .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Q2vSuggestions
+      :link: yandex_music.search.q2v_suggestions
+      :link-type: doc
+
+      Класс, представляющий подсказки для создания волны по запросу
 
    .. grid-item-card:: :octicon:`file-code;1em;sd-mr-1` Search
       :link: yandex_music.search.search
@@ -114,7 +126,9 @@
    :maxdepth: 1
 
    yandex_music.search.best
+   yandex_music.search.q2v_suggestion
    yandex_music.search.q2v_suggestion_feedback
+   yandex_music.search.q2v_suggestions
    yandex_music.search.search
    yandex_music.search.search_banner
    yandex_music.search.search_best_album

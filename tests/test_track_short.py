@@ -2,7 +2,7 @@ from typing import Dict, Optional
 
 import pytest
 
-from yandex_music import Chart, Client, JSONType, Track, TrackShort
+from yandex_music import Chart, Client, ContentRestrictions, JSONType, Track, TrackShort
 
 
 @pytest.fixture(scope='class')
@@ -78,6 +78,18 @@ class TestTrackShort:
         assert track_short.chart == chart
         assert track_short.original_index == self.original_index
         assert track_short.original_shuffle_index == self.original_shuffle_index
+
+    def test_de_json_content_restrictions(self, client: Client, content_restrictions: ContentRestrictions) -> None:
+        json_dict: Dict[str, JSONType] = {
+            'id': self.id,
+            'timestamp': self.timestamp,
+            'contentRestrictions': content_restrictions.to_dict(),
+        }
+
+        result = TrackShort.de_json(json_dict, client)
+
+        assert result is not None
+        assert result.content_restrictions == content_restrictions
 
     def test_equality(self) -> None:
         a = TrackShort(self.id, self.timestamp, self.album_id)

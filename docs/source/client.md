@@ -108,7 +108,7 @@ client = Client().init()
       :link: yandex_music._client.landing
       :link-type: doc
 
-      ``chart``, ``feed``, ``feed_playlist_seen``, ``feed_promotion``, ``feed_wizard_artists``, ``feed_wizard_entry_block``, ``feed_wizard_finish``, ``feed_wizard_genres``, ``feed_wizard_is_passed``, ``genres``, ``infinite_feed``, ``landing``, ``landing_block_entities``, ``landing_promo_preview``, ``landing_skeleton``, ``landing_special_header``, ``landing_tag_block_entities``, ``new_playlists``, ``new_releases``, ``personal_top_artists``, ``podcasts``, ``tags``, ``top_by_genre``
+      ``chart``, ``feed``, ``feed_playlist_seen``, ``feed_promotion``, ``feed_wizard_artists``, ``feed_wizard_entry_block``, ``feed_wizard_finish``, ``feed_wizard_genres``, ``feed_wizard_is_passed``, ``genres``, ``infinite_feed``, ``landing``, ``landing_block_entities``, ``landing_promo_preview``, ``landing_skeleton``, ``landing_special_header``, ``landing_tag_block_entities``, ``new_playlists``, ``new_releases``, ``personal_top_artists``, ``podcasts``, ``skeleton_block``, ``tags``, ``top_by_genre``
 
    .. grid-item-card:: Коллекция
       :link: yandex_music._client.library

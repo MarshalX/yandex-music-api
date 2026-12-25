@@ -178,6 +178,7 @@ from .test_label_albums import TestLabelAlbums
 from .test_label_artists import TestLabelArtists
 from .test_landing_item import TestLandingItem
 from .test_landing_item_data import TestLandingItemData
+from .test_landing_item_style import TestLandingItemStyle
 from .test_landing_items import TestLandingItems
 from .test_landing_items_web import TestLandingItemsWeb
 from .test_landing_items_web_meta import TestLandingItemsWebMeta
@@ -284,7 +285,9 @@ from .test_promo_playback_params import TestPromoPlaybackParams
 from .test_promo_utm import TestPromoUtm
 from .test_promotion import TestPromotion
 from .test_promotion_preview import TestPromotionPreview
+from .test_q2v_suggestion import TestQ2vSuggestion
 from .test_q2v_suggestion_feedback import TestQ2vSuggestionFeedback
+from .test_q2v_suggestions import TestQ2vSuggestions
 from .test_queue_item import TestQueueItem
 from .test_r128 import TestR128
 from .test_radio_region import TestRadioRegion
@@ -357,12 +360,40 @@ from .test_similar_artists_block import TestSimilarArtistsBlock
 from .test_similar_entity_data import TestSimilarEntityData
 from .test_similar_entity_item import TestSimilarEntityItem
 from .test_skeleton import TestSkeleton
+from .test_skeleton_artist_link import TestSkeletonArtistLink
+from .test_skeleton_artist_pick import TestSkeletonArtistPick
+from .test_skeleton_artist_release import TestSkeletonArtistRelease
+from .test_skeleton_banner import TestSkeletonBanner
 from .test_skeleton_block import TestSkeletonBlock
 from .test_skeleton_block_data import TestSkeletonBlockData
+from .test_skeleton_collection import TestSkeletonCollection
+from .test_skeleton_collection_card import TestSkeletonCollectionCard
+from .test_skeleton_concert_map import TestSkeletonConcertMap
+from .test_skeleton_concert_place import TestSkeletonConcertPlace
+from .test_skeleton_concerts import TestSkeletonConcerts
+from .test_skeleton_content_tab import TestSkeletonContentTab
+from .test_skeleton_content_tabs import TestSkeletonContentTabs
+from .test_skeleton_in_style import TestSkeletonInStyle
+from .test_skeleton_in_style_tab import TestSkeletonInStyleTab
+from .test_skeleton_likes_and_history import TestSkeletonLikesAndHistory
+from .test_skeleton_metro_station import TestSkeletonMetroStation
+from .test_skeleton_new_releases import TestSkeletonNewReleases
+from .test_skeleton_open_playlist import TestSkeletonOpenPlaylist
+from .test_skeleton_playlist_summary import TestSkeletonPlaylistSummary
+from .test_skeleton_promotion import TestSkeletonPromotion
+from .test_skeleton_promotions import TestSkeletonPromotions
+from .test_skeleton_release import TestSkeletonRelease
 from .test_skeleton_show_condition import TestSkeletonShowCondition
 from .test_skeleton_source import TestSkeletonSource
+from .test_skeleton_special import TestSkeletonSpecial
+from .test_skeleton_special_theme import TestSkeletonSpecialTheme
 from .test_skeleton_tab import TestSkeletonTab
+from .test_skeleton_unknown_block import TestSkeletonUnknownBlock
 from .test_skeleton_view_all_action import TestSkeletonViewAllAction
+from .test_skeleton_wave import TestSkeletonWave
+from .test_skeleton_waves import TestSkeletonWaves
+from .test_skeleton_waves_tab import TestSkeletonWavesTab
+from .test_skeleton_waves_tabs import TestSkeletonWavesTabs
 from .test_smart_preview_params import TestSmartPreviewParams
 from .test_special_header import TestSpecialHeader
 from .test_special_header_button import TestSpecialHeaderButton
@@ -638,6 +669,7 @@ __all__ = [
     'TestLabelArtists',
     'TestLandingItem',
     'TestLandingItemData',
+    'TestLandingItemStyle',
     'TestLandingItems',
     'TestLandingItemsWeb',
     'TestLandingItemsWebMeta',
@@ -744,7 +776,9 @@ __all__ = [
     'TestPromoUtm',
     'TestPromotion',
     'TestPromotionPreview',
+    'TestQ2vSuggestion',
     'TestQ2vSuggestionFeedback',
+    'TestQ2vSuggestions',
     'TestQueueItem',
     'TestR128',
     'TestRadioRegion',
@@ -817,12 +851,40 @@ __all__ = [
     'TestSimilarEntityData',
     'TestSimilarEntityItem',
     'TestSkeleton',
+    'TestSkeletonArtistLink',
+    'TestSkeletonArtistPick',
+    'TestSkeletonArtistRelease',
+    'TestSkeletonBanner',
     'TestSkeletonBlock',
     'TestSkeletonBlockData',
+    'TestSkeletonCollection',
+    'TestSkeletonCollectionCard',
+    'TestSkeletonConcertMap',
+    'TestSkeletonConcertPlace',
+    'TestSkeletonConcerts',
+    'TestSkeletonContentTab',
+    'TestSkeletonContentTabs',
+    'TestSkeletonInStyle',
+    'TestSkeletonInStyleTab',
+    'TestSkeletonLikesAndHistory',
+    'TestSkeletonMetroStation',
+    'TestSkeletonNewReleases',
+    'TestSkeletonOpenPlaylist',
+    'TestSkeletonPlaylistSummary',
+    'TestSkeletonPromotion',
+    'TestSkeletonPromotions',
+    'TestSkeletonRelease',
     'TestSkeletonShowCondition',
     'TestSkeletonSource',
+    'TestSkeletonSpecial',
+    'TestSkeletonSpecialTheme',
     'TestSkeletonTab',
+    'TestSkeletonUnknownBlock',
     'TestSkeletonViewAllAction',
+    'TestSkeletonWave',
+    'TestSkeletonWaves',
+    'TestSkeletonWavesTab',
+    'TestSkeletonWavesTabs',
     'TestSmartPreviewParams',
     'TestSpecialHeader',
     'TestSpecialHeaderButton',
