@@ -255,6 +255,9 @@ class TestV1:
         wait_until(lambda: shared_v1.state.active_device_id_optional == CLIENT_DEVICE_ID)
         with shared_v1.edit(server_v1) as state:
             state.player_state.player_queue.version = ynison_state.UpdateVersion(PLAYER_DEVICE_ID, 778, 6)
+            shared_v1.get_device(CLIENT_DEVICE_ID).info.title = 'edited'
+        # Отвергнутая очередь должна прийти до next_track: после него защита снята, и плеер примет её как новую.
+        wait_until(lambda: 'edited' in [device.title for device in player_v1.client.playback_state.devices])
         player_v1.call('pause')
         wait_until(lambda: [call[0] for call in handler.calls] == ['load', 'pause'])
 
