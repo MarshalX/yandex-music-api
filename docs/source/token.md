@@ -97,7 +97,7 @@ asyncio.run(main())
 **Своё OAuth-приложение создать нельзя.** Если ни один из вариантов выше не подходит,
 используйте официальные клиенты или сторонние инструменты:
 
-- [Вебсайт](https://music-yandex-bot.ru/) (работает не для всех аккаунтов)
+- [Вебсайт](https://ym-token.marshal.dev/) (работает не для всех аккаунтов)
 - Android-приложение: [APK-файл](https://github.com/MarshalX/yandex-music-token/releases)
 - Расширение для [Google Chrome](https://chrome.google.com/webstore/detail/yandex-music-token/lcbjeookjibfhjjopieifgjnhlegmkib)
 - Расширение для [Mozilla Firefox](https://addons.mozilla.org/en-US/firefox/addon/yandex-music-token/)
